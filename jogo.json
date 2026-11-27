@@ -56442,13 +56442,13 @@
           "name": "invulneravel",
           "persistentUuid": "164d28c6-0264-5fdb-b267-07e937790cd3",
           "type": "boolean",
-          "value": true
+          "value": false
         },
         {
           "name": "reflete",
           "persistentUuid": "11286588-c619-5463-9795-d909d13fbb73",
           "type": "boolean",
-          "value": true
+          "value": false
         },
         {
           "name": "reflete_vel",
@@ -56586,7 +56586,7 @@
           "name": "altura",
           "persistentUuid": "dc5307f2-d2af-50db-a797-d0426e46c408",
           "type": "number",
-          "value": 200
+          "value": 400
         },
         {
           "name": "giro_fechado",
@@ -155531,28 +155531,6 @@
                     },
                     {
                       "type": {
-                        "value": "SetBooleanObjectVariable"
-                      },
-                      "parameters": [
-                        "ofanim",
-                        "invulneravel",
-                        "False",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetBooleanObjectVariable"
-                      },
-                      "parameters": [
-                        "ofanim",
-                        "reflete",
-                        "False",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
                         "value": "AnimatableCapability::AnimatableBehavior::SetName"
                       },
                       "parameters": [
@@ -155652,28 +155630,6 @@
                         "ofanim",
                         "aberto",
                         "False",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetBooleanObjectVariable"
-                      },
-                      "parameters": [
-                        "ofanim",
-                        "invulneravel",
-                        "True",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetBooleanObjectVariable"
-                      },
-                      "parameters": [
-                        "ofanim",
-                        "reflete",
-                        "True",
                         ""
                       ]
                     },
