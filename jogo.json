@@ -13451,14 +13451,8 @@
       "updateIfNotVisible": false,
       "variables": [
         {
-          "name": "dist_min",
-          "persistentUuid": "26dbbc29-47de-5b48-ae8e-3b2e8319a459",
-          "type": "number",
-          "value": 60
-        },
-        {
-          "name": "d",
-          "persistentUuid": "49b561ad-965e-5b9e-944e-fcca2c80d907",
+          "name": "giro",
+          "persistentUuid": "7c2c931b-947c-5c10-9ba9-0ca471089891",
           "type": "number",
           "value": 0
         }
@@ -118061,9 +118055,9 @@
                               },
                               "parameters": [
                                 "alvo",
-                                "d",
+                                "giro",
                                 "=",
-                                "max(alvo.dist_min, (mira_x - bocal_x) * mira_lado * cos(mira_a) + (mira_y - bocal_y) * sin(mira_a))"
+                                "-mira_lado * ToRad(recuo)"
                               ]
                             },
                             {
@@ -118073,9 +118067,9 @@
                               "parameters": [
                                 "alvo",
                                 "=",
-                                "bocal_x + mira_lado * cos(mira_a) * alvo.d - alvo.Width() * .5",
+                                "pato.CenterX() + (mira_x - pato.CenterX()) * cos(alvo.giro) - (mira_y - (pato.Y() + pato.Height() * 0.68)) * sin(alvo.giro) - alvo.Width() * .5",
                                 "=",
-                                "bocal_y + sin(mira_a) * alvo.d - alvo.Height() * .5"
+                                "(pato.Y() + pato.Height() * 0.68) + (mira_x - pato.CenterX()) * sin(alvo.giro) + (mira_y - (pato.Y() + pato.Height() * 0.68)) * cos(alvo.giro) - alvo.Height() * .5"
                               ]
                             },
                             {
