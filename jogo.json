@@ -12231,12 +12231,6 @@
           "value": 25
         },
         {
-          "name": "f1_moedas",
-          "persistentUuid": "40ee2454-77ac-4ddf-84a3-f2e21c354dd5",
-          "type": "number",
-          "value": 500
-        },
-        {
           "name": "iframes_tempo",
           "persistentUuid": "d5c01132-648d-4778-b42a-072cb898be4a",
           "type": "number",
@@ -74266,18 +74260,6 @@
           "value": 1.2
         },
         {
-          "name": "teste_c",
-          "persistentUuid": "6390d9ba-5301-597c-a906-317703a98c36",
-          "type": "boolean",
-          "value": true
-        },
-        {
-          "name": "teste_c_corte",
-          "persistentUuid": "b4b442ea-961b-551e-8197-fae65f9b1bfc",
-          "type": "number",
-          "value": 0.25
-        },
-        {
           "name": "juizo_recarga",
           "persistentUuid": "142a29fc-0621-5176-bc45-f142cd59b575",
           "type": "number",
@@ -116554,44 +116536,6 @@
                   ]
                 },
                 {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "KeyFromTextJustPressed"
-                      },
-                      "parameters": [
-                        "",
-                        "\"x\""
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "vida",
-                        "=",
-                        "-10"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "vida_ref",
-                        "=",
-                        "pato.vida"
-                      ]
-                    }
-                  ]
-                },
-                {
                   "folded": true,
                   "type": "BuiltinCommonInstructions::Standard",
                   "conditions": [
@@ -120476,45 +120420,6 @@
                         "reaplicar_upgrades",
                         "False",
                         ""
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "parameters": []
-            },
-            {
-              "colorB": 228,
-              "colorG": 176,
-              "colorR": 74,
-              "creationTime": 0,
-              "folded": true,
-              "name": "Debug (remover antes da entrega)",
-              "source": "",
-              "type": "BuiltinCommonInstructions::Group",
-              "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "KeyFromTextJustPressed"
-                      },
-                      "parameters": [
-                        "",
-                        "\"F1\""
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetNumberVariable"
-                      },
-                      "parameters": [
-                        "moedas_total",
-                        "+",
-                        "pato.f1_moedas"
                       ]
                     }
                   ]
@@ -171353,78 +171258,6 @@
                       },
                       "parameters": [
                         "deus_feridas"
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "parameters": []
-            },
-            {
-              "colorB": 228,
-              "colorG": 176,
-              "colorR": 74,
-              "creationTime": 0,
-              "name": "Teste: C tira vida",
-              "source": "",
-              "type": "BuiltinCommonInstructions::Group",
-              "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "KeyFromTextJustPressed"
-                      },
-                      "parameters": [
-                        "",
-                        "\"c\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SceneInstancesCount"
-                      },
-                      "parameters": [
-                        "",
-                        "deus",
-                        ">",
-                        "0"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "BooleanObjectVariable"
-                      },
-                      "parameters": [
-                        "deus",
-                        "teste_c",
-                        "True",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "BooleanObjectVariable"
-                      },
-                      "parameters": [
-                        "deus",
-                        "morto",
-                        "False",
-                        ""
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "deus",
-                        "vida",
-                        "-",
-                        "deus.max_vida * deus.teste_c_corte"
                       ]
                     }
                   ]
