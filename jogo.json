@@ -88595,7 +88595,7 @@
           "name": "top_n",
           "persistentUuid": "e4d5f012-2690-579e-b52c-4ee1992221fb",
           "type": "number",
-          "value": 8
+          "value": 15
         },
         {
           "name": "y_dica_base",
@@ -88771,7 +88771,7 @@
           "name": "lin_h",
           "persistentUuid": "8b1365d3-b22e-5f92-9d62-4803c58379c4",
           "type": "number",
-          "value": 36
+          "value": 30
         },
         {
           "name": "opacidade",
@@ -88801,7 +88801,7 @@
           "name": "tam_linha",
           "persistentUuid": "52f8412a-1ee7-5f33-91f7-b6f6f7705fcd",
           "type": "number",
-          "value": 24
+          "value": 22
         },
         {
           "name": "tam_titulo",
@@ -88813,7 +88813,7 @@
           "name": "top_n",
           "persistentUuid": "a98b1325-1c16-5595-811e-2e3ec2a34cee",
           "type": "number",
-          "value": 5
+          "value": 8
         }
       ]
     },
@@ -110074,7 +110074,10 @@
                 "    parcial: [\"SESSAO PARCIAL: NAO ENTRA NO PLACAR\", \"ui_cor_dim\"],",
                 "    sem_placar: [\"PLACAR GLOBAL DESLIGADO\", \"ui_cor_dim\"],",
                 "  }[F.envio];",
-                "  if (estado) txt(\"estado\", estado[0], xe, y, n(\"tam_linha\"), cor(estado[1]));",
+                "  // em duas linhas (antes do \": \" e depois), para não entrar na tabela do meio",
+                "  const quebra = estado ? estado[0].indexOf(\": \") : -1;",
+                "  if (estado) (quebra < 0 ? [estado[0]] : [estado[0].slice(0, quebra + 1), estado[0].slice(quebra + 2)]).forEach((s, i) =>",
+                "    txt(\"estado\" + (i || \"\"), s, xe, y + i * n(\"lin_h\"), n(\"tam_linha\"), cor(estado[1])));",
                 "",
                 "  // placares da fase: pede quando o envio terminou (para esta corrida já aparecer)",
                 "  if (url && !st.pedido && F.envio !== \"enviando\") {",
