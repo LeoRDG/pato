@@ -36,8 +36,8 @@ async function token(e, nivel = 'Inferno', t0 = 1_000_000) {
 }
 
 test('fórmula igual à do jogo', () => {
-  // mesma conta do teste no navegador: 150 + 1000 + (900 - 30,4833) * 10 - 110 * 20 = 7645
-  assert.equal(pontos({ nivel: 'Inferno', pts_abates: 150, tempo: 30.4833, dano: 110, mortes: 0, idas_hub: 1 }), 7645);
+  // 150 + 1000 + (900 - 30,4833) * 10 - 110 * 20 - 1 ida ao hub * 200 = 7445
+  assert.equal(pontos({ nivel: 'Inferno', pts_abates: 150, tempo: 30.4833, dano: 110, mortes: 0, idas_hub: 1 }), 7445);
   assert.equal(limpaNome('  <script>Léo</script>  '), 'scriptLéoscript');
   assert.equal(limpaNome(''), 'Pato');
 });
@@ -48,7 +48,7 @@ test('corrida com token entra, com pontos do servidor, e aparece no placar', asy
   const r = await trata(post(BASE, corrida({ token: tk })), e, 1_000_000 + 301_000);
   const j = await r.json();
   assert.equal(r.status, 200, JSON.stringify(j));
-  assert.equal(j.pontos, 4000 + 1000 + 6000 - 1000 - 500);   // ignora o "pontos" que o jogo mandou
+  assert.equal(j.pontos, 4000 + 1000 + 6000 - 1000 - 1000);   // ignora o "pontos" que o jogo mandou
   assert.equal(j.posicao_tempo, 1);
   const top = await (await trata(new Request(`${BASE}?nivel=Inferno&tipo=tempo`), e)).json();
   assert.equal(top.linhas.length, 1);

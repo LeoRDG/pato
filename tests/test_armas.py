@@ -22,7 +22,8 @@ def dps(nome):
 
 def test_orcamento_de_dano_parecido():
     valores = {n: dps(n) for n in ('pistola', 'doze', 'minigun')}
-    assert all(75 <= x <= 100 for x in valores.values()), valores
+    # t229: a minigun passa um pouco (dano 7 -> 8) para pagar o giro antes de atirar e a mobilidade menor
+    assert all(75 <= x <= 110 for x in valores.values()), valores
 
 
 def test_reserva_de_municao_parecida():

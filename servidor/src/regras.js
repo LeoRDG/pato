@@ -5,13 +5,14 @@ export const REGRAS = {
   pts_conclusao: 1000,
   pts_segundo: 10,
   pts_dano: 20,
-  pts_morte: 500,
-  pts_ida_hub: 0,
+  pts_morte: 1000,
+  pts_ida_hub: 200,
   niveis: {
-    // tempo_ref: igual ao jogo. tempo_min / abates_max / pts_abates_max: limites folgados; aperte com os dados reais.
-    Inferno: { tempo_ref: 900, tempo_min: 60, abates_max: 600, pts_abates_max: 80000 },
-    Purgatorio: { tempo_ref: 900, tempo_min: 60, abates_max: 600, pts_abates_max: 80000 },
-    Paraiso: { tempo_ref: 600, tempo_min: 45, abates_max: 300, pts_abates_max: 80000 },
+    // tempo_ref: igual ao jogo. tempo_min / abates_max / pts_abates_max: limites folgados (uma corrida limpa no Inferno
+    // dá ~35 abates e ~6000 pontos de abate; invocados não contam, t229); aperte com os dados reais.
+    Inferno: { tempo_ref: 900, tempo_min: 60, abates_max: 200, pts_abates_max: 20000 },
+    Purgatorio: { tempo_ref: 900, tempo_min: 60, abates_max: 200, pts_abates_max: 20000 },
+    Paraiso: { tempo_ref: 600, tempo_min: 45, abates_max: 150, pts_abates_max: 20000 },
   },
   nome_max: 16,
   token_validade_ms: 7 * 24 * 3600 * 1000,   // longo: a sessão de uma fase pode ficar pausada no hub
