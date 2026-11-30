@@ -48,7 +48,6 @@ class MenosUpgrades(unittest.TestCase):
         self.assertIn('"loja_sel_trava", "=", "loja_trava"', loja)
         marca = '"fases_concluidas[CurrentSceneName()]", "True"'
         self.assertIn(marca, tx(m.folha(self.d, 'Portais')))
-        self.assertIn(marca, tx(next(l for l in self.d['layouts'] if l['name'] == 'Paraiso')))
         hubs = tx(m.folha(self.d, 'Hubs'))
         self.assertIn('TERMINE O', hubs)
         self.assertIn('"loja_sel_bloq", "=", "0"', hubs)

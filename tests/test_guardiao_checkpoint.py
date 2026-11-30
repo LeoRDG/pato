@@ -61,23 +61,24 @@ class GuardiaoCheckpoint(unittest.TestCase):
 
     def test_saida_fechada_sem_guardiao(self):
         (b,) = self.insts('barreira_empireo')
-        (c,) = self.insts('checkpoint_empireo')
+        (c,) = [i for i in self.insts('portal') if not any(v['name'] == 'final' for v in i['initialVariables'])]   # t232
         self.assertIn('barreira_empireo', self.grupos['Terreno'])
         self.assertIn('PlatformBehavior::PlatformBehavior', [x['type'] for x in self.o['barreira_empireo']['behaviors']])
         pato_meio = 180 / 2
         self.assertLess(b['x'] + b['width'] + pato_meio, self.cv['saida_x_min'], 'o pato não alcança a saída')
-        self.assertGreater(b['x'], c['x'] + 192, 'o checkpoint fica antes da barreira')
+        self.assertGreater(b['x'], c['x'] + 160, 'o portal fica antes da barreira')
         chao = -4096
         self.assertEqual(b['y'] + b['height'], chao)
         self.assertGreaterEqual(b['height'], 1536, 'alta demais para pular por cima')
-        self.assertEqual(c['y'] + 192, chao)
+        self.assertEqual(c['y'] + 224, chao)
         self.assertGreaterEqual(c['x'], 10624)
         apaga = [e for e in m.todos(self.cena['events']) if '"Delete"}, "parameters": ["barreira_empireo"' in tx(e.get('actions', []))]
         self.assertEqual(len(apaga), 1)
         self.assertNotIn('guardiao_morto', tx(apaga[0]['conditions']), 'a barreira some sem precisar matar o guardião (t150)')
-        saida = m.acha(self.cena['events'], 'Saída no Empíreo')
-        cena_ev = next(e for e in m.todos(saida['events']) if '"Scene"' in tx(e['actions']))
-        self.assertIn('["chefe_final_morto", "True", ""]', tx(cena_ev['conditions']))
+        # t232: a saída é um portal final, que só abre com o chefe final morto (Portais > Liberação do portal final)
+        self.assertIsNone(m.acha(self.cena['events'], 'Saída no Empíreo'))
+        (f,) = [i for i in self.insts('portal') if any(v['name'] == 'final' and v['value'] for v in i['initialVariables'])]
+        self.assertTrue(self.cv['saida_x_min'] <= f['x'] + 80 <= self.cv['saida_x_max'])
 
     def test_respawn_no_checkpoint_sem_luta(self):
         g = tx(self.check)

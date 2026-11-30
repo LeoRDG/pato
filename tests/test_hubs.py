@@ -53,9 +53,10 @@ class Hubs(unittest.TestCase):
         self.assertLess(i_troca, i_usa)
 
     def test_saida_do_paraiso_vai_para_o_hub(self):
-        g = next(e for e in self.cenas['Paraiso']['events'] if e.get('name') == 'Saída no Empíreo')
-        self.assertIn('"proxima_cena", "=", "hub"', json.dumps([e for e in g['events'] if 'actions' in e][0]['actions']))
-        self.assertEqual(self.var('Paraiso', 'proxima_cena'), 'Hub')     # o valor do editor fica
+        # t232: o Paraíso sai por portais, que trocam "Hub" pelo hub do reino (Portais > Hub do reino)
+        ps = [i for i in self.cenas['Paraiso']['instances'] if i['name'] == 'portal']
+        self.assertEqual(len(ps), 2)
+        self.assertEqual(self.var('Paraiso', 'hub'), 'HubParaiso')
 
     def test_hubs_novos_com_o_reino_certo(self):
         for nome, tiles, fundo, cor in [('HubPurgatorio', 'tiles_purgatorio', 'bg_purgatorio_longe_hub', (128, 138, 128)),

@@ -23,7 +23,6 @@ class TelaDeResultado(unittest.TestCase):
         entra = json.dumps(m.acha(m.folha(self.d, 'Portais')['events'], 'Entrar no portal'))
         self.assertIn('"Scene"}, "parameters": ["", "\\"Resultado\\""', entra)
         self.assertIn('"resultado_volta", "=", "portal.cena"', entra)
-        self.assertIn('"Resultado\\""', json.dumps(m.acha(m.cena(self.d, 'Paraiso')['events'], 'Saída no Empíreo')))
 
     def test_volta_e_desenho(self):
         volta = json.dumps(m.acha(self.r['events'], 'Voltar para o hub'))

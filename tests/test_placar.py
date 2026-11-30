@@ -38,7 +38,6 @@ class Placar(unittest.TestCase):
         entra = json.dumps(m.acha(m.folha(self.d, 'Portais')['events'], 'Entrar no portal'))
         self.assertIn('corrida.concluir', entra)
         self.assertIn('corrida.idas_hub', entra)
-        self.assertIn('corrida.concluir', json.dumps(m.acha(m.cena(self.d, 'Paraiso')['events'], 'Saída no Empíreo')))
 
 
 if __name__ == '__main__':

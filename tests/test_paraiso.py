@@ -54,10 +54,9 @@ class Paraiso(unittest.TestCase):
     def test_numeros_em_variaveis(self):
         txt = json.dumps(self.cena['events'])
         for v in ('fundo_parallax_x', 'fundo_parallax_y', 'fundo_dx', 'fundo_dy', 'saida_x_min', 'saida_x_max',
-                  'saida_y', 'proxima_cena', 'queda_y', 'queda_dano', 'retorno_x', 'retorno_y'):
+                  'saida_y', 'queda_y', 'queda_dano', 'retorno_x', 'retorno_y'):
             self.assertIn(v, self.var)
             self.assertIn(v, txt)
-        self.assertIn(self.var['proxima_cena'], [l['name'] for l in self.d['layouts']])
         ev = json.dumps(folha(self.d, 'CorrentesDeLuz'))
         for v in ('forca', 'ligada', 'desligada', 'aviso', 'defasagem', 'opacidade_ligada', 'opacidade_desligada', 'pisca_vel'):
             self.assertIn(f'corrente_luz.{v}', ev)

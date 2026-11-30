@@ -9936,70 +9936,6 @@
         "userAdded": true
       },
       {
-        "file": "assets/paraiso/deus/checkpoint_empireo/idle_00.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "assets/paraiso/deus/checkpoint_empireo/idle_00.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
-        "file": "assets/paraiso/deus/checkpoint_empireo/idle_01.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "assets/paraiso/deus/checkpoint_empireo/idle_01.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
-        "file": "assets/paraiso/deus/checkpoint_empireo/idle_02.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "assets/paraiso/deus/checkpoint_empireo/idle_02.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
-        "file": "assets/paraiso/deus/checkpoint_empireo/idle_03.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "assets/paraiso/deus/checkpoint_empireo/idle_03.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
-        "file": "assets/paraiso/deus/checkpoint_empireo/idle_04.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "assets/paraiso/deus/checkpoint_empireo/idle_04.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
-        "file": "assets/paraiso/deus/checkpoint_empireo/idle_05.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "assets/paraiso/deus/checkpoint_empireo/idle_05.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
-        "file": "assets/paraiso/deus/checkpoint_empireo/idle_06.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "assets/paraiso/deus/checkpoint_empireo/idle_06.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
-        "file": "assets/paraiso/deus/checkpoint_empireo/idle_07.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "assets/paraiso/deus/checkpoint_empireo/idle_07.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
         "file": "assets/paraiso/deus/asas_pato/idle_00.png",
         "kind": "image",
         "metadata": "",
@@ -67871,174 +67807,6 @@
     {
       "adaptCollisionMaskAutomatically": false,
       "assetStoreId": "",
-      "name": "checkpoint_empireo",
-      "persistentUuid": "9247e111-cec8-542b-8a7c-7aae4c575d52",
-      "type": "Sprite",
-      "updateIfNotVisible": false,
-      "variables": [
-        {
-          "name": "som_volume",
-          "persistentUuid": "cf5cc889-b7cc-5514-bb7a-5b40148ed756",
-          "type": "number",
-          "value": 80
-        }
-      ],
-      "effects": [],
-      "behaviors": [],
-      "animations": [
-        {
-          "name": "idle",
-          "useMultipleDirections": false,
-          "directions": [
-            {
-              "looping": true,
-              "timeBetweenFrames": 0.1,
-              "sprites": [
-                {
-                  "hasCustomCollisionMask": false,
-                  "image": "assets/paraiso/deus/checkpoint_empireo/idle_00.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": []
-                },
-                {
-                  "hasCustomCollisionMask": false,
-                  "image": "assets/paraiso/deus/checkpoint_empireo/idle_01.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": []
-                },
-                {
-                  "hasCustomCollisionMask": false,
-                  "image": "assets/paraiso/deus/checkpoint_empireo/idle_02.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": []
-                },
-                {
-                  "hasCustomCollisionMask": false,
-                  "image": "assets/paraiso/deus/checkpoint_empireo/idle_03.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": []
-                },
-                {
-                  "hasCustomCollisionMask": false,
-                  "image": "assets/paraiso/deus/checkpoint_empireo/idle_04.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": []
-                },
-                {
-                  "hasCustomCollisionMask": false,
-                  "image": "assets/paraiso/deus/checkpoint_empireo/idle_05.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": []
-                },
-                {
-                  "hasCustomCollisionMask": false,
-                  "image": "assets/paraiso/deus/checkpoint_empireo/idle_06.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": []
-                },
-                {
-                  "hasCustomCollisionMask": false,
-                  "image": "assets/paraiso/deus/checkpoint_empireo/idle_07.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": []
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "adaptCollisionMaskAutomatically": false,
-      "assetStoreId": "",
       "name": "asas_pato",
       "persistentUuid": "ff0e3206-34cf-5baa-9554-4633ca48f0ad",
       "type": "Sprite",
@@ -84022,9 +83790,6 @@
           },
           {
             "objectName": "bg_purgatorio_nevoa"
-          },
-          {
-            "objectName": "checkpoint_empireo"
           },
           {
             "objectName": "barreira_empireo"
@@ -102517,6 +102282,12 @@
           "persistentUuid": "42cebb5c-8709-4b13-96c7-e16a4a379a53",
           "type": "number",
           "value": 2.1
+        },
+        {
+          "name": "asas_som_volume",
+          "persistentUuid": "49498d62-51b5-43be-8544-9aed3d0374f2",
+          "type": "number",
+          "value": 80
         }
       ],
       "instances": [
@@ -103897,22 +103668,6 @@
         },
         {
           "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "",
-          "name": "checkpoint_empireo",
-          "persistentUuid": "0425a558-6186-5ff0-b1d0-3d5eb7ac5658",
-          "width": 0,
-          "x": 10750,
-          "y": -4288,
-          "zOrder": 2798,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
           "customSize": true,
           "height": 2048,
           "keepRatio": true,
@@ -103926,6 +103681,52 @@
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "portal",
+          "persistentUuid": "0b021b89-d164-497b-ad5d-55eb800f34e0",
+          "width": 0,
+          "x": 10766,
+          "y": -4320,
+          "zOrder": 2798,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "entrar_com_e",
+              "persistentUuid": "82b02c3a-98c8-420a-93d9-1418a3822431",
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "portal",
+          "persistentUuid": "221ce437-dd77-4dd4-834f-dabc58bdd1f7",
+          "width": 0,
+          "x": 11696,
+          "y": -4320,
+          "zOrder": 2798,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "final",
+              "persistentUuid": "237202b4-f9b7-4271-9d76-bf58f5ea1b2d",
+              "type": "boolean",
+              "value": true
+            }
+          ]
         }
       ],
       "objects": [],
@@ -105026,9 +104827,20 @@
                   },
                   "parameters": [
                     "pato",
-                    "checkpoint_empireo",
+                    "portal",
                     "",
                     "",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "BooleanObjectVariable"
+                  },
+                  "parameters": [
+                    "portal",
+                    "final",
+                    "False",
                     ""
                   ]
                 },
@@ -105096,7 +104908,7 @@
                   "parameters": [
                     "waypoints[CurrentSceneName()].x",
                     "=",
-                    "checkpoint_empireo.CenterX()"
+                    "portal.CenterX()"
                   ]
                 },
                 {
@@ -105106,7 +104918,7 @@
                   "parameters": [
                     "waypoints[CurrentSceneName()].y",
                     "=",
-                    "checkpoint_empireo.CenterY()"
+                    "portal.CenterY()"
                   ]
                 },
                 {
@@ -105127,19 +104939,8 @@
                     "",
                     "som_luz.wav",
                     "",
-                    "checkpoint_empireo.som_volume",
+                    "asas_som_volume",
                     "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "AnimatableCapability::AnimatableBehavior::SetName"
-                  },
-                  "parameters": [
-                    "checkpoint_empireo",
-                    "Animation",
-                    "=",
-                    "\"idle\""
                   ]
                 }
               ]
@@ -105191,200 +104992,6 @@
                     "asas_pato",
                     "=",
                     "pato.ZOrder() - 1"
-                  ]
-                }
-              ]
-            }
-          ],
-          "parameters": []
-        },
-        {
-          "colorB": 228,
-          "colorG": 176,
-          "colorR": 74,
-          "creationTime": 0,
-          "name": "Saída no Empíreo",
-          "source": "",
-          "type": "BuiltinCommonInstructions::Group",
-          "events": [
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "DepartScene"
-                  },
-                  "parameters": [
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "StringVariable"
-                  },
-                  "parameters": [
-                    "proxima_cena",
-                    "=",
-                    "\"Hub\""
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "proxima_cena",
-                    "=",
-                    "hub"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "BooleanObjectVariable"
-                  },
-                  "parameters": [
-                    "pato",
-                    "morto",
-                    "False",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "BuiltinCommonInstructions::CompareNumbers"
-                  },
-                  "parameters": [
-                    "pato.CenterX()",
-                    ">=",
-                    "saida_x_min"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "BuiltinCommonInstructions::CompareNumbers"
-                  },
-                  "parameters": [
-                    "pato.CenterX()",
-                    "<=",
-                    "saida_x_max"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "BuiltinCommonInstructions::CompareNumbers"
-                  },
-                  "parameters": [
-                    "pato.Y() + pato.Height()",
-                    "<=",
-                    "saida_y"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "BooleanVariable"
-                  },
-                  "parameters": [
-                    "chefe_final_morto",
-                    "True",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "BooleanVariable"
-                  },
-                  "parameters": [
-                    "luta",
-                    "False",
-                    ""
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "SetBooleanVariable"
-                  },
-                  "parameters": [
-                    "fases_concluidas[CurrentSceneName()]",
-                    "True",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Scene"
-                  },
-                  "parameters": [
-                    "",
-                    "proxima_cena",
-                    ""
-                  ]
-                }
-              ],
-              "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "BooleanVariable"
-                      },
-                      "parameters": [
-                        "corrida.ativa",
-                        "True",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "StringVariable"
-                      },
-                      "parameters": [
-                        "corrida.nivel",
-                        "=",
-                        "CurrentSceneName()"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetBooleanVariable"
-                      },
-                      "parameters": [
-                        "corrida.concluir",
-                        "True",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "resultado_volta",
-                        "=",
-                        "proxima_cena"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "Scene"
-                      },
-                      "parameters": [
-                        "",
-                        "\"Resultado\"",
-                        ""
-                      ]
-                    }
                   ]
                 }
               ]

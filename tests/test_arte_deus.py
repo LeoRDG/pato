@@ -18,7 +18,6 @@ ANIMS = {
     f'{D}/aura': (780, 780, {'idle': 8}),
     f'{D}/escudo': (720, 720, {'idle': 6}),
     'assets/inimigos/ceu/canalizador': (128, 128, {'idle': 6, 'canalizar': 6, 'morte': 8}),
-    f'{P}/checkpoint_empireo': (192, 192, {'idle': 8}),
     f'{P}/asas_pato': (60, 36, {'idle': 6, 'bater': 6}),
 }
 SOLTAS = {f'{P}/fragmento_1.png': (96, 96), f'{P}/fragmento_2.png': (126, 126), f'{P}/fragmento_3.png': (156, 156),

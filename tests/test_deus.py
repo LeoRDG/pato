@@ -98,9 +98,7 @@ class Deus(unittest.TestCase):
         self.assertIn(f'"{g.ACAO_LUZ_AMBIENTE}"', a)
         fim = m.acha(self.cena['events'], 'Fim da luta')
         self.assertIn('"SceneInstancesCount"}, "parameters": ["", "deus_olho", "=", "0"]', tx(fim))
-        saida = m.acha(self.cena['events'], 'Saída no Empíreo')
-        sai = next(x for x in m.todos(saida['events']) if '"Scene"' in tx(x['actions']))
-        self.assertIn('["luta", "False", ""]', tx(sai['conditions']))
+        self.assertIsNone(m.acha(self.cena['events'], 'Saída no Empíreo'))   # t232: sai pelo portal final
 
     def test_variaveis_usadas_existem(self):
         texto = tx(self.deus)
