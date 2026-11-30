@@ -17,7 +17,7 @@ class Dificuldade(unittest.TestCase):
             primeiro = m.acha(m.folha(self.d, folha)['events'], grupo)['events'][0]
             self.assertIn('dificuldade_dano', json.dumps(primeiro), folha)
         g = {v['name']: v.get('value') for v in self.d['variables']}
-        self.assertLess(g['dificuldade_dano'], 1)
+        self.assertLessEqual(g['dificuldade_dano'], 1)   # t235: dano cheio
 
     def test_mortes_de_proposito_nao_escaladas(self):
         for x in self.d['externalEvents']:
