@@ -12034,6 +12034,70 @@
         "name": "assets/hud/arma_sniper.png",
         "smoothed": false,
         "userAdded": true
+      },
+      {
+        "file": "assets/inimigos/purgatorio/sapo/frogger_death_00.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "frogger_death_00.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/inimigos/purgatorio/sapo/frogger_death_01.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "frogger_death_01.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/inimigos/purgatorio/sapo/frogger_death_02.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "frogger_death_02.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/inimigos/purgatorio/sapo/frogger_death_03.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "frogger_death_03.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/inimigos/purgatorio/sapo/frogger_death_04.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "frogger_death_04.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/inimigos/purgatorio/sapo/frogger_death_05.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "frogger_death_05.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/inimigos/purgatorio/sapo/frogger_death_06.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "frogger_death_06.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/inimigos/purgatorio/sapo/frogger_death_07.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "frogger_death_07.png",
+        "smoothed": false,
+        "userAdded": true
       }
     ]
   },
@@ -13690,20 +13754,7 @@
           "value": 0
         }
       ],
-      "effects": [
-        {
-          "effectType": "MotionBlur",
-          "name": "Effect",
-          "doubleParameters": {
-            "kernelSize": 5,
-            "offset": 0,
-            "velocityX": 0,
-            "velocityY": 0
-          },
-          "stringParameters": {},
-          "booleanParameters": {}
-        }
-      ],
+      "effects": [],
       "behaviors": [
         {
           "name": "DestruirFora",
@@ -14262,6 +14313,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [
@@ -15642,6 +15707,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [],
@@ -16233,20 +16312,7 @@
           "value": 0
         }
       ],
-      "effects": [
-        {
-          "effectType": "MotionBlur",
-          "name": "Effect",
-          "doubleParameters": {
-            "kernelSize": 5,
-            "offset": 0,
-            "velocityX": 0,
-            "velocityY": 0
-          },
-          "stringParameters": {},
-          "booleanParameters": {}
-        }
-      ],
+      "effects": [],
       "behaviors": [
         {
           "name": "DestruirFora",
@@ -19139,6 +19205,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [
@@ -22960,6 +23040,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [
@@ -25825,6 +25919,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [
@@ -28426,6 +28534,594 @@
                       },
                       {
                         "x": 224,
+                        "y": 128
+                      },
+                      {
+                        "x": 164.5,
+                        "y": 128
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "morte",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "frogger_hurt_00.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 157.5,
+                        "y": 105.5
+                      },
+                      {
+                        "x": 176,
+                        "y": 82.5
+                      },
+                      {
+                        "x": 201.5,
+                        "y": 71
+                      },
+                      {
+                        "x": 218,
+                        "y": 76.5
+                      },
+                      {
+                        "x": 226.5,
+                        "y": 89.5
+                      },
+                      {
+                        "x": 217.5,
+                        "y": 128
+                      },
+                      {
+                        "x": 164.5,
+                        "y": 128
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "frogger_hurt_01.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 157.5,
+                        "y": 105.5
+                      },
+                      {
+                        "x": 176,
+                        "y": 82.5
+                      },
+                      {
+                        "x": 201.5,
+                        "y": 71
+                      },
+                      {
+                        "x": 218,
+                        "y": 76.5
+                      },
+                      {
+                        "x": 226.5,
+                        "y": 89.5
+                      },
+                      {
+                        "x": 217.5,
+                        "y": 128
+                      },
+                      {
+                        "x": 164.5,
+                        "y": 128
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "frogger_hurt_02.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 157.5,
+                        "y": 105.5
+                      },
+                      {
+                        "x": 176,
+                        "y": 82.5
+                      },
+                      {
+                        "x": 201.5,
+                        "y": 71
+                      },
+                      {
+                        "x": 218,
+                        "y": 76.5
+                      },
+                      {
+                        "x": 226.5,
+                        "y": 89.5
+                      },
+                      {
+                        "x": 217.5,
+                        "y": 128
+                      },
+                      {
+                        "x": 164.5,
+                        "y": 128
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "frogger_hurt_03.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 157.5,
+                        "y": 105.5
+                      },
+                      {
+                        "x": 176,
+                        "y": 82.5
+                      },
+                      {
+                        "x": 201.5,
+                        "y": 71
+                      },
+                      {
+                        "x": 218,
+                        "y": 76.5
+                      },
+                      {
+                        "x": 226.5,
+                        "y": 89.5
+                      },
+                      {
+                        "x": 217.5,
+                        "y": 128
+                      },
+                      {
+                        "x": 164.5,
+                        "y": 128
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "frogger_death_00.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 157.5,
+                        "y": 105.5
+                      },
+                      {
+                        "x": 176,
+                        "y": 82.5
+                      },
+                      {
+                        "x": 201.5,
+                        "y": 71
+                      },
+                      {
+                        "x": 218,
+                        "y": 76.5
+                      },
+                      {
+                        "x": 226.5,
+                        "y": 89.5
+                      },
+                      {
+                        "x": 217.5,
+                        "y": 128
+                      },
+                      {
+                        "x": 164.5,
+                        "y": 128
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "frogger_death_01.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 157.5,
+                        "y": 105.5
+                      },
+                      {
+                        "x": 176,
+                        "y": 82.5
+                      },
+                      {
+                        "x": 201.5,
+                        "y": 71
+                      },
+                      {
+                        "x": 218,
+                        "y": 76.5
+                      },
+                      {
+                        "x": 226.5,
+                        "y": 89.5
+                      },
+                      {
+                        "x": 217.5,
+                        "y": 128
+                      },
+                      {
+                        "x": 164.5,
+                        "y": 128
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "frogger_death_02.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 157.5,
+                        "y": 105.5
+                      },
+                      {
+                        "x": 176,
+                        "y": 82.5
+                      },
+                      {
+                        "x": 201.5,
+                        "y": 71
+                      },
+                      {
+                        "x": 218,
+                        "y": 76.5
+                      },
+                      {
+                        "x": 226.5,
+                        "y": 89.5
+                      },
+                      {
+                        "x": 217.5,
+                        "y": 128
+                      },
+                      {
+                        "x": 164.5,
+                        "y": 128
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "frogger_death_03.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 157.5,
+                        "y": 105.5
+                      },
+                      {
+                        "x": 176,
+                        "y": 82.5
+                      },
+                      {
+                        "x": 201.5,
+                        "y": 71
+                      },
+                      {
+                        "x": 218,
+                        "y": 76.5
+                      },
+                      {
+                        "x": 226.5,
+                        "y": 89.5
+                      },
+                      {
+                        "x": 217.5,
+                        "y": 128
+                      },
+                      {
+                        "x": 164.5,
+                        "y": 128
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "frogger_death_04.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 157.5,
+                        "y": 105.5
+                      },
+                      {
+                        "x": 176,
+                        "y": 82.5
+                      },
+                      {
+                        "x": 201.5,
+                        "y": 71
+                      },
+                      {
+                        "x": 218,
+                        "y": 76.5
+                      },
+                      {
+                        "x": 226.5,
+                        "y": 89.5
+                      },
+                      {
+                        "x": 217.5,
+                        "y": 128
+                      },
+                      {
+                        "x": 164.5,
+                        "y": 128
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "frogger_death_05.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 157.5,
+                        "y": 105.5
+                      },
+                      {
+                        "x": 176,
+                        "y": 82.5
+                      },
+                      {
+                        "x": 201.5,
+                        "y": 71
+                      },
+                      {
+                        "x": 218,
+                        "y": 76.5
+                      },
+                      {
+                        "x": 226.5,
+                        "y": 89.5
+                      },
+                      {
+                        "x": 217.5,
+                        "y": 128
+                      },
+                      {
+                        "x": 164.5,
+                        "y": 128
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "frogger_death_06.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 157.5,
+                        "y": 105.5
+                      },
+                      {
+                        "x": 176,
+                        "y": 82.5
+                      },
+                      {
+                        "x": 201.5,
+                        "y": 71
+                      },
+                      {
+                        "x": 218,
+                        "y": 76.5
+                      },
+                      {
+                        "x": 226.5,
+                        "y": 89.5
+                      },
+                      {
+                        "x": 217.5,
+                        "y": 128
+                      },
+                      {
+                        "x": 164.5,
+                        "y": 128
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "frogger_death_07.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 157.5,
+                        "y": 105.5
+                      },
+                      {
+                        "x": 176,
+                        "y": 82.5
+                      },
+                      {
+                        "x": 201.5,
+                        "y": 71
+                      },
+                      {
+                        "x": 218,
+                        "y": 76.5
+                      },
+                      {
+                        "x": 226.5,
+                        "y": 89.5
+                      },
+                      {
+                        "x": 217.5,
                         "y": 128
                       },
                       {
@@ -32601,6 +33297,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [
@@ -33990,6 +34700,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [
@@ -35049,6 +35773,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [],
@@ -36045,6 +36783,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [],
@@ -36937,6 +37689,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [],
@@ -37699,6 +38465,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [
@@ -38571,6 +39351,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [],
@@ -39465,6 +40259,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [],
@@ -40257,6 +41065,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [],
@@ -42057,6 +42879,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [
@@ -54134,6 +54970,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [],
@@ -55466,6 +56316,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [],
@@ -56864,6 +57728,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [],
@@ -58616,6 +59494,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [
@@ -60909,6 +61801,20 @@
           },
           "stringParameters": {},
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [
@@ -70927,7 +71833,22 @@
           "value": 0
         }
       ],
-      "effects": [],
+      "effects": [
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
+        }
+      ],
       "behaviors": [],
       "animations": [
         {
@@ -74977,6 +75898,20 @@
             "color": "255;220;120"
           },
           "booleanParameters": {}
+        },
+        {
+          "effectType": "HslAdjustment",
+          "name": "Clarao",
+          "doubleParameters": {
+            "hue": 0,
+            "saturation": 0,
+            "lightness": 0,
+            "alpha": 1
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
         }
       ],
       "behaviors": [],
@@ -89250,6 +90185,223 @@
       "persistentUuid": "4a90c779-4904-4d1b-bd35-0fa99875854e",
       "type": "number",
       "value": 0
+    },
+    {
+      "name": "efeitos",
+      "persistentUuid": "2b0ed2aa-b629-5dc9-802c-b62dcf0b89d9",
+      "type": "structure",
+      "children": [
+        {
+          "name": "flash_dano_dur",
+          "persistentUuid": "3efb1a33-8a1d-5164-bfae-e0b39beceb1e",
+          "type": "number",
+          "value": 0.07
+        },
+        {
+          "name": "flash_dano_luz",
+          "persistentUuid": "f2abfc7e-617f-522b-8255-c2a9c8e28556",
+          "type": "number",
+          "value": 0.8
+        },
+        {
+          "name": "morte_flash_dur",
+          "persistentUuid": "d01ef23d-5b45-5528-9d41-4acf8f678bbc",
+          "type": "number",
+          "value": 0.12
+        },
+        {
+          "name": "morte_fade_dur",
+          "persistentUuid": "2e2647d9-aa77-560c-87e4-1f5fea26619f",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "morte_burst_qtd",
+          "persistentUuid": "a6df0f77-117c-53eb-8707-b4bb289cc52f",
+          "type": "number",
+          "value": 3
+        },
+        {
+          "name": "morte_burst_espalha",
+          "persistentUuid": "05e24b6c-c65f-52d0-9684-de2b758a7ad3",
+          "type": "number",
+          "value": 0.6
+        },
+        {
+          "name": "morte_burst_angulo",
+          "persistentUuid": "87bcd8f2-5e1e-50cd-bd50-eb3d1dc291e1",
+          "type": "number",
+          "value": 120
+        },
+        {
+          "name": "hitstop_escala",
+          "persistentUuid": "be97640f-d8d4-5ec1-a45e-1caadd601e82",
+          "type": "number",
+          "value": 0.05
+        },
+        {
+          "name": "hitstop_morte",
+          "persistentUuid": "bcad1033-588a-5fd6-865a-a13d1b6c3553",
+          "type": "number",
+          "value": 0.035
+        },
+        {
+          "name": "hitstop_golpe",
+          "persistentUuid": "17a9a493-4a39-5484-baf7-cc8cff328070",
+          "type": "number",
+          "value": 0.05
+        },
+        {
+          "name": "hitstop_golpe_dano",
+          "persistentUuid": "01619def-6ddf-5190-96aa-199c99460854",
+          "type": "number",
+          "value": 120
+        },
+        {
+          "name": "hitstop_chefe",
+          "persistentUuid": "ca556e78-e9d1-5c47-a68d-c1aaf9b350e6",
+          "type": "number",
+          "value": 0.25
+        },
+        {
+          "name": "hitstop_espera",
+          "persistentUuid": "0c838c15-6d5e-54d9-80f8-09ddc661928b",
+          "type": "number",
+          "value": 0.1
+        },
+        {
+          "name": "dash_eco_intervalo",
+          "persistentUuid": "8176da55-9a47-5178-ab23-0a8290820225",
+          "type": "number",
+          "value": 0.035
+        },
+        {
+          "name": "dash_eco_vida",
+          "persistentUuid": "d0d80192-2c55-5bfe-829d-e5e82f785fc3",
+          "type": "number",
+          "value": 0.2
+        },
+        {
+          "name": "dash_eco_opacidade",
+          "persistentUuid": "a9be8399-1afe-52ce-80bc-31a045cbc75f",
+          "type": "number",
+          "value": 0.45
+        },
+        {
+          "name": "dash_eco_cor",
+          "persistentUuid": "4e50d68e-1c4e-532a-8be7-340e5467eb8d",
+          "type": "string",
+          "value": "255;255;255"
+        },
+        {
+          "name": "squash_pouso",
+          "persistentUuid": "28358713-baec-5636-91f8-8743dd258e3b",
+          "type": "number",
+          "value": 0.22
+        },
+        {
+          "name": "squash_queda_min",
+          "persistentUuid": "7bc6c9d5-679d-5fa7-8cfc-1f53174c034c",
+          "type": "number",
+          "value": 300
+        },
+        {
+          "name": "squash_queda_ref",
+          "persistentUuid": "074a7675-518d-5be5-b5b7-3a4839a5ed49",
+          "type": "number",
+          "value": 1400
+        },
+        {
+          "name": "squash_dur",
+          "persistentUuid": "6840a22c-5342-5664-85ac-69ec8330f261",
+          "type": "number",
+          "value": 0.14
+        },
+        {
+          "name": "stretch_pulo",
+          "persistentUuid": "fdbfe1c0-8191-57f5-bfc3-c525311cbf2d",
+          "type": "number",
+          "value": 0.14
+        },
+        {
+          "name": "stretch_dur",
+          "persistentUuid": "d4fde1a9-fe8c-58b7-aaf4-5f767f26e7eb",
+          "type": "number",
+          "value": 0.16
+        },
+        {
+          "name": "transicao_saida",
+          "persistentUuid": "8a0d51b2-724e-517e-bc4c-d45d75667e4c",
+          "type": "number",
+          "value": 0.25
+        },
+        {
+          "name": "transicao_entrada",
+          "persistentUuid": "5f7241f3-b389-559f-984a-c898d25655ca",
+          "type": "number",
+          "value": 0.35
+        },
+        {
+          "name": "transicao_cor",
+          "persistentUuid": "309268b7-2c1d-5f2a-9463-176b71ce9d0e",
+          "type": "string",
+          "value": "0;0;0"
+        },
+        {
+          "name": "rastro_bala_tempo",
+          "persistentUuid": "4f781eec-f666-52b6-8ad6-47d17135f3cf",
+          "type": "number",
+          "value": 0.04
+        },
+        {
+          "name": "rastro_bala_max",
+          "persistentUuid": "784ac976-2a22-577a-9ea9-9cf9fa44d117",
+          "type": "number",
+          "value": 120
+        },
+        {
+          "name": "rastro_bala_espessura",
+          "persistentUuid": "a0d99890-819a-552b-8f89-a883baa85368",
+          "type": "number",
+          "value": 3
+        },
+        {
+          "name": "rastro_bala_segmentos",
+          "persistentUuid": "797cf5ce-6903-5fe5-aeee-149b6b36a4f5",
+          "type": "number",
+          "value": 3
+        },
+        {
+          "name": "rastro_bala_cor",
+          "persistentUuid": "16982612-be34-5cde-acd2-4ec8f52c1d57",
+          "type": "string",
+          "value": "255;230;150"
+        },
+        {
+          "name": "rastro_bala_opacidade",
+          "persistentUuid": "cde00cd2-e161-56bb-8ebb-b34d40946042",
+          "type": "number",
+          "value": 0.5
+        },
+        {
+          "name": "rastro_inimigo_cor",
+          "persistentUuid": "39a4b306-2088-574d-b496-1a1028aa5846",
+          "type": "string",
+          "value": "255;150;110"
+        },
+        {
+          "name": "rastro_inimigo_opacidade",
+          "persistentUuid": "8bb3b980-65ab-5c57-a0f6-b59d238b8730",
+          "type": "number",
+          "value": 0.3
+        },
+        {
+          "name": "moeda_brilho_mult_min",
+          "persistentUuid": "d3c51cc3-f389-5b4b-b9ae-24ba50ac5c7e",
+          "type": "number",
+          "value": 5
+        }
+      ]
     }
   ],
   "layouts": [
@@ -98355,7 +99507,24 @@
               "width": 0
             }
           ],
-          "effects": []
+          "effects": [
+            {
+              "effectType": "Adjustment",
+              "name": "Clima",
+              "doubleParameters": {
+                "alpha": 1,
+                "blue": 0.92,
+                "brightness": 0.95,
+                "contrast": 1.06,
+                "gamma": 1,
+                "green": 0.96,
+                "red": 1.04,
+                "saturation": 1.05
+              },
+              "stringParameters": {},
+              "booleanParameters": {}
+            }
+          ]
         },
         {
           "ambientLightColorB": 200,
@@ -101907,7 +103076,24 @@
               "width": 0
             }
           ],
-          "effects": []
+          "effects": [
+            {
+              "effectType": "Adjustment",
+              "name": "Clima",
+              "doubleParameters": {
+                "alpha": 1,
+                "blue": 1.04,
+                "brightness": 0.92,
+                "contrast": 1.06,
+                "gamma": 1,
+                "green": 1,
+                "red": 0.94,
+                "saturation": 0.8
+              },
+              "stringParameters": {},
+              "booleanParameters": {}
+            }
+          ]
         },
         {
           "ambientLightColorB": 200,
@@ -110303,6 +111489,90 @@
       "associatedLayout": "Hub",
       "name": "Jogador",
       "events": [
+        {
+          "type": "BuiltinCommonInstructions::Group",
+          "colorB": 228,
+          "colorG": 176,
+          "colorR": 74,
+          "creationTime": 0,
+          "name": "Transição de cena",
+          "source": "",
+          "parameters": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 109,
+                "g": 230,
+                "r": 255,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Transição de cena (t243): escurece antes de trocar de cena e clareia ao chegar (efeitos.transicao_saida, transicao_entrada, transicao_cor)."
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Transição de cena (t243): ao trocar de cena a tela escurece e a cena nova clareia. Números em efeitos.*",
+                "// (transicao_saida, transicao_entrada, transicao_cor). Enquanto escurece os eventos da cena param: o Scene() fica",
+                "// pendente e nada que roda junto dele (contadores da corrida, waypoints) roda de novo.",
+                "const cena = runtimeScene;",
+                "if (!cena.__transicao) {",
+                "  const E = cena.getGame().getVariables().get(\"efeitos\");",
+                "  const num = (k) => E.getChild(k).getAsNumber();",
+                "  const T = cena.__transicao = { ini: performance.now(), saida: null, g: null };",
+                "  const pede = cena.requestChange.bind(cena);",
+                "  cena.requestChange = function (mudanca, nome) {",
+                "    const R = gdjs.SceneChangeRequest;",
+                "    if (T.saida) return;   // já está saindo: vale a primeira troca pedida",
+                "    if (num(\"transicao_saida\") > 0 && nome && (mudanca === R.REPLACE_SCENE || mudanca === R.CLEAR_SCENES)) {",
+                "      T.saida = { mudanca, nome, ini: performance.now(), feita: false };",
+                "      return;",
+                "    }",
+                "    return pede(mudanca, nome);",
+                "  };",
+                "  T.passo = () => {",
+                "    const agora = performance.now();",
+                "    let a = 0;",
+                "    const ent = num(\"transicao_entrada\");",
+                "    if (ent > 0) a = Math.max(0, 1 - (agora - T.ini) / (ent * 1000));",
+                "    if (T.saida) {",
+                "      const k = (agora - T.saida.ini) / (Math.max(0.001, num(\"transicao_saida\")) * 1000);",
+                "      a = Math.max(a, Math.min(1, k));",
+                "      if (k >= 1 && !T.saida.feita) { T.saida.feita = true; pede(T.saida.mudanca, T.saida.nome); }",
+                "    }",
+                "    const camada = cena.getLayer(cena.hasLayer(\"HUD\") ? \"HUD\" : \"\");",
+                "    if (!T.g) {",
+                "      T.g = new PIXI.Graphics();",
+                "      T.g.zIndex = 1e9;",
+                "      camada.getRenderer().getRendererObject().addChild(T.g);",
+                "    }",
+                "    const g = T.g;",
+                "    g.clear();",
+                "    g.visible = a > 0.001;",
+                "    if (g.visible) {",
+                "      const c = E.getChild(\"transicao_cor\").getAsString().split(\";\").map(Number);",
+                "      const w = camada.getCameraWidth(), h = camada.getCameraHeight();",
+                "      g.beginFill(((c[0] & 255) << 16) | ((c[1] & 255) << 8) | (c[2] & 255), a);",
+                "      g.drawRect(camada.getCameraX() - w, camada.getCameraY() - h, 2 * w, 2 * h);",
+                "      g.endFill();",
+                "    }",
+                "  };",
+                "  const eventos = cena._eventsFunction;",
+                "  cena._eventsFunction = function (...args) {",
+                "    if (!T.saida) eventos.apply(this, args);",
+                "    T.passo();",
+                "  };",
+                "  T.passo();",
+                "}"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
+        },
         {
           "colorB": 0,
           "colorG": 0,
@@ -128226,7 +129496,7 @@
                     "Inimigo",
                     "Opacity",
                     "=",
-                    "max(0, 255 * (1 - Inimigo.ObjectTimerElapsedTime(\"morte\")))"
+                    "max(0, 255 * (1 - Inimigo.ObjectTimerElapsedTime(\"morte\") / max(0.01, GlobalVariable(efeitos.morte_fade_dur))))"
                   ]
                 }
               ]
@@ -128312,7 +129582,7 @@
                     "Inimigo",
                     "\"morte\"",
                     ">",
-                    "1"
+                    "GlobalVariable(efeitos.morte_fade_dur)"
                   ]
                 }
               ],
@@ -129948,6 +131218,245 @@
             }
           ],
           "parameters": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::Group",
+          "colorB": 228,
+          "colorG": 176,
+          "colorR": 74,
+          "creationTime": 0,
+          "name": "Efeitos visuais",
+          "source": "",
+          "parameters": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 109,
+                "g": 230,
+                "r": 255,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Efeitos visuais (t243): clarão no dano, parada curta, sangue na morte, eco do dash, pato amassa/estica, rastro das balas, brilho só nas moedas x5/x10. Números em efeitos.* (global)."
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Efeitos visuais (t243). Números em efeitos.* (variável global); objects = instâncias do grupo Inimigo.",
+                "// Clarão no dano, parada curta (hitstop), sangue extra na morte, eco do dash, pato amassa/estica no desenho,",
+                "// rastro das balas e brilho só nas moedas x5/x10.",
+                "const cena = runtimeScene, jogo = cena.getGame();",
+                "const E = jogo.getVariables().get(\"efeitos\");",
+                "const num = (k) => E.getChild(k).getAsNumber();",
+                "const cor = (k) => {",
+                "  const c = E.getChild(k).getAsString().split(\";\").map(Number);",
+                "  return ((c[0] & 255) << 16) | ((c[1] & 255) << 8) | (c[2] & 255);",
+                "};",
+                "const D = jogo.getVariables().get(\"desempenho\");",
+                "const cel = gdjs.evtTools.common.isMobile() || D.getChild(\"forcar_celular\").getAsBoolean();",
+                "const semFiltros = cel && D.getChild(\"sem_filtros_celular\").getAsBoolean();",
+                "const tm = cena.getTimeManager();",
+                "const dt = tm.getElapsedTime() / 1000;   // segundos de jogo (já com a escala de tempo)",
+                "const agora = performance.now();         // tempo real: a parada não pode depender da própria escala",
+                "const S = cena.__efeitos || (cena.__efeitos = { t: 0, hsFim: 0, hsUlt: -1e9, hsEscala: 1, ecoT: 0, ecos: [], rastros: {}, pato: null });",
+                "S.t += dt;",
+                "",
+                "// clima das camadas (Inferno, Purgatório): fora no celular",
+                "if (!S.camadas) {",
+                "  S.camadas = true;",
+                "  if (semFiltros && cena.hasLayer(\"Fundo\") && cena.getLayer(\"Fundo\").hasEffect(\"Clima\")) {",
+                "    cena.getLayer(\"Fundo\").enableEffect(\"Clima\", false);",
+                "  }",
+                "}",
+                "",
+                "// parada curta",
+                "if (S.hsFim && agora >= S.hsFim) {",
+                "  if (tm.getTimeScale() === S.hsEscala) tm.setTimeScale(1);   // se outra coisa mudou a escala, fica a dela",
+                "  S.hsFim = 0;",
+                "}",
+                "const parada = (dur) => {",
+                "  if (!(dur > 0)) return;",
+                "  if (S.hsFim) { S.hsFim = Math.max(S.hsFim, agora + dur * 1000); return; }",
+                "  if (tm.getTimeScale() !== 1 || agora - S.hsUlt < num(\"hitstop_espera\") * 1000) return;",
+                "  S.hsEscala = num(\"hitstop_escala\");",
+                "  tm.setTimeScale(S.hsEscala);",
+                "  S.hsFim = agora + dur * 1000;",
+                "  S.hsUlt = agora;",
+                "};",
+                "",
+                "// clarão (efeito \"Clarao\" do objeto)",
+                "const clarao = (o, dur) => {",
+                "  if (!(dur > 0) || !o.hasEffect(\"Clarao\")) return;",
+                "  o.enableEffect(\"Clarao\", true);",
+                "  o.setEffectDoubleParameter(\"Clarao\", \"lightness\", num(\"flash_dano_luz\"));",
+                "  o.__claraoFim = Math.max(o.__claraoFim || 0, S.t + dur);",
+                "};",
+                "",
+                "// morte: clarão, parada e jatos do sangue do inimigo",
+                "const morre = (o, v) => {",
+                "  clarao(o, num(\"morte_flash_dur\"));",
+                "  const chefe = v.has(\"chefe_final\") && v.get(\"chefe_final\").getAsBoolean();",
+                "  parada(num(chefe ? \"hitstop_chefe\" : \"hitstop_morte\"));",
+                "  const sangue = v.has(\"sangue\") ? v.get(\"sangue\").getAsString() : \"\";",
+                "  if (!sangue) return;",
+                "  const caixa = o.getAABB();",
+                "  const w = caixa.max[0] - caixa.min[0], h = caixa.max[1] - caixa.min[1];",
+                "  const cx = (caixa.min[0] + caixa.max[0]) / 2, cy = (caixa.min[1] + caixa.max[1]) / 2;",
+                "  const esp = num(\"morte_burst_espalha\"), abre = num(\"morte_burst_angulo\");",
+                "  for (let i = 0; i < Math.round(num(\"morte_burst_qtd\")); i++) {",
+                "    const p = cena.createObject(\"sangue_\" + sangue);",
+                "    if (!p) break;",
+                "    p.setLayer(o.getLayer());",
+                "    p.setZOrder(o.getZOrder() + 1);",
+                "    p.setPosition(cx + (Math.random() - 0.5) * w * esp, cy + (Math.random() - 0.5) * h * esp);",
+                "    p.setAngle(-90 + (Math.random() - 0.5) * abre);",
+                "  }",
+                "};",
+                "",
+                "for (const o of objects) {",
+                "  const v = o.getVariables();",
+                "  if (!v.has(\"vida\")) continue;",
+                "  const vida = v.get(\"vida\").getAsNumber();",
+                "  const morto = v.has(\"morto\") && v.get(\"morto\").getAsBoolean();",
+                "  const fase = v.has(\"fase\") ? v.get(\"fase\").getAsNumber() : 0;",
+                "  if (o.__vidaVista === undefined) {",
+                "    o.__vidaVista = vida; o.__mortoVisto = morto; o.__faseVista = fase; o.__claraoFim = 0;",
+                "    continue;",
+                "  }",
+                "  const perdeu = o.__vidaVista - vida;",
+                "  o.__vidaVista = vida;",
+                "  if (perdeu > 0) {",
+                "    clarao(o, num(\"flash_dano_dur\"));",
+                "    if (perdeu >= num(\"hitstop_golpe_dano\")) parada(num(\"hitstop_golpe\"));",
+                "  }",
+                "  if (morto && !o.__mortoVisto) morre(o, v);",
+                "  o.__mortoVisto = morto;",
+                "  if (fase > o.__faseVista) parada(num(\"hitstop_chefe\"));",
+                "  o.__faseVista = fase;",
+                "  if (o.__claraoFim && S.t >= o.__claraoFim) o.__claraoFim = 0;",
+                "  // fora do clarão o efeito fica desligado (sem passe de filtro)",
+                "  if (!o.__claraoFim && o.hasEffect(\"Clarao\") && o.isEffectEnabled(\"Clarao\")) o.enableEffect(\"Clarao\", false);",
+                "}",
+                "",
+                "// pato: amassa no pouso, estica no pulo (só no desenho) e deixa eco no dash",
+                "const P = S.pato || (S.pato = { chao: true, subida: 0, queda: 0, a: 0, ini: -1, dur: 1, sx: 1, sy: 1 });",
+                "P.sx = 1; P.sy = 1;",
+                "const pato = (cena.getObjects(\"pato\") || [])[0];",
+                "if (pato) {",
+                "  const vivo = !pato.getVariables().get(\"morto\").getAsBoolean();",
+                "  const pf = pato.getBehavior(\"PlatformerObject\");",
+                "  if (pf) {",
+                "    const chao = pf.isOnFloor(), subida = pf.getCurrentJumpSpeed(), queda = pf.getCurrentFallSpeed();",
+                "    if (chao && !P.chao) {",
+                "      const qmin = num(\"squash_queda_min\");",
+                "      const f = Math.min(1, Math.max(0, (P.queda - qmin) / Math.max(1, num(\"squash_queda_ref\") - qmin)));",
+                "      if (f > 0) { P.a = -num(\"squash_pouso\") * f; P.ini = S.t; P.dur = num(\"squash_dur\"); }",
+                "    }",
+                "    if (subida > P.subida + 1) { P.a = num(\"stretch_pulo\"); P.ini = S.t; P.dur = num(\"stretch_dur\"); }",
+                "    P.chao = chao; P.subida = subida; P.queda = chao ? 0 : Math.max(0, queda - subida);",
+                "    const k = P.dur > 0 ? (S.t - P.ini) / P.dur : 1;",
+                "    if (vivo && k >= 0 && k < 1) {",
+                "      const a = P.a * (1 - k) * (1 - k);",
+                "      P.sy = 1 + a;",
+                "      P.sx = 1 / Math.max(0.2, P.sy);",
+                "    }",
+                "  }",
+                "  const dash = pato.getTimerElapsedTimeInSecondsOrNaN(\"__PlatformerDash_SustainTime\") >= 0;",
+                "  if (vivo && dash && num(\"dash_eco_vida\") > 0) {",
+                "    S.ecoT -= dt;",
+                "    if (S.ecoT <= 0) {",
+                "      S.ecoT = num(\"dash_eco_intervalo\");",
+                "      const f = pato.getRendererObject();",
+                "      if (f && f.texture && f.parent) {",
+                "        const e = new PIXI.Sprite(f.texture);",
+                "        e.anchor.copyFrom(f.anchor); e.pivot.copyFrom(f.pivot); e.position.copyFrom(f.position);",
+                "        e.scale.copyFrom(f.scale); e.skew.copyFrom(f.skew); e.rotation = f.rotation;",
+                "        e.tint = cor(\"dash_eco_cor\");",
+                "        e.alpha = num(\"dash_eco_opacidade\");",
+                "        e.zIndex = pato.getZOrder() - 0.5;",
+                "        f.parent.addChild(e);",
+                "        S.ecos.push({ s: e, ini: S.t, a0: e.alpha });",
+                "      }",
+                "    }",
+                "  } else S.ecoT = 0;",
+                "}",
+                "const vidaEco = Math.max(0.001, num(\"dash_eco_vida\"));",
+                "S.ecos = S.ecos.filter((x) => {",
+                "  const k = (S.t - x.ini) / vidaEco;",
+                "  if (k >= 1 || !x.s.parent) { x.s.destroy(); return false; }",
+                "  x.s.alpha = x.a0 * (1 - k);",
+                "  return true;",
+                "});",
+                "if (!cena.__amassaPato) {",
+                "  // por fora do desenho (e do giro do pulo): muda a escala só enquanto desenha e devolve depois",
+                "  cena.__amassaPato = true;",
+                "  const desenha = cena.render.bind(cena);",
+                "  cena.render = function (...args) {",
+                "    const st = cena.__efeitos && cena.__efeitos.pato;",
+                "    const p = st && (st.sx !== 1 || st.sy !== 1) ? (cena.getObjects(\"pato\") || [])[0] : null;",
+                "    if (!p) return desenha(...args);",
+                "    const x = p.getX(), y = p.getY(), ex = p.getScaleX(), ey = p.getScaleY();",
+                "    const cx = p.getCenterXInScene(), base = p.getDrawableY() + p.getHeight();",
+                "    p.setScaleX(ex * st.sx);",
+                "    p.setScaleY(ey * st.sy);",
+                "    p.setX(x + cx - p.getCenterXInScene());   // centro e pés no mesmo lugar",
+                "    p.setY(y + base - (p.getDrawableY() + p.getHeight()));",
+                "    try { return desenha(...args); } finally { p.setX(x); p.setY(y); p.setScaleX(ex); p.setScaleY(ey); }",
+                "  };",
+                "}",
+                "",
+                "// rastro das balas: um Graphics por camada, logo abaixo das balas",
+                "for (const k in S.rastros) { S.rastros[k].clear(); S.rastros[k].__z = Infinity; }",
+                "const grafico = (camada, z) => {",
+                "  let g = S.rastros[camada];",
+                "  if (!g) {",
+                "    g = S.rastros[camada] = new PIXI.Graphics();",
+                "    g.__z = Infinity;",
+                "    cena.getLayer(camada).getRenderer().getRendererObject().addChild(g);",
+                "  }",
+                "  g.__z = Math.min(g.__z, z);",
+                "  return g;",
+                "};",
+                "const rastro = (nome, corK, opK) => {",
+                "  const c = cor(corK), op = num(opK), esp = num(\"rastro_bala_espessura\"), max = num(\"rastro_bala_max\");",
+                "  const seg = Math.max(1, Math.round(num(\"rastro_bala_segmentos\"))), tempo = num(\"rastro_bala_tempo\");",
+                "  for (const b of cena.getObjects(nome) || []) {",
+                "    const x = b.getCenterXInScene(), y = b.getCenterYInScene();",
+                "    if (b.__rx !== undefined && dt > 0 && op > 0) {",
+                "      const dx = b.__rx - x, dy = b.__ry - y, d = Math.hypot(dx, dy);",
+                "      const len = Math.min(max, (d / dt) * tempo);",
+                "      if (len > 1 && d > 0 && d < max * 4) {   // pulo grande (nasceu/ricocheteou longe): sem rastro neste quadro",
+                "        const ux = dx / d * len, uy = dy / d * len;",
+                "        const g = grafico(b.getLayer(), b.getZOrder());",
+                "        for (let i = 0; i < seg; i++) {",
+                "          g.lineStyle(esp * (1 - i / seg * 0.5), c, op * (1 - i / seg));",
+                "          g.moveTo(x + ux * i / seg, y + uy * i / seg);",
+                "          g.lineTo(x + ux * (i + 1) / seg, y + uy * (i + 1) / seg);",
+                "        }",
+                "      }",
+                "    }",
+                "    b.__rx = x; b.__ry = y;",
+                "  }",
+                "};",
+                "rastro(\"projetil\", \"rastro_bala_cor\", \"rastro_bala_opacidade\");",
+                "rastro(\"projetil_inimigo\", \"rastro_inimigo_cor\", \"rastro_inimigo_opacidade\");",
+                "for (const k in S.rastros) { const g = S.rastros[k]; if (g.__z !== Infinity && g.zIndex !== g.__z - 0.5) g.zIndex = g.__z - 0.5; }",
+                "",
+                "// moedas: o brilho (Glow) só nas x5/x10",
+                "const mMin = num(\"moeda_brilho_mult_min\");",
+                "for (const m of cena.getObjects(\"moeda\") || []) {",
+                "  if (m.getVariables().get(\"mult\").getAsNumber() < mMin && m.hasEffect(\"Effect\") && m.isEffectEnabled(\"Effect\")) {",
+                "    m.enableEffect(\"Effect\", false);",
+                "  }",
+                "}"
+              ],
+              "parameterObjects": "Inimigo",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
         }
       ]
     },
