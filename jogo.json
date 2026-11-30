@@ -111063,7 +111063,7 @@
                 "  grande(\"tempo\", \"TEMPO\", tempo(F.tempo), F.recorde_tempo);",
                 "  grande(\"pontos\", \"PONTOS\", pts(F.pontos), F.recorde_pontos);",
                 "  const conta = [",
-                "    [\"ABATES (\" + F.abates + \")\", F.pts_abates],",
+                "    [\"KILLS (\" + F.abates + \")\", F.pts_abates],",
                 "    [\"FASE CONCLUIDA\", P.pts_conclusao],",
                 "    [\"BONUS DE TEMPO\", Math.max(0, (fase.tempo_ref || 0) - F.tempo) * P.pts_segundo],",
                 "    [\"DANO RECEBIDO (\" + F.dano + \")\", -F.dano * P.pts_dano],",
