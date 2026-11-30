@@ -97,6 +97,7 @@ img, canvas.spr { image-rendering: pixelated; }
 .ranking li .val { color: var(--creme); }
 .reveal .ranking li.vazio { color: var(--rotulo); justify-content: center; }
 .reveal a { color: var(--ouro); }
+.reveal video.trailer { width: 1152px; height: 648px; background: #000; border: 3px solid #000; border-radius: 6px; margin: 0; }
 
 .reveal .controls { color: var(--ouro); }
 .reveal .progress { color: var(--ouro); }
@@ -287,6 +288,11 @@ img, canvas.spr { image-rendering: pixelated; }
                 <p><a href="https://pato.leorods.org" target="_blank">pato.leorods.org</a></p>
             </div>
         </div>
+    </section>
+
+    <!-- TRAILER -->
+    <section data-mundo="neutro" id="trailer">
+        <video class="trailer" src="trailer.mp4" controls playsinline preload="metadata" data-autoplay></video>
     </section>
 
 </div>

@@ -1,7 +1,10 @@
 // O jogo exportado (pasta _site, feita por ci/exporta.mjs) publicado como Worker só de arquivos estáticos na Cloudflare,
 // na mesma conta do placar (worker pato-placar em placar.leorods.org). Pedidos a arquivos estáticos não contam no limite
 // de requisições do plano grátis.
-// Publicar à mão, da raiz do repositório: node ci/exporta.mjs jogo.json _site && npx wrangler deploy --config ci/wrangler.jsonc
+// A apresentação (ci/slides) vai junto, em /slides.
+// Publicar à mão, da raiz do repositório:
+//   node ci/exporta.mjs jogo.json _site && cp ci/_headers _site/_headers && cp -r ci/slides _site/slides
+//   npx wrangler deploy --config ci/wrangler.jsonc
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "pato",
