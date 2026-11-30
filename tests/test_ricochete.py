@@ -40,8 +40,8 @@ def test_upgrade_no_catalogo():
 
 
 def test_sem_limite_de_alcance():
-    # o alcance some, mas a queda de dano continua terminando onde terminava (queda_fim = alcance antigo)
-    for arma, fim in (('pistola', 99999), ('doze', 450), ('minigun', 700), ('lanca', 99999)):
+    # o alcance some, mas a queda de dano continua terminando onde terminava (queda_fim = alcance antigo)  (t239: doze 450 -> 600)
+    for arma, fim in (('pistola', 99999), ('doze', 600), ('minigun', 700), ('lanca', 99999)):
         assert v(obj(arma), 'alcance')['value'] >= 99999, arma
         assert v(obj(arma), 'queda_fim')['value'] == fim, arma
 
