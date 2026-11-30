@@ -15110,7 +15110,7 @@
           "name": "dano",
           "persistentUuid": "ba8a98a2-98a3-42c6-b7e7-042544aff832",
           "type": "number",
-          "value": 29
+          "value": 31.9
         },
         {
           "name": "alcance",
@@ -17114,7 +17114,7 @@
           "name": "dano",
           "persistentUuid": "e00ed6ce-6217-46e5-a479-5e2a6578470c",
           "type": "number",
-          "value": 8
+          "value": 8.8
         },
         {
           "name": "alcance",
@@ -17361,7 +17361,7 @@
           "name": "dano",
           "persistentUuid": "faffb8a1-7781-4ebf-8d28-7bce4655efef",
           "type": "number",
-          "value": 12
+          "value": 13.2
         },
         {
           "name": "alcance",
@@ -53090,7 +53090,7 @@
           "name": "dano",
           "persistentUuid": "faffb8a1-7781-4ebf-8d28-7bce4655efef",
           "type": "number",
-          "value": 1
+          "value": 1.1
         },
         {
           "name": "alcance",
@@ -53180,7 +53180,7 @@
           "name": "dano_explosao",
           "persistentUuid": "5238dab1-740d-4df6-8c6f-309272ebea8d",
           "type": "number",
-          "value": 130
+          "value": 143.0
         },
         {
           "name": "disp_tempo",
@@ -67198,7 +67198,7 @@
           "name": "entrar_com_e",
           "persistentUuid": "740c1717-b185-55ea-a54f-cd226563b5e8",
           "type": "boolean",
-          "value": false
+          "value": true
         },
         {
           "name": "cor_fundo",
@@ -83603,7 +83603,7 @@
           "name": "dano",
           "persistentUuid": "30d65b5c-2dd4-5f32-aec6-5e2901ce123c",
           "type": "number",
-          "value": 15
+          "value": 16.5
         },
         {
           "name": "alcance",
@@ -83870,7 +83870,7 @@
           "name": "dano",
           "persistentUuid": "fbded296-0862-587f-a9f0-fc63c96620a2",
           "type": "number",
-          "value": 9
+          "value": 9.9
         },
         {
           "name": "alcance",
@@ -84137,7 +84137,7 @@
           "name": "dano",
           "persistentUuid": "a87dd04d-5bda-5e41-9146-2bea5b78d0e8",
           "type": "number",
-          "value": 175
+          "value": 192.5
         },
         {
           "name": "alcance",
@@ -90574,6 +90574,25 @@
           "persistentUuid": "9d1f25cf-4f06-5876-9780-5160ff22e39b",
           "type": "number",
           "value": 235
+        }
+      ]
+    },
+    {
+      "name": "plataforma_pouso",
+      "persistentUuid": "398d1177-cf1e-5629-8a77-31f501295db6",
+      "type": "structure",
+      "children": [
+        {
+          "name": "folga",
+          "persistentUuid": "d47de797-40e7-562d-913d-9677d4bd6f51",
+          "type": "number",
+          "value": 6
+        },
+        {
+          "name": "soltar_tempo",
+          "persistentUuid": "ff4b7893-0ea5-5a19-bf7a-efcec31c8dcc",
+          "type": "number",
+          "value": 0.35
         }
       ]
     }
@@ -103250,6 +103269,22 @@
           "x": -420,
           "y": -9620,
           "zOrder": 3010,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "portal",
+          "persistentUuid": "3b6a6041-f9f7-5133-b281-17bf3429f475",
+          "width": 0,
+          "x": -380,
+          "y": -14899,
+          "zOrder": 3009,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -181125,6 +181160,59 @@
             }
           ],
           "parameters": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::Group",
+          "colorB": 228,
+          "colorG": 176,
+          "colorR": 74,
+          "creationTime": 0,
+          "name": "Pouso nas plataformas",
+          "source": "",
+          "parameters": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Pouso nas plataformas (t249): as plataformas jumpthru se mexem nos eventos, depois da física. Se uma entrou",
+                "// alguns pixels no pato que cai, a física a ignoraria no próximo quadro e ele atravessaria: põe o pato em cima dela.",
+                "const C = runtimeScene.getGame().getVariables().get(\"plataforma_pouso\");",
+                "const folga = C.getChild(\"folga\").getAsNumber();",
+                "const soltar = C.getChild(\"soltar_tempo\").getAsNumber();",
+                "const agora = runtimeScene.getTimeManager().getTimeFromStart() / 1000;",
+                "const plats = [];",
+                "for (const nome of [\"plataforma_movel\", \"plataforma_radial\", \"plataforma_some\"])",
+                "  for (const o of runtimeScene.getObjects(nome) || []) plats.push(o);",
+                "for (const p of runtimeScene.getObjects(\"pato\") || []) {",
+                "  const b = p.getBehavior(\"PlatformerObject\");",
+                "  if (!b) continue;",
+                "  if (b.isUsingControl(\"Down\") || b.isUsingControl(\"Release\")) p.__soltou = agora;",
+                "  const subindo = b.isJumping() && !b.isFalling();",
+                "  if (b.isOnFloor() || subindo || b.isGrabbingPlatform() || b.isOnLadder()) continue;",
+                "  if (p.__soltou !== undefined && agora - p.__soltou < soltar) continue;",
+                "  const pa = p.getAABB();",
+                "  for (const o of plats) {",
+                "    if (o.__py === undefined) continue;",
+                "    const pb = o.getBehavior(\"Platform\");",
+                "    if (pb && !pb.activated()) continue;",
+                "    const oa = o.getAABB();",
+                "    if (pa.max[0] <= oa.min[0] || pa.min[0] >= oa.max[0]) continue;",
+                "    const dy = o.getY() - o.__py;",
+                "    const fundo = p.getAABB().max[1];",
+                "    const dentro = fundo - oa.min[1];",
+                "    if (dentro > 0 && dentro <= Math.max(0, -dy) + Math.abs(o.getX() - o.__px) + folga && fundo <= oa.min[1] - dy + folga) {",
+                "      p.setY(p.getY() - dentro);",
+                "      break;",
+                "    }",
+                "  }",
+                "}",
+                "for (const o of plats) { o.__px = o.getX(); o.__py = o.getY(); }"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
         }
       ]
     },
@@ -182887,6 +182975,59 @@
             }
           ],
           "parameters": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::Group",
+          "colorB": 228,
+          "colorG": 176,
+          "colorR": 74,
+          "creationTime": 0,
+          "name": "Pouso nas plataformas",
+          "source": "",
+          "parameters": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Pouso nas plataformas (t249): as plataformas jumpthru se mexem nos eventos, depois da física. Se uma entrou",
+                "// alguns pixels no pato que cai, a física a ignoraria no próximo quadro e ele atravessaria: põe o pato em cima dela.",
+                "const C = runtimeScene.getGame().getVariables().get(\"plataforma_pouso\");",
+                "const folga = C.getChild(\"folga\").getAsNumber();",
+                "const soltar = C.getChild(\"soltar_tempo\").getAsNumber();",
+                "const agora = runtimeScene.getTimeManager().getTimeFromStart() / 1000;",
+                "const plats = [];",
+                "for (const nome of [\"plataforma_movel\", \"plataforma_radial\", \"plataforma_some\"])",
+                "  for (const o of runtimeScene.getObjects(nome) || []) plats.push(o);",
+                "for (const p of runtimeScene.getObjects(\"pato\") || []) {",
+                "  const b = p.getBehavior(\"PlatformerObject\");",
+                "  if (!b) continue;",
+                "  if (b.isUsingControl(\"Down\") || b.isUsingControl(\"Release\")) p.__soltou = agora;",
+                "  const subindo = b.isJumping() && !b.isFalling();",
+                "  if (b.isOnFloor() || subindo || b.isGrabbingPlatform() || b.isOnLadder()) continue;",
+                "  if (p.__soltou !== undefined && agora - p.__soltou < soltar) continue;",
+                "  const pa = p.getAABB();",
+                "  for (const o of plats) {",
+                "    if (o.__py === undefined) continue;",
+                "    const pb = o.getBehavior(\"Platform\");",
+                "    if (pb && !pb.activated()) continue;",
+                "    const oa = o.getAABB();",
+                "    if (pa.max[0] <= oa.min[0] || pa.min[0] >= oa.max[0]) continue;",
+                "    const dy = o.getY() - o.__py;",
+                "    const fundo = p.getAABB().max[1];",
+                "    const dentro = fundo - oa.min[1];",
+                "    if (dentro > 0 && dentro <= Math.max(0, -dy) + Math.abs(o.getX() - o.__px) + folga && fundo <= oa.min[1] - dy + folga) {",
+                "      p.setY(p.getY() - dentro);",
+                "      break;",
+                "    }",
+                "  }",
+                "}",
+                "for (const o of plats) { o.__px = o.getX(); o.__py = o.getY(); }"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
         }
       ]
     },
