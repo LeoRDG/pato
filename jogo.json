@@ -98367,22 +98367,6 @@
         {
           "angle": 0,
           "customSize": true,
-          "height": 212,
-          "keepRatio": true,
-          "layer": "",
-          "name": "condenado_inchado",
-          "persistentUuid": "d9580673-919e-5097-9a5c-0b936ce5a29e",
-          "width": 212,
-          "x": 5638,
-          "y": 1377,
-          "zOrder": 2809,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": true,
           "height": 186,
           "keepRatio": true,
           "layer": "",
@@ -98496,22 +98480,6 @@
         {
           "angle": 0,
           "customSize": true,
-          "height": 212,
-          "keepRatio": true,
-          "layer": "",
-          "name": "condenado_inchado",
-          "persistentUuid": "b02321f2-beef-574a-93cd-0587b8a0211c",
-          "width": 212,
-          "x": 4994,
-          "y": -6461,
-          "zOrder": 2826,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": true,
           "height": 186,
           "keepRatio": true,
           "layer": "",
@@ -98537,22 +98505,6 @@
           "x": 4220,
           "y": -8180,
           "zOrder": 2828,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": true,
-          "height": 212,
-          "keepRatio": true,
-          "layer": "",
-          "name": "condenado_inchado",
-          "persistentUuid": "4d3c8f27-310b-5465-90c9-d3b4d5a7d26a",
-          "width": 212,
-          "x": 6994,
-          "y": -8125,
-          "zOrder": 2829,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -102808,6 +102760,70 @@
           "x": -1664,
           "y": -2752,
           "zOrder": 1,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 212,
+          "keepRatio": true,
+          "layer": "",
+          "name": "condenado_inchado",
+          "persistentUuid": "298104d8-4984-5e81-93f5-ee16c0d1d064",
+          "width": 212,
+          "x": 2230,
+          "y": -724,
+          "zOrder": 3010,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 212,
+          "keepRatio": true,
+          "layer": "",
+          "name": "condenado_inchado",
+          "persistentUuid": "5caf59f8-29e6-5318-9245-7ba4f4cea5de",
+          "width": 212,
+          "x": 1630,
+          "y": -2580,
+          "zOrder": 3010,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 212,
+          "keepRatio": true,
+          "layer": "",
+          "name": "condenado_inchado",
+          "persistentUuid": "c8a7f0e4-aa0f-55da-a0c5-8efcbcfb3a8d",
+          "width": 212,
+          "x": 1612,
+          "y": -5140,
+          "zOrder": 3010,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 212,
+          "keepRatio": true,
+          "layer": "",
+          "name": "condenado_inchado",
+          "persistentUuid": "58a146a6-8eea-5e4f-87b3-eb8f615e998a",
+          "width": 212,
+          "x": -420,
+          "y": -9620,
+          "zOrder": 3010,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -138331,500 +138347,6 @@
           "colorG": 176,
           "colorR": 74,
           "creationTime": 0,
-          "name": "Condenado inchado (bolsa de bile)",
-          "source": "",
-          "type": "BuiltinCommonInstructions::Group",
-          "events": [
-            {
-              "type": "BuiltinCommonInstructions::ForEach",
-              "object": "condenado_inchado",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "BooleanObjectVariable"
-                  },
-                  "parameters": [
-                    "condenado_inchado",
-                    "morto",
-                    "False",
-                    ""
-                  ]
-                }
-              ],
-              "actions": [],
-              "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "StringObjectVariable"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "estado",
-                        "=",
-                        "\"perseguir\""
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "AnimatableCapability::AnimatableBehavior::SetName"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "Animation",
-                        "=",
-                        "\"andando\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "PlatformBehavior::MaxSpeed"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "PlatformerObject",
-                        "=",
-                        "condenado_inchado.velocidade * (1 + condenado_inchado.acelera * clamp(1 - DistanceBetweenPositions(pato.CenterX(), pato.CenterY(), condenado_inchado.CenterX(), condenado_inchado.CenterY()) / condenado_inchado.aggro_dist, 0, 1))"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "StringObjectVariable"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "estado",
-                        "=",
-                        "\"patrulha\""
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "AnimatableCapability::AnimatableBehavior::SetName"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "Animation",
-                        "=",
-                        "\"andando\""
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "StringObjectVariable"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "estado",
-                        "=",
-                        "\"perseguir\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "CompareObjectTimer"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "\"ataque\"",
-                        ">",
-                        "condenado_inchado.ataque_espera"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "Distance"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "pato",
-                        "condenado_inchado.ataque_alcance",
-                        ""
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetStringObjectVariable"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "estado",
-                        "=",
-                        "\"preparar\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "ResetObjectTimer"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "\"estado\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "AnimatableCapability::AnimatableBehavior::SetName"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "Animation",
-                        "=",
-                        "\"idle\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "PlaySound"
-                      },
-                      "parameters": [
-                        "",
-                        "som_aviso_inchado.wav",
-                        "",
-                        "65",
-                        "RandomFloatInRange(0.95, 1.05)"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "StringObjectVariable"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "estado",
-                        "=",
-                        "\"preparar\""
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetX"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "+",
-                        "sin(TimeFromStart() * 80) * condenado_inchado.tremor"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "StringObjectVariable"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "estado",
-                        "=",
-                        "\"preparar\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "CompareObjectTimer"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "\"estado\"",
-                        ">",
-                        "condenado_inchado.aviso_tempo"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetStringObjectVariable"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "estado",
-                        "=",
-                        "\"atacar\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "ResetObjectTimer"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "\"estado\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "vida",
-                        "=",
-                        "0"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "PlaySound"
-                      },
-                      "parameters": [
-                        "",
-                        "som_explosao.wav",
-                        "",
-                        "70",
-                        "RandomFloatInRange(0.75, 0.85)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetBooleanObjectVariable"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "explodir",
-                        "True",
-                        ""
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::ForEach",
-              "object": "condenado_inchado",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "BooleanObjectVariable"
-                  },
-                  "parameters": [
-                    "condenado_inchado",
-                    "morto",
-                    "True",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "BooleanObjectVariable"
-                  },
-                  "parameters": [
-                    "condenado_inchado",
-                    "morte_feita",
-                    "False",
-                    ""
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "SetBooleanObjectVariable"
-                  },
-                  "parameters": [
-                    "condenado_inchado",
-                    "morte_feita",
-                    "True",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "PlaySound"
-                  },
-                  "parameters": [
-                    "",
-                    "som_bile.wav",
-                    "",
-                    "70",
-                    "RandomFloatInRange(0.95, 1.05)"
-                  ]
-                }
-              ],
-              "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "i",
-                        "=",
-                        "0"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Repeat",
-                  "repeatExpression": "condenado_inchado.bile_qtd",
-                  "conditions": [],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "Create"
-                      },
-                      "parameters": [
-                        "",
-                        "projetil_inimigo",
-                        "condenado_inchado.CenterX()",
-                        "condenado_inchado.CenterY()",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "AnimatableCapability::AnimatableBehavior::SetName"
-                      },
-                      "parameters": [
-                        "projetil_inimigo",
-                        "Animation",
-                        "=",
-                        "\"bile\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetXY"
-                      },
-                      "parameters": [
-                        "projetil_inimigo",
-                        "=",
-                        "condenado_inchado.CenterX() - projetil_inimigo.Width() / 2",
-                        "=",
-                        "condenado_inchado.CenterY() - projetil_inimigo.Height() / 2"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "AddForceAL"
-                      },
-                      "parameters": [
-                        "projetil_inimigo",
-                        "RandomFloat(45) + condenado_inchado.i * 360 / max(1, condenado_inchado.bile_qtd)",
-                        "condenado_inchado.bile_vel",
-                        "1"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetAngle"
-                      },
-                      "parameters": [
-                        "projetil_inimigo",
-                        "=",
-                        "RandomFloat(45) + condenado_inchado.i * 360 / max(1, condenado_inchado.bile_qtd)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "projetil_inimigo",
-                        "dano",
-                        "=",
-                        "condenado_inchado.bile_dano"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringObjectVariable"
-                      },
-                      "parameters": [
-                        "projetil_inimigo",
-                        "origem",
-                        "=",
-                        "\"condenado_inchado\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringObjectVariable"
-                      },
-                      "parameters": [
-                        "projetil_inimigo",
-                        "tipo",
-                        "=",
-                        "\"bile\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "ResetObjectTimer"
-                      },
-                      "parameters": [
-                        "projetil_inimigo",
-                        "\"vida\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "projetil_inimigo",
-                        "ttl",
-                        "=",
-                        "3"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "condenado_inchado",
-                        "i",
-                        "+",
-                        "1"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ],
-          "parameters": []
-        },
-        {
-          "colorB": 228,
-          "colorG": 176,
-          "colorR": 74,
-          "creationTime": 0,
           "name": "Caveira gigante",
           "source": "",
           "type": "BuiltinCommonInstructions::Group",
@@ -147903,6 +147425,500 @@
                   "parameters": [
                     "Inimigo",
                     "\"curado\""
+                  ]
+                }
+              ]
+            }
+          ],
+          "parameters": []
+        },
+        {
+          "colorB": 228,
+          "colorG": 176,
+          "colorR": 74,
+          "creationTime": 0,
+          "name": "Condenado inchado (bolsa de bile)",
+          "source": "",
+          "type": "BuiltinCommonInstructions::Group",
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::ForEach",
+              "object": "condenado_inchado",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "BooleanObjectVariable"
+                  },
+                  "parameters": [
+                    "condenado_inchado",
+                    "morto",
+                    "False",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [],
+              "events": [
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "StringObjectVariable"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "estado",
+                        "=",
+                        "\"perseguir\""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "AnimatableCapability::AnimatableBehavior::SetName"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "Animation",
+                        "=",
+                        "\"andando\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PlatformBehavior::MaxSpeed"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "PlatformerObject",
+                        "=",
+                        "condenado_inchado.velocidade * (1 + condenado_inchado.acelera * clamp(1 - DistanceBetweenPositions(pato.CenterX(), pato.CenterY(), condenado_inchado.CenterX(), condenado_inchado.CenterY()) / condenado_inchado.aggro_dist, 0, 1))"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "StringObjectVariable"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "estado",
+                        "=",
+                        "\"patrulha\""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "AnimatableCapability::AnimatableBehavior::SetName"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "Animation",
+                        "=",
+                        "\"andando\""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "StringObjectVariable"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "estado",
+                        "=",
+                        "\"perseguir\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "CompareObjectTimer"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "\"ataque\"",
+                        ">",
+                        "condenado_inchado.ataque_espera"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Distance"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "pato",
+                        "condenado_inchado.ataque_alcance",
+                        ""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetStringObjectVariable"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "estado",
+                        "=",
+                        "\"preparar\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ResetObjectTimer"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "\"estado\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "AnimatableCapability::AnimatableBehavior::SetName"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "Animation",
+                        "=",
+                        "\"idle\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PlaySound"
+                      },
+                      "parameters": [
+                        "",
+                        "som_aviso_inchado.wav",
+                        "",
+                        "65",
+                        "RandomFloatInRange(0.95, 1.05)"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "StringObjectVariable"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "estado",
+                        "=",
+                        "\"preparar\""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetX"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "+",
+                        "sin(TimeFromStart() * 80) * condenado_inchado.tremor"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "StringObjectVariable"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "estado",
+                        "=",
+                        "\"preparar\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "CompareObjectTimer"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "\"estado\"",
+                        ">",
+                        "condenado_inchado.aviso_tempo"
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetStringObjectVariable"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "estado",
+                        "=",
+                        "\"atacar\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ResetObjectTimer"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "\"estado\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "vida",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PlaySound"
+                      },
+                      "parameters": [
+                        "",
+                        "som_explosao.wav",
+                        "",
+                        "70",
+                        "RandomFloatInRange(0.75, 0.85)"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetBooleanObjectVariable"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "explodir",
+                        "True",
+                        ""
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::ForEach",
+              "object": "condenado_inchado",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "BooleanObjectVariable"
+                  },
+                  "parameters": [
+                    "condenado_inchado",
+                    "morto",
+                    "True",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "BooleanObjectVariable"
+                  },
+                  "parameters": [
+                    "condenado_inchado",
+                    "morte_feita",
+                    "False",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetBooleanObjectVariable"
+                  },
+                  "parameters": [
+                    "condenado_inchado",
+                    "morte_feita",
+                    "True",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "PlaySound"
+                  },
+                  "parameters": [
+                    "",
+                    "som_bile.wav",
+                    "",
+                    "70",
+                    "RandomFloatInRange(0.95, 1.05)"
+                  ]
+                }
+              ],
+              "events": [
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "i",
+                        "=",
+                        "0"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Repeat",
+                  "repeatExpression": "condenado_inchado.bile_qtd",
+                  "conditions": [],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "Create"
+                      },
+                      "parameters": [
+                        "",
+                        "projetil_inimigo",
+                        "condenado_inchado.CenterX()",
+                        "condenado_inchado.CenterY()",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "AnimatableCapability::AnimatableBehavior::SetName"
+                      },
+                      "parameters": [
+                        "projetil_inimigo",
+                        "Animation",
+                        "=",
+                        "\"bile\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetXY"
+                      },
+                      "parameters": [
+                        "projetil_inimigo",
+                        "=",
+                        "condenado_inchado.CenterX() - projetil_inimigo.Width() / 2",
+                        "=",
+                        "condenado_inchado.CenterY() - projetil_inimigo.Height() / 2"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "AddForceAL"
+                      },
+                      "parameters": [
+                        "projetil_inimigo",
+                        "RandomFloat(45) + condenado_inchado.i * 360 / max(1, condenado_inchado.bile_qtd)",
+                        "condenado_inchado.bile_vel",
+                        "1"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetAngle"
+                      },
+                      "parameters": [
+                        "projetil_inimigo",
+                        "=",
+                        "RandomFloat(45) + condenado_inchado.i * 360 / max(1, condenado_inchado.bile_qtd)"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "projetil_inimigo",
+                        "dano",
+                        "=",
+                        "condenado_inchado.bile_dano"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetStringObjectVariable"
+                      },
+                      "parameters": [
+                        "projetil_inimigo",
+                        "origem",
+                        "=",
+                        "\"condenado_inchado\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetStringObjectVariable"
+                      },
+                      "parameters": [
+                        "projetil_inimigo",
+                        "tipo",
+                        "=",
+                        "\"bile\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ResetObjectTimer"
+                      },
+                      "parameters": [
+                        "projetil_inimigo",
+                        "\"vida\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "projetil_inimigo",
+                        "ttl",
+                        "=",
+                        "3"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "condenado_inchado",
+                        "i",
+                        "+",
+                        "1"
+                      ]
+                    }
                   ]
                 }
               ]
