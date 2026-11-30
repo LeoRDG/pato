@@ -84361,6 +84361,120 @@
           ]
         }
       ]
+    },
+    {
+      "assetStoreId": "",
+      "bold": false,
+      "italic": false,
+      "name": "tutorial_tecla",
+      "persistentUuid": "5a6da36b-daa3-51fc-b067-8d9c4268ffdd",
+      "smoothed": true,
+      "type": "TextObject::Text",
+      "underlined": false,
+      "variables": [
+        {
+          "name": "pc",
+          "persistentUuid": "fdb92262-b3a3-59d3-b947-b701b7b7fa55",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "celular",
+          "persistentUuid": "5fd97fac-6446-5331-80d2-400fb1e78c49",
+          "type": "string",
+          "value": ""
+        }
+      ],
+      "effects": [],
+      "behaviors": [],
+      "string": "",
+      "font": "Name Smile.otf",
+      "textAlignment": "center",
+      "characterSize": 40,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      },
+      "content": {
+        "bold": false,
+        "isOutlineEnabled": false,
+        "isShadowEnabled": true,
+        "italic": false,
+        "outlineColor": "0;0;0",
+        "outlineThickness": 0,
+        "shadowAngle": 90,
+        "shadowBlurRadius": 4,
+        "shadowColor": "0;0;0",
+        "shadowDistance": 2,
+        "shadowOpacity": 110,
+        "smoothed": true,
+        "underlined": false,
+        "text": "",
+        "font": "Name Smile.otf",
+        "textAlignment": "center",
+        "verticalTextAlignment": "top",
+        "characterSize": 40,
+        "lineHeight": 0,
+        "color": "255;255;255"
+      }
+    },
+    {
+      "assetStoreId": "",
+      "bold": false,
+      "italic": false,
+      "name": "tutorial_texto",
+      "persistentUuid": "d2734119-7410-5e07-aaee-a8c0cc8c7d21",
+      "smoothed": true,
+      "type": "TextObject::Text",
+      "underlined": false,
+      "variables": [
+        {
+          "name": "pc",
+          "persistentUuid": "81a5258e-0e31-56c8-bb09-42470c5cd1c2",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "celular",
+          "persistentUuid": "6e2b0934-5153-5d80-a29f-0acb0bace283",
+          "type": "string",
+          "value": ""
+        }
+      ],
+      "effects": [],
+      "behaviors": [],
+      "string": "",
+      "font": "Name Smile.otf",
+      "textAlignment": "center",
+      "characterSize": 24,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      },
+      "content": {
+        "bold": false,
+        "isOutlineEnabled": false,
+        "isShadowEnabled": true,
+        "italic": false,
+        "outlineColor": "0;0;0",
+        "outlineThickness": 0,
+        "shadowAngle": 90,
+        "shadowBlurRadius": 4,
+        "shadowColor": "0;0;0",
+        "shadowDistance": 2,
+        "shadowOpacity": 110,
+        "smoothed": true,
+        "underlined": false,
+        "text": "",
+        "font": "Name Smile.otf",
+        "textAlignment": "center",
+        "verticalTextAlignment": "top",
+        "characterSize": 24,
+        "lineHeight": 0,
+        "color": "255;255;255"
+      }
     }
   ],
   "objectsFolderStructure": {
@@ -85115,6 +85229,17 @@
           },
           {
             "objectName": "hud_tempo"
+          },
+          {
+            "folderName": "tutorial",
+            "children": [
+              {
+                "objectName": "tutorial_tecla"
+              },
+              {
+                "objectName": "tutorial_texto"
+              }
+            ]
           }
         ]
       },
@@ -90414,6 +90539,43 @@
           "value": 5
         }
       ]
+    },
+    {
+      "name": "tutorial",
+      "persistentUuid": "82d99e19-c371-568b-ac81-d53d5967a2cc",
+      "type": "structure",
+      "children": [
+        {
+          "name": "cor_tecla",
+          "persistentUuid": "4637fc52-0e6d-533d-8abf-9b909de21021",
+          "type": "string",
+          "value": "232;186;84"
+        },
+        {
+          "name": "cor_texto",
+          "persistentUuid": "899ecad6-5ee7-5eb3-a1d5-84f0e83f262e",
+          "type": "string",
+          "value": "244;234;210"
+        },
+        {
+          "name": "tam_tecla",
+          "persistentUuid": "b74882bf-111f-5893-a985-c2b9d2585a18",
+          "type": "number",
+          "value": 40
+        },
+        {
+          "name": "tam_texto",
+          "persistentUuid": "f41fdcc4-935a-5731-8b3f-e3a33afcc2a3",
+          "type": "number",
+          "value": 24
+        },
+        {
+          "name": "opacidade",
+          "persistentUuid": "9d1f25cf-4f06-5876-9780-5160ff22e39b",
+          "type": "number",
+          "value": 235
+        }
+      ]
     }
   ],
   "layouts": [
@@ -92100,6 +92262,354 @@
               "persistentUuid": "22e8fa18-160e-5f30-b38f-9dfcf3abfd0e",
               "type": "number",
               "value": 9
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "tutorial_tecla",
+          "persistentUuid": "c3c9d931-9776-5ebc-aaf6-9c67654acdb1",
+          "width": 0,
+          "x": -160,
+          "y": 400,
+          "zOrder": 992,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "pc",
+              "persistentUuid": "40bd6785-a497-556b-8325-d7f8b46e2a9d",
+              "type": "string",
+              "value": "A   D"
+            },
+            {
+              "name": "celular",
+              "persistentUuid": "f6925fdd-e221-5141-a333-734d3bd3ade7",
+              "type": "string",
+              "value": "ANDAR"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "tutorial_texto",
+          "persistentUuid": "f5516a8b-2a89-5e03-a0c7-6fae8c1f7e65",
+          "width": 0,
+          "x": -160,
+          "y": 452,
+          "zOrder": 992,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "pc",
+              "persistentUuid": "81c75c60-0eee-5921-a8aa-2586bfd8ba51",
+              "type": "string",
+              "value": "ANDAR"
+            },
+            {
+              "name": "celular",
+              "persistentUuid": "ace37804-300c-57d1-9521-7a33f06cd522",
+              "type": "string",
+              "value": "ANALOGICO ESQUERDO"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "tutorial_tecla",
+          "persistentUuid": "caefaac6-6af7-54ef-93ea-86ddd0d63b1d",
+          "width": 0,
+          "x": 160,
+          "y": 400,
+          "zOrder": 992,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "pc",
+              "persistentUuid": "a166be9a-e655-5d1c-8d83-b319191a82e4",
+              "type": "string",
+              "value": "ESPACO"
+            },
+            {
+              "name": "celular",
+              "persistentUuid": "5e3de86c-dde6-5c8b-8a18-a27630b740d0",
+              "type": "string",
+              "value": "PULO DUPLO"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "tutorial_texto",
+          "persistentUuid": "3a44cf5b-c68d-5f55-b685-35109bb5712a",
+          "width": 0,
+          "x": 160,
+          "y": 452,
+          "zOrder": 992,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "pc",
+              "persistentUuid": "c3a93cf6-38cd-5910-9891-e18ff1d78a03",
+              "type": "string",
+              "value": "PULO DUPLO"
+            },
+            {
+              "name": "celular",
+              "persistentUuid": "a7638216-e68c-5c1b-8ece-4b98d0268aa5",
+              "type": "string",
+              "value": "BOTAO DE PULO"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "tutorial_tecla",
+          "persistentUuid": "3637a8c2-4f0d-5a09-b35b-517f641ace6d",
+          "width": 0,
+          "x": 490,
+          "y": 400,
+          "zOrder": 992,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "pc",
+              "persistentUuid": "6356d60e-d882-5fe3-bbb9-840970d55001",
+              "type": "string",
+              "value": "SHIFT"
+            },
+            {
+              "name": "celular",
+              "persistentUuid": "b2d3081d-16c0-5573-9482-9753923e03a6",
+              "type": "string",
+              "value": "DASH"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "tutorial_texto",
+          "persistentUuid": "13c59dd5-fdb1-53e2-b0ab-158001da88e3",
+          "width": 0,
+          "x": 490,
+          "y": 452,
+          "zOrder": 992,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "pc",
+              "persistentUuid": "592baaa9-b028-59dd-b76c-cd8c848bc9c4",
+              "type": "string",
+              "value": "DASH"
+            },
+            {
+              "name": "celular",
+              "persistentUuid": "dcd6abf2-f822-5d5a-8f20-59efc56e372d",
+              "type": "string",
+              "value": "BOTAO DE DASH"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "tutorial_tecla",
+          "persistentUuid": "baeff2d6-1323-5c09-b581-80a04f959566",
+          "width": 0,
+          "x": 820,
+          "y": 400,
+          "zOrder": 992,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "pc",
+              "persistentUuid": "26d8d850-a9df-5901-9fb5-a968ccb948f2",
+              "type": "string",
+              "value": "MOUSE"
+            },
+            {
+              "name": "celular",
+              "persistentUuid": "be87de8c-003f-5867-906b-02b9b67bba52",
+              "type": "string",
+              "value": "MIRA E TIRO"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "tutorial_texto",
+          "persistentUuid": "fb58df28-49a2-5765-a26d-53d761c55b82",
+          "width": 0,
+          "x": 820,
+          "y": 452,
+          "zOrder": 992,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "pc",
+              "persistentUuid": "228e4730-6339-56a9-915f-76e00de30a81",
+              "type": "string",
+              "value": "MIRAR E ATIRAR"
+            },
+            {
+              "name": "celular",
+              "persistentUuid": "c225b934-5c07-54e5-98ce-5354b5f8b167",
+              "type": "string",
+              "value": "ANALOGICO DIREITO"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "tutorial_tecla",
+          "persistentUuid": "8e74495d-8630-5345-a3ed-a8f112f717c1",
+          "width": 0,
+          "x": 1220,
+          "y": 400,
+          "zOrder": 992,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "pc",
+              "persistentUuid": "8758537b-28e3-50ed-994b-74cb10bf0d29",
+              "type": "string",
+              "value": "E"
+            },
+            {
+              "name": "celular",
+              "persistentUuid": "8032df86-bd74-593f-bbfd-52bb73f5f0f1",
+              "type": "string",
+              "value": "MERCADOR"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "tutorial_texto",
+          "persistentUuid": "ec088da0-3d26-595f-98dc-ca1e9ead5be3",
+          "width": 0,
+          "x": 1220,
+          "y": 452,
+          "zOrder": 992,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "pc",
+              "persistentUuid": "d3fd8259-4065-5ada-b9a4-610b6a1ebde1",
+              "type": "string",
+              "value": "MERCADOR"
+            },
+            {
+              "name": "celular",
+              "persistentUuid": "c1944fe1-1019-521b-a449-bb380b3b1490",
+              "type": "string",
+              "value": "BOTAO USAR"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "tutorial_tecla",
+          "persistentUuid": "be1f2c2f-1b12-5260-9ca4-3e87e25d5896",
+          "width": 0,
+          "x": 1930,
+          "y": 400,
+          "zOrder": 992,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "pc",
+              "persistentUuid": "bc9b6371-2cd9-53d9-af68-6d7072ae8f5d",
+              "type": "string",
+              "value": "E"
+            },
+            {
+              "name": "celular",
+              "persistentUuid": "96937eab-71b1-59a4-b4b4-9b2d0fb6ed57",
+              "type": "string",
+              "value": "PORTAIS"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "tutorial_texto",
+          "persistentUuid": "77a90ebe-58c7-5dc4-954c-a84a56567f74",
+          "width": 0,
+          "x": 1930,
+          "y": 452,
+          "zOrder": 992,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "pc",
+              "persistentUuid": "afa0edee-3c88-5147-bd5d-2dfee94b4773",
+              "type": "string",
+              "value": "ENTRAR NO PORTAL"
+            },
+            {
+              "name": "celular",
+              "persistentUuid": "f07c686f-8c17-50bf-a8e1-eacdc97acd6e",
+              "type": "string",
+              "value": "BOTAO USAR"
             }
           ]
         }
@@ -198439,6 +198949,62 @@
             }
           ],
           "parameters": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::Group",
+          "colorB": 228,
+          "colorG": 176,
+          "colorR": 74,
+          "creationTime": 0,
+          "name": "Tutorial do hub",
+          "source": "",
+          "parameters": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "BuiltinCommonInstructions::CompareNumbers"
+                  },
+                  "parameters": [
+                    "SceneInstancesCount(tutorial_tecla)",
+                    ">",
+                    "0"
+                  ]
+                }
+              ],
+              "actions": [],
+              "events": [
+                {
+                  "type": "BuiltinCommonInstructions::JsCode",
+                  "inlineCode": [
+                    "// Tutorial do hub (t246): placas tutorial_tecla / tutorial_texto. O texto vem das variáveis pc e celular de cada",
+                    "// instância (celular quando toque.ativo); a posição do editor é o centro da placa. Números e cores em tutorial.*",
+                    "const V = runtimeScene.getGame().getVariables();",
+                    "const T = V.get(\"tutorial\");",
+                    "const celular = V.get(\"toque\").getChild(\"ativo\").getAsBoolean();",
+                    "const op = T.getChild(\"opacidade\").getAsNumber();",
+                    "for (const [nome, cor, tam] of [[\"tutorial_tecla\", \"cor_tecla\", \"tam_tecla\"], [\"tutorial_texto\", \"cor_texto\", \"tam_texto\"]]) {",
+                    "  for (const o of runtimeScene.getObjects(nome)) {",
+                    "    const v = o.getVariables();",
+                    "    if (o.__cx === undefined) o.__cx = o.getX();",
+                    "    const s = v.get(celular ? \"celular\" : \"pc\").getAsString();",
+                    "    if (o.getText() !== s) o.setText(s);",
+                    "    o.setCharacterSize(T.getChild(tam).getAsNumber());",
+                    "    o.setColor(T.getChild(cor).getAsString());",
+                    "    o.setOpacity(op);",
+                    "    o.setX(o.__cx - o.getWidth() / 2);",
+                    "  }",
+                    "}"
+                  ],
+                  "parameterObjects": "",
+                  "useStrict": true,
+                  "eventsSheetExpanded": false
+                }
+              ]
+            }
+          ]
         }
       ]
     },
