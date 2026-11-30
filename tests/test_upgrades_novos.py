@@ -20,8 +20,9 @@ class UpgradesNovos(unittest.TestCase):
     def test_no_catalogo_e_nos_niveis(self):
         ids = [next(c['value'] for c in it['children'] if c['name'] == 'id') for it in self.g['loja_catalogo']['children']]
         niveis = {c['name'] for c in self.g['upgrades']['children']}
+        removidos = {c['name'] for c in self.g['upgrades_removidos']['children']}   # t227: saíram da loja
         for u in NOVOS:
-            self.assertIn(u, ids)
+            self.assertEqual(u in ids, u not in removidos, u)
             self.assertIn(u, niveis)
         for u in SAIRAM:
             self.assertNotIn(u, ids)

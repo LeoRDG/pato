@@ -14,10 +14,12 @@ class Estilhacos(unittest.TestCase):
         cls.proj = m.acha(m.folha(cls.d, 'Combate')['events'], 'Projéteis')
         cls.js = m.acha(cls.proj['events'], 'Estilhaços')['events'][0]['inlineCode']
 
-    def test_na_loja(self):
+    def test_fora_da_loja(self):
+        # t227: saiu da loja (o nível continua em upgrades, para o save, e o preço em upgrades_removidos, para devolver)
         cat = next(v for v in self.d['variables'] if v['name'] == 'loja_catalogo')
         ids = [next(c['value'] for c in it['children'] if c['name'] == 'id') for it in cat['children']]
-        self.assertIn('estilhaco', ids)
+        self.assertNotIn('estilhaco', ids)
+        self.assertIn('estilhaco', {c['name'] for v in self.d['variables'] if v['name'] == 'upgrades_removidos' for c in v['children']})
         self.assertIn('estilhaco', {c['name'] for v in self.d['variables'] if v['name'] == 'upgrades' for c in v['children']})
 
     def test_marca_em_vez_de_apagar(self):

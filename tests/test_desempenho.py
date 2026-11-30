@@ -73,4 +73,4 @@ def test_lava_fundos_e_laser():
     assert 'desempenho.lava_margem' in txt and 'desempenho.bolha_vida_max' in txt and 'desempenho.fundo_corte' in txt
     ray = [e for e in todos(folha('Jogador')['events'])
            if any(c['type']['value'] == 'RaycastToPosition' for c in e.get('conditions') or [])]
-    assert ray and all(e['conditions'][0]['parameters'][0] == 'GlobalVariable(upgrades.laser)' for e in ray)
+    assert ray and all(e['conditions'][0]['parameters'][:2] == ['mira_laser', 'True'] for e in ray)   # t227: laser sempre ligado

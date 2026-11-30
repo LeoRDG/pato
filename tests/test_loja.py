@@ -43,7 +43,9 @@ def test_catalogo_tem_campos():
         assert f['nivel_max'] >= 1 and f['preco_base'] > 0 and f['preco_mult'] >= 1
         assert f['tipo'] == 'upgrade' and f['requer'] == ''
         ids.append(f['id'])
-    assert sorted(ids) == sorted(c['name'] for c in glob('upgrades')['children'])
+    # t227: os que saíram da loja continuam em upgrades (save) e estão em upgrades_removidos
+    removidos = {c['name'] for c in glob('upgrades_removidos')['children']}
+    assert sorted(ids) == sorted(c['name'] for c in glob('upgrades')['children'] if c['name'] not in removidos)
 
 
 def test_trader_variaveis():

@@ -84804,7 +84804,7 @@
               "name": "descricao",
               "persistentUuid": "6a363ca8-10df-4818-a7b1-6c02ea0f5db7",
               "type": "string",
-              "value": "-15% de espera entre tiros por nivel"
+              "value": "-15% de espera entre tiros e -20% de recarga"
             },
             {
               "name": "id",
@@ -84834,7 +84834,7 @@
               "name": "preco_mult",
               "persistentUuid": "2cab4aef-adfb-47d3-9e9d-ef08847def1b",
               "type": "number",
-              "value": 1.5
+              "value": 2.0
             },
             {
               "name": "requer",
@@ -84888,7 +84888,7 @@
               "name": "preco_mult",
               "persistentUuid": "2d446a89-f58d-4cf2-8970-d1d85902e4a5",
               "type": "number",
-              "value": 1.5
+              "value": 2.0
             },
             {
               "name": "requer",
@@ -84899,60 +84899,6 @@
             {
               "name": "tipo",
               "persistentUuid": "8b4250d7-281a-4d82-b4be-e3048d1d26c2",
-              "type": "string",
-              "value": "upgrade"
-            }
-          ]
-        },
-        {
-          "persistentUuid": "f3a0961d-f259-4d86-9b85-484d3f3c20db",
-          "type": "structure",
-          "children": [
-            {
-              "name": "descricao",
-              "persistentUuid": "e4a65292-6e6d-4de0-8625-e7b9faf51da3",
-              "type": "string",
-              "value": "-20% no tempo de recarga por nivel"
-            },
-            {
-              "name": "id",
-              "persistentUuid": "a75ff9a7-26fd-4170-a38a-8b44275d515f",
-              "type": "string",
-              "value": "recarga"
-            },
-            {
-              "name": "nivel_max",
-              "persistentUuid": "27877f10-645c-4be2-b0ae-40e903eb2fa1",
-              "type": "number",
-              "value": 3
-            },
-            {
-              "name": "nome",
-              "persistentUuid": "c35ce693-0713-4f33-b7e6-580ee6fb2081",
-              "type": "string",
-              "value": "Recarga"
-            },
-            {
-              "name": "preco_base",
-              "persistentUuid": "a2b1374a-9af4-47c0-a068-4195b2d48820",
-              "type": "number",
-              "value": 100
-            },
-            {
-              "name": "preco_mult",
-              "persistentUuid": "593eb033-d37d-4970-b516-8c0de4277ceb",
-              "type": "number",
-              "value": 1.5
-            },
-            {
-              "name": "requer",
-              "persistentUuid": "8c236249-f5e2-4db6-84f1-19a4170a77d6",
-              "type": "string",
-              "value": ""
-            },
-            {
-              "name": "tipo",
-              "persistentUuid": "779ef79c-b77a-4cd1-9e11-921f395285a5",
               "type": "string",
               "value": "upgrade"
             }
@@ -84996,7 +84942,7 @@
               "name": "preco_mult",
               "persistentUuid": "d2f19da1-6bb7-4b06-a196-0b539e632bce",
               "type": "number",
-              "value": 1.5
+              "value": 2.0
             },
             {
               "name": "requer",
@@ -85007,60 +84953,6 @@
             {
               "name": "tipo",
               "persistentUuid": "0dddd0be-5b2d-462b-b14d-cebb85d29a73",
-              "type": "string",
-              "value": "upgrade"
-            }
-          ]
-        },
-        {
-          "persistentUuid": "2499371c-862f-5f20-a414-0d21df7e56ef",
-          "type": "structure",
-          "children": [
-            {
-              "name": "descricao",
-              "persistentUuid": "21c14e39-5d8c-5ec9-970e-bec7efbe7ce3",
-              "type": "string",
-              "value": "+1 pulo no ar por nivel"
-            },
-            {
-              "name": "id",
-              "persistentUuid": "1b91f791-326d-5eab-88c9-578882011a03",
-              "type": "string",
-              "value": "pulo"
-            },
-            {
-              "name": "nivel_max",
-              "persistentUuid": "d80aa2ca-85ff-5923-9a97-18f6233b9d3f",
-              "type": "number",
-              "value": 3
-            },
-            {
-              "name": "nome",
-              "persistentUuid": "af55fc2e-3851-5adc-b012-0ad2b83aa673",
-              "type": "string",
-              "value": "Pulo"
-            },
-            {
-              "name": "preco_base",
-              "persistentUuid": "73289183-26d3-5385-b91b-104c3b9e58cf",
-              "type": "number",
-              "value": 100
-            },
-            {
-              "name": "preco_mult",
-              "persistentUuid": "9752f567-a3d4-5a82-ae12-20916b087dbf",
-              "type": "number",
-              "value": 1.5
-            },
-            {
-              "name": "requer",
-              "persistentUuid": "26a2b994-0a54-5556-86ab-31517c30e543",
-              "type": "string",
-              "value": ""
-            },
-            {
-              "name": "tipo",
-              "persistentUuid": "4ec42905-9457-531d-b67a-ffe0ce76d67f",
               "type": "string",
               "value": "upgrade"
             }
@@ -85104,7 +84996,7 @@
               "name": "preco_mult",
               "persistentUuid": "ec140ec3-236a-47e5-9ad2-9c76bec9d663",
               "type": "number",
-              "value": 1.5
+              "value": 2.0
             },
             {
               "name": "requer",
@@ -85158,7 +85050,7 @@
               "name": "preco_mult",
               "persistentUuid": "b8eeda77-a052-4218-8e3d-e2b5e4a1e2e5",
               "type": "number",
-              "value": 1.5
+              "value": 2.0
             },
             {
               "name": "requer",
@@ -85212,7 +85104,7 @@
               "name": "preco_mult",
               "persistentUuid": "eedd2fba-4ee2-4b85-9c4e-c97ff7bd311f",
               "type": "number",
-              "value": 1.5
+              "value": 2.0
             },
             {
               "name": "requer",
@@ -85266,7 +85158,7 @@
               "name": "preco_mult",
               "persistentUuid": "e90fcc6f-7922-4df8-a21a-2e387aa1fc9e",
               "type": "number",
-              "value": 1.5
+              "value": 2.0
             },
             {
               "name": "requer",
@@ -85277,168 +85169,6 @@
             {
               "name": "tipo",
               "persistentUuid": "a9bea54d-dfe9-4840-8534-26fcbc47845f",
-              "type": "string",
-              "value": "upgrade"
-            }
-          ]
-        },
-        {
-          "persistentUuid": "12da5641-2b5a-410a-94db-92da5c8b59f4",
-          "type": "structure",
-          "children": [
-            {
-              "name": "descricao",
-              "persistentUuid": "c0477bdd-9d79-493a-a06e-7e61f84c144f",
-              "type": "string",
-              "value": "Mira a laser: mostra para onde a arma aponta"
-            },
-            {
-              "name": "id",
-              "persistentUuid": "50780f10-26fb-4f9b-9660-4d97c0828d67",
-              "type": "string",
-              "value": "laser"
-            },
-            {
-              "name": "nivel_max",
-              "persistentUuid": "d39c6d1a-c31a-4510-8cd7-22e42a187e98",
-              "type": "number",
-              "value": 1
-            },
-            {
-              "name": "nome",
-              "persistentUuid": "b46bd5d1-e017-4a71-be0b-2b1629b214ce",
-              "type": "string",
-              "value": "Laser"
-            },
-            {
-              "name": "preco_base",
-              "persistentUuid": "a9f89724-b92e-42b3-9ca3-87734012c1bc",
-              "type": "number",
-              "value": 800
-            },
-            {
-              "name": "preco_mult",
-              "persistentUuid": "88cb0f56-cbf1-4d78-868d-467babb2b57c",
-              "type": "number",
-              "value": 1.5
-            },
-            {
-              "name": "requer",
-              "persistentUuid": "76d798ea-0044-44d4-9289-210cac2c8789",
-              "type": "string",
-              "value": ""
-            },
-            {
-              "name": "tipo",
-              "persistentUuid": "24f982ce-8878-4670-a310-8ed85ee5b048",
-              "type": "string",
-              "value": "upgrade"
-            }
-          ]
-        },
-        {
-          "persistentUuid": "924f035b-dccb-563a-bf33-15c2a5e90956",
-          "type": "structure",
-          "children": [
-            {
-              "name": "descricao",
-              "persistentUuid": "1aa02ec7-d5d7-550b-971c-0be2d6027f88",
-              "type": "string",
-              "value": "Cada inimigo morto cura 4 de vida por nivel"
-            },
-            {
-              "name": "id",
-              "persistentUuid": "5ff8e9a4-7077-5dc1-90d8-a2d3455cb978",
-              "type": "string",
-              "value": "vampirismo"
-            },
-            {
-              "name": "nivel_max",
-              "persistentUuid": "039525ef-d87e-5218-a8fb-6ee7eb00c84c",
-              "type": "number",
-              "value": 3
-            },
-            {
-              "name": "nome",
-              "persistentUuid": "2e4848f5-13d9-56a8-bbcc-993c23a3267b",
-              "type": "string",
-              "value": "Vampirismo"
-            },
-            {
-              "name": "preco_base",
-              "persistentUuid": "9c828df6-1014-5162-9bb6-e0fb93fd7865",
-              "type": "number",
-              "value": 200
-            },
-            {
-              "name": "preco_mult",
-              "persistentUuid": "ea87ce2d-f9b9-5b06-9c47-95178f4b0dba",
-              "type": "number",
-              "value": 1.5
-            },
-            {
-              "name": "requer",
-              "persistentUuid": "5c0a8caf-8adb-5e80-a4a0-b0f0e30db1a2",
-              "type": "string",
-              "value": ""
-            },
-            {
-              "name": "tipo",
-              "persistentUuid": "ac9a07ef-e899-5dd4-9970-725fc5e0160f",
-              "type": "string",
-              "value": "upgrade"
-            }
-          ]
-        },
-        {
-          "persistentUuid": "15a5f8c1-e993-5a35-b3f5-8daa076413b2",
-          "type": "structure",
-          "children": [
-            {
-              "name": "descricao",
-              "persistentUuid": "420373dd-f5aa-526e-9610-ca1232990180",
-              "type": "string",
-              "value": "A bala que acerta vira 5 estilhacos que voam em volta; +dano dos estilhacos por nivel"
-            },
-            {
-              "name": "id",
-              "persistentUuid": "e20c8bf4-cb20-5001-b73b-297faaf34df5",
-              "type": "string",
-              "value": "estilhaco"
-            },
-            {
-              "name": "nivel_max",
-              "persistentUuid": "62391935-50b5-51b5-8370-7d76e943de12",
-              "type": "number",
-              "value": 3
-            },
-            {
-              "name": "nome",
-              "persistentUuid": "a91fe73e-5a74-521c-88ec-167048a1da61",
-              "type": "string",
-              "value": "Estilhacos"
-            },
-            {
-              "name": "preco_base",
-              "persistentUuid": "33a8f7c0-bbac-546e-9d8e-0f359c207a9f",
-              "type": "number",
-              "value": 200
-            },
-            {
-              "name": "preco_mult",
-              "persistentUuid": "1754ef11-68e2-5a95-8d20-46561bb5ff94",
-              "type": "number",
-              "value": 1.5
-            },
-            {
-              "name": "requer",
-              "persistentUuid": "8996d59e-737e-5f91-acb9-de56f4e2e952",
-              "type": "string",
-              "value": ""
-            },
-            {
-              "name": "tipo",
-              "persistentUuid": "0bb1662a-414d-51f0-9b8e-1d5aa00f2e47",
               "type": "string",
               "value": "upgrade"
             }
@@ -87250,116 +86980,6 @@
                 {
                   "name": "val_cor",
                   "persistentUuid": "4ccede4f-4747-53b0-8549-324efd50d681",
-                  "type": "string",
-                  "value": ""
-                }
-              ]
-            },
-            {
-              "name": "l5",
-              "persistentUuid": "e98d27f9-4c58-5e88-aa6c-52a579727061",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "a",
-                  "persistentUuid": "3e37f057-a282-5f1e-9ba1-37a4a8a54377",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "b",
-                  "persistentUuid": "ae3fb28b-5d7c-5f0f-9f2e-d7a8b9003bdc",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "delta",
-                  "persistentUuid": "7844dd7e-d328-58bd-bde4-061c8769bcc3",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "delta_cor",
-                  "persistentUuid": "e9db7a90-4af6-5112-9934-cda0b0d73924",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "rot",
-                  "persistentUuid": "8c82e032-0881-52c8-a5cd-3f8880d1e845",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "rot_cor",
-                  "persistentUuid": "f8f4cf32-14dc-56c8-bd8e-de4b9e763278",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "val",
-                  "persistentUuid": "5bed10d4-b104-5148-959d-f56dff933ec6",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "val_cor",
-                  "persistentUuid": "e36f3929-5ca7-5678-b1f9-0ed46cdbbd73",
-                  "type": "string",
-                  "value": ""
-                }
-              ]
-            },
-            {
-              "name": "l6",
-              "persistentUuid": "5e0e3a1b-c649-5e23-a698-f73dd1c1e815",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "a",
-                  "persistentUuid": "ed2a53ab-d2d4-5c54-9b68-6fb05d727ed0",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "b",
-                  "persistentUuid": "d7ee8973-bb18-5678-85ce-8c73954f8e24",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "delta",
-                  "persistentUuid": "6fea9e1d-1837-547f-9be6-18e03e7b9d57",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "delta_cor",
-                  "persistentUuid": "56afbab1-ef7c-57a8-b58d-81f54d31f200",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "rot",
-                  "persistentUuid": "d188d24c-6966-5258-bcb3-a28130613b0b",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "rot_cor",
-                  "persistentUuid": "5ef32e7a-5388-5876-a679-989838486f4c",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "val",
-                  "persistentUuid": "bb89c0f0-2db4-5fb3-9334-62cf34edaafc",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "val_cor",
-                  "persistentUuid": "1f92e34c-c813-59d8-8b0f-5b845d2812a7",
                   "type": "string",
                   "value": ""
                 }
@@ -89395,6 +89015,164 @@
           "value": true
         }
       ]
+    },
+    {
+      "name": "upgrades_removidos",
+      "persistentUuid": "2b741188-027c-407c-a7ae-103cda54e62b",
+      "type": "structure",
+      "children": [
+        {
+          "name": "recarga",
+          "persistentUuid": "bdac8c67-dda9-4529-ada6-147ff598f81a",
+          "type": "structure",
+          "children": [
+            {
+              "name": "preco_base",
+              "persistentUuid": "96148fc6-8a21-424a-b083-f0997f939243",
+              "type": "number",
+              "value": 100
+            },
+            {
+              "name": "preco_mult",
+              "persistentUuid": "6390dfdc-23f7-417c-925c-b0e78836444c",
+              "type": "number",
+              "value": 1.5
+            }
+          ]
+        },
+        {
+          "name": "pulo",
+          "persistentUuid": "ac4c35a0-7860-411a-a2a6-0f42ae16b40b",
+          "type": "structure",
+          "children": [
+            {
+              "name": "preco_base",
+              "persistentUuid": "84bd7384-b490-4730-aa3e-22c0919a2562",
+              "type": "number",
+              "value": 100
+            },
+            {
+              "name": "preco_mult",
+              "persistentUuid": "bf17fe1e-571e-480a-82fb-a28efefcab49",
+              "type": "number",
+              "value": 1.5
+            }
+          ]
+        },
+        {
+          "name": "laser",
+          "persistentUuid": "965afd6c-e38c-4a02-8e70-0d91c90739cf",
+          "type": "structure",
+          "children": [
+            {
+              "name": "preco_base",
+              "persistentUuid": "00443573-ea9d-49c2-a7b6-dbe19b6487d1",
+              "type": "number",
+              "value": 800
+            },
+            {
+              "name": "preco_mult",
+              "persistentUuid": "18d4f20d-3da9-4473-a5e9-a46b33256370",
+              "type": "number",
+              "value": 1.5
+            }
+          ]
+        },
+        {
+          "name": "vampirismo",
+          "persistentUuid": "d89acbcd-62ee-4f3f-af9c-eaab1631ab77",
+          "type": "structure",
+          "children": [
+            {
+              "name": "preco_base",
+              "persistentUuid": "08c09846-8cfa-4c2a-a1ef-b4cddaf437a9",
+              "type": "number",
+              "value": 200
+            },
+            {
+              "name": "preco_mult",
+              "persistentUuid": "e1536c26-a9de-4ecc-a133-e12f1e402c38",
+              "type": "number",
+              "value": 1.5
+            }
+          ]
+        },
+        {
+          "name": "estilhaco",
+          "persistentUuid": "63f02fc2-ee7d-42f2-9a16-ccf05c7c8f88",
+          "type": "structure",
+          "children": [
+            {
+              "name": "preco_base",
+              "persistentUuid": "b2bd7d88-fc26-4cd1-813b-fe44956f03b7",
+              "type": "number",
+              "value": 200
+            },
+            {
+              "name": "preco_mult",
+              "persistentUuid": "32332503-ac7a-4f3f-ba1d-6a327601b729",
+              "type": "number",
+              "value": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mira_laser",
+      "persistentUuid": "9170655b-9eb7-4a7d-ace6-c5e4b54c513f",
+      "type": "boolean",
+      "value": true
+    },
+    {
+      "name": "fases_concluidas",
+      "persistentUuid": "43ae02f9-e675-4352-aa1d-54b74d74c235",
+      "type": "structure",
+      "children": [
+        {
+          "name": "Inferno",
+          "persistentUuid": "fd6f9b21-fbc0-432d-8706-4133f3827647",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "Purgatorio",
+          "persistentUuid": "7b2a28c2-6351-418c-ab8e-32f8ae72bafc",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "Paraiso",
+          "persistentUuid": "bc5ad7a8-6839-4f31-8752-241a7f7ef680",
+          "type": "boolean",
+          "value": false
+        }
+      ]
+    },
+    {
+      "name": "loja_nivel_fase",
+      "persistentUuid": "241d274c-86a5-48ec-a7dd-76f4e94a7d2b",
+      "type": "structure",
+      "children": [
+        {
+          "name": "inicio",
+          "persistentUuid": "2537454b-2701-427a-b84b-55ab44b19813",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "Inferno",
+          "persistentUuid": "828ee438-ebb3-47f0-aa8b-4645c24c3d3e",
+          "type": "number",
+          "value": 2
+        },
+        {
+          "name": "Purgatorio",
+          "persistentUuid": "9bb4490e-4139-421f-8c64-93542ee2cf6a",
+          "type": "number",
+          "value": 3
+        }
+      ]
     }
   ],
   "layouts": [
@@ -89463,8 +89241,25 @@
                 "        if (x && typeof x === \"object\" && !Array.isArray(x)) { for (const k in x) poe(v.getChild(k), x[k]); }",
                 "        else v.fromJSObject(x);",
                 "      };",
-                "      for (const k of [\"moedas_total\", \"mortes\", \"upgrades\", \"armas\", \"waypoints\", \"corrida\", \"corridas\", \"jogador_nome\", \"ultimo_hub\"]) if (k in s && k !== \"ultimo_hub\") poe(V.get(k), s[k]);",
+                "      for (const k of [\"moedas_total\", \"mortes\", \"upgrades\", \"armas\", \"waypoints\", \"corrida\", \"corridas\", \"jogador_nome\", \"ultimo_hub\", \"fases_concluidas\"]) if (k in s && k !== \"ultimo_hub\") poe(V.get(k), s[k]);",
                 "      if (typeof s.ultimo_hub === \"string\" && jogo.hasScene(s.ultimo_hub)) V.get(\"ultimo_hub\").setString(s.ultimo_hub);",
+                "      // save de antes das fases_concluidas (t228): as fases terminadas vêm do último hub visitado",
+                "      if (!(\"fases_concluidas\" in s)) {",
+                "        const F = V.get(\"fases_concluidas\"), h = V.get(\"ultimo_hub\").getAsString();",
+                "        if (h === \"HubPurgatorio\" || h === \"HubParaiso\") F.getChild(\"Inferno\").setBoolean(true);",
+                "        if (h === \"HubParaiso\") F.getChild(\"Purgatorio\").setBoolean(true);",
+                "      }",
+                "      // upgrades que saíram da loja (t227): devolve as moedas gastas neles e zera o nível",
+                "      const RM = V.get(\"upgrades_removidos\"), UP = V.get(\"upgrades\");",
+                "      for (const id of Object.keys(RM.getAllChildren())) {",
+                "        const n = UP.hasChild(id) ? UP.getChild(id).getAsNumber() : 0;",
+                "        if (n <= 0) continue;",
+                "        const base = RM.getChild(id).getChild(\"preco_base\").getAsNumber(), mult = RM.getChild(id).getChild(\"preco_mult\").getAsNumber();",
+                "        let total = 0;",
+                "        for (let i = 0; i < n; i++) total += Math.round(base * Math.pow(mult, i));",
+                "        V.get(\"moedas_total\").add(total);",
+                "        UP.getChild(id).setNumber(0);",
+                "      }",
                 "    }",
                 "  }",
                 "} catch (e) { /* save estragado ou armazenamento bloqueado: o jogo segue sem ele */ }"
@@ -90020,6 +89815,30 @@
           "persistentUuid": "039430be-6030-5c1b-b2ae-f6c664ee9fdf",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "loja_lim",
+          "persistentUuid": "b830387a-94f9-4326-a0e4-83cd0c506039",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "loja_prox",
+          "persistentUuid": "ee0c59bf-9eed-4197-9b43-81b5e50035f6",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "loja_trava",
+          "persistentUuid": "8292fc1d-dd1a-44a8-abf6-060e4fa46f27",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "loja_sel_trava",
+          "persistentUuid": "2c18392b-61d0-490f-aafc-c8b540292bbf",
+          "type": "string",
+          "value": ""
         }
       ],
       "instances": [
@@ -91834,6 +91653,30 @@
           "persistentUuid": "ea944f6c-5467-5ba2-ab0d-d7d54322ce10",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "loja_lim",
+          "persistentUuid": "9748970c-5c40-40c3-bae5-db3200dee4f0",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "loja_prox",
+          "persistentUuid": "51a0c3e5-be35-4ab0-91de-aa3cc94fa02a",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "loja_trava",
+          "persistentUuid": "7eaa3c48-a982-498d-9ee6-28fdb6e86618",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "loja_sel_trava",
+          "persistentUuid": "767293ca-ff68-4392-a29b-77bb13b465e2",
+          "type": "string",
+          "value": ""
         }
       ],
       "instances": [
@@ -93681,6 +93524,30 @@
           "persistentUuid": "d457f5c5-ce72-5b70-a1ca-63898491693c",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "loja_lim",
+          "persistentUuid": "26186033-5e86-446d-a338-7242cc870b40",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "loja_prox",
+          "persistentUuid": "6be7c686-45b4-4653-9ee3-2c940c7991b9",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "loja_trava",
+          "persistentUuid": "ffdb2a2e-666a-4629-b65a-b1ae49493ed1",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "loja_sel_trava",
+          "persistentUuid": "20f74dff-69e8-43fb-a1e2-261f03f2c196",
+          "type": "string",
+          "value": ""
         }
       ],
       "instances": [
@@ -105231,6 +105098,16 @@
                 }
               ],
               "actions": [
+                {
+                  "type": {
+                    "value": "SetBooleanVariable"
+                  },
+                  "parameters": [
+                    "fases_concluidas[CurrentSceneName()]",
+                    "True",
+                    ""
+                  ]
+                },
                 {
                   "type": {
                     "value": "Scene"
@@ -118060,12 +117937,12 @@
                               "conditions": [
                                 {
                                   "type": {
-                                    "value": "BuiltinCommonInstructions::CompareNumbers"
+                                    "value": "BooleanVariable"
                                   },
                                   "parameters": [
-                                    "GlobalVariable(upgrades.laser)",
-                                    ">",
-                                    "0"
+                                    "mira_laser",
+                                    "True",
+                                    ""
                                   ]
                                 },
                                 {
@@ -118091,12 +117968,12 @@
                               "conditions": [
                                 {
                                   "type": {
-                                    "value": "BuiltinCommonInstructions::CompareNumbers"
+                                    "value": "BooleanVariable"
                                   },
                                   "parameters": [
-                                    "GlobalVariable(upgrades.laser)",
-                                    ">",
-                                    "0"
+                                    "mira_laser",
+                                    "True",
+                                    ""
                                   ]
                                 }
                               ],
@@ -120346,7 +120223,7 @@
                       "parameters": [
                         "Arma",
                         "FireBullet",
-                        "Arma.recarga_base * pow(pato.upg_recarga, GlobalVariable(upgrades.recarga))",
+                        "Arma.recarga_base * pow(pato.upg_recarga, GlobalVariable(upgrades.cadencia))",
                         ""
                       ]
                     },
@@ -121218,7 +121095,7 @@
                 "    S.salva = () => {",
                 "      try {",
                 "        const o = { versao: 1 };",
-                "        for (const k of [\"moedas_total\", \"mortes\", \"upgrades\", \"armas\", \"waypoints\", \"corrida\", \"corridas\", \"jogador_nome\", \"ultimo_hub\"]) if (V.has(k)) o[k] = V.get(k).toJSObject();",
+                "        for (const k of [\"moedas_total\", \"mortes\", \"upgrades\", \"armas\", \"waypoints\", \"corrida\", \"corridas\", \"jogador_nome\", \"ultimo_hub\", \"fases_concluidas\"]) if (V.has(k)) o[k] = V.get(k).toJSObject();",
                 "        localStorage.setItem(\"pato_save\", JSON.stringify(o));",
                 "      } catch (e) {}",
                 "    };",
@@ -132417,6 +132294,183 @@
                   "actions": [
                     {
                       "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "loja_lim",
+                        "=",
+                        "GlobalVariable(loja_nivel_fase.inicio)"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "loja_prox",
+                        "=",
+                        "\"Inferno\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "loja_trava",
+                        "=",
+                        "\"\""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BooleanVariable"
+                      },
+                      "parameters": [
+                        "fases_concluidas.Inferno",
+                        "True",
+                        ""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "loja_lim",
+                        "=",
+                        "max(loja_lim, GlobalVariable(loja_nivel_fase.Inferno))"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "loja_prox",
+                        "=",
+                        "\"Purgatorio\""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BooleanVariable"
+                      },
+                      "parameters": [
+                        "fases_concluidas.Purgatorio",
+                        "True",
+                        ""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "loja_lim",
+                        "=",
+                        "max(loja_lim, GlobalVariable(loja_nivel_fase.Purgatorio))"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "loja_prox",
+                        "=",
+                        "\"\""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "loja_bloq",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "loja_nivel",
+                        "<",
+                        "loja_max"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "loja_nivel",
+                        ">=",
+                        "loja_lim"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::CompareStrings"
+                      },
+                      "parameters": [
+                        "loja_prox",
+                        "!=",
+                        "\"\""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "loja_bloq",
+                        "=",
+                        "1"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "loja_trava",
+                        "=",
+                        "loja_prox"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [],
+                  "actions": [
+                    {
+                      "type": {
                         "value": "TextContainerCapability::TextContainerBehavior::SetValue"
                       },
                       "parameters": [
@@ -132632,6 +132686,16 @@
                         "loja_sel_bloq",
                         "=",
                         "loja_bloq"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "loja_sel_trava",
+                        "=",
+                        "loja_trava"
                       ]
                     }
                   ]
@@ -135192,6 +135256,16 @@
                       "parameters": [
                         "waypoints[CurrentSceneName()].ativo",
                         "False",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetBooleanVariable"
+                      },
+                      "parameters": [
+                        "fases_concluidas[CurrentSceneName()]",
+                        "True",
                         ""
                       ]
                     }
@@ -188720,732 +188794,6 @@
               "actions": [
                 {
                   "type": {
-                    "value": "Create"
-                  },
-                  "parameters": [
-                    "",
-                    "ui_txt",
-                    "0",
-                    "0",
-                    "\"HUD\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "card",
-                    "=",
-                    "\"lpato\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "linha",
-                    "=",
-                    "5"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dx",
-                    "=",
-                    "GlobalVariable(ui_m_pad)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dir",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dy",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "campo",
-                    "=",
-                    "\"rot\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "ChangePlan"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_z) + 2"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Hide"
-                  },
-                  "parameters": [
-                    "ui_txt"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "TextObject::Text::SetFontSize"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_tam_rot)"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "DepartScene"
-                  },
-                  "parameters": [
-                    ""
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "Create"
-                  },
-                  "parameters": [
-                    "",
-                    "ui_txt",
-                    "0",
-                    "0",
-                    "\"HUD\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "card",
-                    "=",
-                    "\"lpato\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "linha",
-                    "=",
-                    "5"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dx",
-                    "=",
-                    "GlobalVariable(ui_m_col_val)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dir",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dy",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "campo",
-                    "=",
-                    "\"val\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "ChangePlan"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_z) + 2"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Hide"
-                  },
-                  "parameters": [
-                    "ui_txt"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "TextObject::Text::SetFontSize"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_tam_val)"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "DepartScene"
-                  },
-                  "parameters": [
-                    ""
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "Create"
-                  },
-                  "parameters": [
-                    "",
-                    "ui_txt",
-                    "0",
-                    "0",
-                    "\"HUD\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "card",
-                    "=",
-                    "\"lpato\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "linha",
-                    "=",
-                    "5"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dx",
-                    "=",
-                    "GlobalVariable(ui_m_col_delta)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dir",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dy",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "campo",
-                    "=",
-                    "\"delta\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "ChangePlan"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_z) + 2"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Hide"
-                  },
-                  "parameters": [
-                    "ui_txt"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "TextObject::Text::SetFontSize"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_tam_delta)"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "DepartScene"
-                  },
-                  "parameters": [
-                    ""
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "Create"
-                  },
-                  "parameters": [
-                    "",
-                    "ui_txt",
-                    "0",
-                    "0",
-                    "\"HUD\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "card",
-                    "=",
-                    "\"lpato\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "linha",
-                    "=",
-                    "6"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dx",
-                    "=",
-                    "GlobalVariable(ui_m_pad)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dir",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dy",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "campo",
-                    "=",
-                    "\"rot\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "ChangePlan"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_z) + 2"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Hide"
-                  },
-                  "parameters": [
-                    "ui_txt"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "TextObject::Text::SetFontSize"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_tam_rot)"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "DepartScene"
-                  },
-                  "parameters": [
-                    ""
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "Create"
-                  },
-                  "parameters": [
-                    "",
-                    "ui_txt",
-                    "0",
-                    "0",
-                    "\"HUD\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "card",
-                    "=",
-                    "\"lpato\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "linha",
-                    "=",
-                    "6"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dx",
-                    "=",
-                    "GlobalVariable(ui_m_col_val)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dir",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dy",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "campo",
-                    "=",
-                    "\"val\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "ChangePlan"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_z) + 2"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Hide"
-                  },
-                  "parameters": [
-                    "ui_txt"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "TextObject::Text::SetFontSize"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_tam_val)"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "DepartScene"
-                  },
-                  "parameters": [
-                    ""
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "Create"
-                  },
-                  "parameters": [
-                    "",
-                    "ui_txt",
-                    "0",
-                    "0",
-                    "\"HUD\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "card",
-                    "=",
-                    "\"lpato\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "linha",
-                    "=",
-                    "6"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dx",
-                    "=",
-                    "GlobalVariable(ui_m_col_delta)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dir",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dy",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "campo",
-                    "=",
-                    "\"delta\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "ChangePlan"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_z) + 2"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Hide"
-                  },
-                  "parameters": [
-                    "ui_txt"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "TextObject::Text::SetFontSize"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_tam_delta)"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "DepartScene"
-                  },
-                  "parameters": [
-                    ""
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
                     "value": "SetNumberVariable"
                   },
                   "parameters": [
@@ -190716,7 +190064,7 @@
                   "parameters": [
                     "stats_nivel.recarga",
                     "=",
-                    "GlobalVariable(upgrades.recarga)"
+                    "GlobalVariable(upgrades.cadencia)"
                   ]
                 },
                 {
@@ -190772,6 +190120,16 @@
                     "loja_sel_nivel",
                     "<",
                     "loja_sel_max"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "NumberVariable"
+                  },
+                  "parameters": [
+                    "loja_sel_bloq",
+                    "=",
+                    "0"
                   ]
                 }
               ],
@@ -190885,7 +190243,7 @@
                   "parameters": [
                     "stats_arma[Arma.ObjectName()].atual.recarga",
                     "=",
-                    "Arma.recarga_base * pow(pato.upg_recarga, GlobalVariable(upgrades.recarga))"
+                    "Arma.recarga_base * pow(pato.upg_recarga, GlobalVariable(upgrades.cadencia))"
                   ]
                 },
                 {
@@ -190945,7 +190303,7 @@
                   "parameters": [
                     "stats_arma[Arma.ObjectName()].novo.recarga",
                     "=",
-                    "Arma.recarga_base * pow(pato.upg_recarga, GlobalVariable(stats_nivel.recarga))"
+                    "Arma.recarga_base * pow(pato.upg_recarga, GlobalVariable(stats_nivel.cadencia))"
                   ]
                 },
                 {
@@ -191347,7 +190705,7 @@
                   "parameters": [
                     "ui_card.lpato.linhas",
                     "=",
-                    "7"
+                    "5"
                   ]
                 },
                 {
@@ -191678,6 +191036,63 @@
                     "ui_lin.rodape.l0.acao_cor",
                     "=",
                     "GlobalVariableString(ui_cor_ouro)"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "BooleanVariable"
+                  },
+                  "parameters": [
+                    "loja_aberta",
+                    "True",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "BuiltinCommonInstructions::CompareStrings"
+                  },
+                  "parameters": [
+                    "loja_sel_trava",
+                    "!=",
+                    "\"\""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetStringVariable"
+                  },
+                  "parameters": [
+                    "ui_lin.rodape.l0.desc",
+                    "=",
+                    "\"TERMINE O \" + GlobalVariableString(placar_niveis[loja_sel_trava].nome) + \" PARA O NIVEL \" + ToString(loja_sel_nivel + 1)"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetStringVariable"
+                  },
+                  "parameters": [
+                    "ui_lin.rodape.l0.desc_cor",
+                    "=",
+                    "GlobalVariableString(ui_cor_vermelho)"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetStringVariable"
+                  },
+                  "parameters": [
+                    "ui_lin.rodape.l0.acao_cor",
+                    "=",
+                    "GlobalVariableString(ui_cor_dim)"
                   ]
                 }
               ]
@@ -194778,7 +194193,7 @@
                   "parameters": [
                     "ui_lin.lpato.l2.a",
                     "=",
-                    "round(GlobalVariable(stats_pato.atual.pulos))"
+                    "round(GlobalVariable(stats_pato.atual.ricochete))"
                   ]
                 },
                 {
@@ -194788,7 +194203,7 @@
                   "parameters": [
                     "ui_lin.lpato.l2.b",
                     "=",
-                    "round(GlobalVariable(stats_pato.novo.pulos))"
+                    "round(GlobalVariable(stats_pato.novo.ricochete))"
                   ]
                 },
                 {
@@ -194798,7 +194213,7 @@
                   "parameters": [
                     "ui_lin.lpato.l2.rot",
                     "=",
-                    "\"PULOS NO AR\""
+                    "\"RICOCHETE\""
                   ]
                 },
                 {
@@ -194898,9 +194313,9 @@
                         "value": "BuiltinCommonInstructions::CompareNumbers"
                       },
                       "parameters": [
-                        "GlobalVariable(upgrades.pulo)",
+                        "GlobalVariable(upgrades.ricochete)",
                         ">=",
-                        "GlobalVariable(ui_upg_max.pulo)"
+                        "GlobalVariable(ui_upg_max.ricochete)"
                       ]
                     }
                   ],
@@ -194987,7 +194402,7 @@
                   "parameters": [
                     "ui_lin.lpato.l3.a",
                     "=",
-                    "round(GlobalVariable(stats_pato.atual.ricochete))"
+                    "round(GlobalVariable(stats_pato.atual.perfuracao))"
                   ]
                 },
                 {
@@ -194997,7 +194412,7 @@
                   "parameters": [
                     "ui_lin.lpato.l3.b",
                     "=",
-                    "round(GlobalVariable(stats_pato.novo.ricochete))"
+                    "round(GlobalVariable(stats_pato.novo.perfuracao))"
                   ]
                 },
                 {
@@ -195007,7 +194422,7 @@
                   "parameters": [
                     "ui_lin.lpato.l3.rot",
                     "=",
-                    "\"RICOCHETE\""
+                    "\"PERFURACAO\""
                   ]
                 },
                 {
@@ -195107,9 +194522,9 @@
                         "value": "BuiltinCommonInstructions::CompareNumbers"
                       },
                       "parameters": [
-                        "GlobalVariable(upgrades.ricochete)",
+                        "GlobalVariable(upgrades.perfuracao)",
                         ">=",
-                        "GlobalVariable(ui_upg_max.ricochete)"
+                        "GlobalVariable(ui_upg_max.perfuracao)"
                       ]
                     }
                   ],
@@ -195196,7 +194611,7 @@
                   "parameters": [
                     "ui_lin.lpato.l4.a",
                     "=",
-                    "round(GlobalVariable(stats_pato.atual.perfuracao))"
+                    "round(GlobalVariable(stats_pato.atual.eletricidade))"
                   ]
                 },
                 {
@@ -195206,7 +194621,7 @@
                   "parameters": [
                     "ui_lin.lpato.l4.b",
                     "=",
-                    "round(GlobalVariable(stats_pato.novo.perfuracao))"
+                    "round(GlobalVariable(stats_pato.novo.eletricidade))"
                   ]
                 },
                 {
@@ -195216,7 +194631,7 @@
                   "parameters": [
                     "ui_lin.lpato.l4.rot",
                     "=",
-                    "\"PERFURACAO\""
+                    "\"ELETRICIDADE\""
                   ]
                 },
                 {
@@ -195316,9 +194731,9 @@
                         "value": "BuiltinCommonInstructions::CompareNumbers"
                       },
                       "parameters": [
-                        "GlobalVariable(upgrades.perfuracao)",
+                        "GlobalVariable(upgrades.eletricidade)",
                         ">=",
-                        "GlobalVariable(ui_upg_max.perfuracao)"
+                        "GlobalVariable(ui_upg_max.eletricidade)"
                       ]
                     }
                   ],
@@ -195386,434 +194801,6 @@
                       },
                       "parameters": [
                         "ui_lin.lpato.l4.delta_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_verde)"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [],
-              "actions": [
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l5.a",
-                    "=",
-                    "round(GlobalVariable(stats_pato.atual.eletricidade))"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l5.b",
-                    "=",
-                    "round(GlobalVariable(stats_pato.novo.eletricidade))"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l5.rot",
-                    "=",
-                    "\"ELETRICIDADE\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l5.rot_cor",
-                    "=",
-                    "GlobalVariableString(ui_cor_rotulo)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l5.val",
-                    "=",
-                    "ToString(GlobalVariable(ui_lin.lpato.l5.b))"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l5.val_cor",
-                    "=",
-                    "GlobalVariableString(ui_cor_texto)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l5.delta",
-                    "=",
-                    "\"\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l5.delta_cor",
-                    "=",
-                    "GlobalVariableString(ui_cor_ouro)"
-                  ]
-                }
-              ],
-              "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::CompareNumbers"
-                      },
-                      "parameters": [
-                        "GlobalVariable(ui_lin.lpato.l5.b)",
-                        "<=",
-                        "0"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l5.rot_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_dim)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l5.val_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_dim)"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::CompareNumbers"
-                      },
-                      "parameters": [
-                        "GlobalVariable(upgrades.eletricidade)",
-                        ">=",
-                        "GlobalVariable(ui_upg_max.eletricidade)"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l5.delta",
-                        "=",
-                        "\"MAX\""
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::CompareNumbers"
-                      },
-                      "parameters": [
-                        "GlobalVariable(ui_lin.lpato.l5.b)",
-                        ">",
-                        "GlobalVariable(ui_lin.lpato.l5.a)"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l5.val_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_verde)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l5.rot_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_texto)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l5.delta",
-                        "=",
-                        "\"+\" + ToString(GlobalVariable(ui_lin.lpato.l5.b) - GlobalVariable(ui_lin.lpato.l5.a))"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l5.delta_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_verde)"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [],
-              "actions": [
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l6.a",
-                    "=",
-                    "round(GlobalVariable(stats_pato.atual.laser))"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l6.b",
-                    "=",
-                    "round(GlobalVariable(stats_pato.novo.laser))"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l6.rot",
-                    "=",
-                    "\"LASER\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l6.rot_cor",
-                    "=",
-                    "GlobalVariableString(ui_cor_rotulo)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l6.val",
-                    "=",
-                    "\"SIM\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l6.val_cor",
-                    "=",
-                    "GlobalVariableString(ui_cor_texto)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l6.delta",
-                    "=",
-                    "\"\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l6.delta_cor",
-                    "=",
-                    "GlobalVariableString(ui_cor_ouro)"
-                  ]
-                }
-              ],
-              "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::CompareNumbers"
-                      },
-                      "parameters": [
-                        "GlobalVariable(ui_lin.lpato.l6.b)",
-                        "<=",
-                        "0"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l6.rot_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_dim)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l6.val_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_dim)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l6.val",
-                        "=",
-                        "\"--\""
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::CompareNumbers"
-                      },
-                      "parameters": [
-                        "GlobalVariable(upgrades.laser)",
-                        ">=",
-                        "GlobalVariable(ui_upg_max.laser)"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l6.delta",
-                        "=",
-                        "\"MAX\""
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::CompareNumbers"
-                      },
-                      "parameters": [
-                        "GlobalVariable(ui_lin.lpato.l6.b)",
-                        ">",
-                        "GlobalVariable(ui_lin.lpato.l6.a)"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l6.val_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_verde)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l6.rot_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_texto)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l6.delta",
-                        "=",
-                        "\"\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l6.delta_cor",
                         "=",
                         "GlobalVariableString(ui_cor_verde)"
                       ]

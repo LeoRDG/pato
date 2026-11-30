@@ -1,4 +1,4 @@
-"""Laser da mira só com o upgrade "laser"; o alvo fica escondido (mas continua sendo o ponto de mira do tiro)."""
+"""Laser da mira sempre ligado (global mira_laser, t227; antes era o upgrade "laser"); o alvo fica escondido (mas continua sendo o ponto de mira do tiro)."""
 import json, os, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -17,16 +17,17 @@ def glob(nome):
     return next(x for x in JOGO['variables'] if x['name'] == nome)
 
 
-def test_upgrade_no_catalogo():
+def test_fora_do_catalogo():
     itens = [{c['name']: c['value'] for c in i['children']} for i in glob('loja_catalogo')['children']]
-    assert [(i['tipo'], i['nivel_max']) for i in itens if i['id'] == 'laser'] == [('upgrade', 1)]
-    assert any(c['name'] == 'laser' for c in glob('upgrades')['children'])
+    assert not [i for i in itens if i['id'] == 'laser']
+    assert any(c['name'] == 'laser' for c in glob('upgrades_removidos')['children'])
+    assert glob('mira_laser')['value'] is True
 
 
-def test_laser_so_com_upgrade():
+def test_laser_com_mira_laser():
     desenha = [e for e in anda(MIRA['events']) if any(a['type']['value'] == 'PrimitiveDrawing::LineV2' for a in e.get('actions') or [])]
     assert len(desenha) == 1
-    assert any(c['parameters'][:3] == ['GlobalVariable(upgrades.laser)', '>', '0'] for c in desenha[0]['conditions'])
+    assert any(c['type']['value'] == 'BooleanVariable' and c['parameters'][:2] == ['mira_laser', 'True'] for c in desenha[0]['conditions'])
 
 
 def test_alvo_escondido():
@@ -40,8 +41,10 @@ def test_laser_e_o_mesmo_de_antes():
     import t64_laser_volta as t64
     novo = t64.evento()
     achados = [e for e in anda(MIRA['events']) if e.get('actions') == novo['actions']]
-    # t220: o raio só é calculado com o upgrade de laser (antes rodava todo quadro sem desenhar nada)
+    # t220: o raio só é calculado com o laser ligado (antes rodava todo quadro sem desenhar nada); t227: mira_laser
     esperado = json.loads(json.dumps(novo['events']))
-    esperado[0]['conditions'].insert(0, {'type': {'value': 'BuiltinCommonInstructions::CompareNumbers'},
-                                         'parameters': ['GlobalVariable(upgrades.laser)', '>', '0']})
+    esperado[0]['conditions'].insert(0, {'type': {'value': 'BooleanVariable'}, 'parameters': ['mira_laser', 'True', '']})
+    for c in esperado[1]['conditions']:
+        if c['parameters'][:3] == ['GlobalVariable(upgrades.laser)', '>', '0']:
+            c.update({'type': {'value': 'BooleanVariable'}, 'parameters': ['mira_laser', 'True', '']})
     assert len(achados) == 1 and achados[0]['events'] == esperado
