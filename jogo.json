@@ -73281,7 +73281,7 @@
           "name": "canal_respawn",
           "persistentUuid": "820352ca-f898-5a83-b392-30af74634065",
           "type": "number",
-          "value": 2.5
+          "value": 8
         },
         {
           "name": "canal_intervalo",
@@ -74055,13 +74055,13 @@
           "name": "investida_mira",
           "persistentUuid": "5c44cb5e-d147-5554-9fce-61a03c0629c4",
           "type": "number",
-          "value": 0.9
+          "value": 1.2
         },
         {
           "name": "investida_trava",
           "persistentUuid": "e1e51c30-406e-569c-9e04-04f9d1816fa7",
           "type": "number",
-          "value": 0.35
+          "value": 0.8
         },
         {
           "name": "investida_pisca",
@@ -74139,7 +74139,7 @@
           "name": "investida_alcance",
           "persistentUuid": "8af85322-d405-598b-82fb-fcf7a2c187bf",
           "type": "number",
-          "value": 3000
+          "value": 8000
         },
         {
           "name": "investida_trilha_cor",
@@ -74349,7 +74349,7 @@
           "name": "juizo_varrer",
           "persistentUuid": "fafe241a-80c9-54f2-b905-687c690c8a05",
           "type": "number",
-          "value": 3.5
+          "value": 2.3
         },
         {
           "name": "juizo_fecha",
@@ -74938,6 +74938,30 @@
           "persistentUuid": "f51a4706-58c3-455b-834f-6ebcdac37991",
           "type": "number",
           "value": 0
+        },
+        {
+          "name": "investida_tiro_intervalo",
+          "persistentUuid": "dad80257-6998-4701-9fa2-f15cfc1e0db1",
+          "type": "number",
+          "value": 0.12
+        },
+        {
+          "name": "investida_tiro_vel",
+          "persistentUuid": "31dca7d3-f6ce-4457-9d0c-558add2f0819",
+          "type": "number",
+          "value": 380
+        },
+        {
+          "name": "investida_tiro_dano",
+          "persistentUuid": "c7866c33-75c8-407e-8c9a-a6b9f096a017",
+          "type": "number",
+          "value": 15
+        },
+        {
+          "name": "investida_tiro_ttl",
+          "persistentUuid": "59f2829b-9768-40e7-be8b-3e10a5d19d87",
+          "type": "number",
+          "value": 4
         }
       ],
       "effects": [
@@ -156965,6 +156989,15 @@
                         "=",
                         "0"
                       ]
+                    },
+                    {
+                      "type": {
+                        "value": "ResetObjectTimer"
+                      },
+                      "parameters": [
+                        "deus",
+                        "\"investida_tiro\""
+                      ]
                     }
                   ]
                 }
@@ -162629,6 +162662,15 @@
                             "deus.som_volume",
                             "RandomFloatInRange(1 - deus.som_variacao, 1 + deus.som_variacao)"
                           ]
+                        },
+                        {
+                          "type": {
+                            "value": "ResetObjectTimer"
+                          },
+                          "parameters": [
+                            "deus",
+                            "\"investida_tiro\""
+                          ]
                         }
                       ]
                     }
@@ -162958,6 +163000,287 @@
                                 "cy",
                                 "=",
                                 "CameraCenterY(\"\", 0) + deus.oy"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "CompareObjectTimer"
+                          },
+                          "parameters": [
+                            "deus",
+                            "\"investida_tiro\"",
+                            ">",
+                            "deus.investida_tiro_intervalo"
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "ResetObjectTimer"
+                          },
+                          "parameters": [
+                            "deus",
+                            "\"investida_tiro\""
+                          ]
+                        }
+                      ],
+                      "events": [
+                        {
+                          "type": "BuiltinCommonInstructions::Standard",
+                          "conditions": [],
+                          "actions": [
+                            {
+                              "type": {
+                                "value": "Create"
+                              },
+                              "parameters": [
+                                "",
+                                "projetil_inimigo",
+                                "CameraCenterX(\"\", 0) + deus.ox",
+                                "CameraCenterY(\"\", 0) + deus.oy",
+                                "\"\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "ScalableCapability::ScalableBehavior::SetValue"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "Scale",
+                                "=",
+                                "deus.aneis_escala"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "AnimatableCapability::AnimatableBehavior::SetName"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "Animation",
+                                "=",
+                                "\"luz\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetXY"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "=",
+                                "CameraCenterX(\"\", 0) + deus.ox - projetil_inimigo.Width() / 2",
+                                "=",
+                                "CameraCenterY(\"\", 0) + deus.oy - projetil_inimigo.Height() / 2"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "AddForceAL"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "ToDeg(deus.investida_a) + 90",
+                                "deus.investida_tiro_vel",
+                                "1"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetAngle"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "=",
+                                "ToDeg(deus.investida_a) + 90"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetNumberObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "dano",
+                                "=",
+                                "deus.investida_tiro_dano"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetStringObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "origem",
+                                "=",
+                                "\"deus\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetStringObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "tipo",
+                                "=",
+                                "\"luz\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "ResetObjectTimer"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "\"vida\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetNumberObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "ttl",
+                                "=",
+                                "deus.investida_tiro_ttl"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "BuiltinCommonInstructions::Standard",
+                          "conditions": [],
+                          "actions": [
+                            {
+                              "type": {
+                                "value": "Create"
+                              },
+                              "parameters": [
+                                "",
+                                "projetil_inimigo",
+                                "CameraCenterX(\"\", 0) + deus.ox",
+                                "CameraCenterY(\"\", 0) + deus.oy",
+                                "\"\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "ScalableCapability::ScalableBehavior::SetValue"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "Scale",
+                                "=",
+                                "deus.aneis_escala"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "AnimatableCapability::AnimatableBehavior::SetName"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "Animation",
+                                "=",
+                                "\"luz\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetXY"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "=",
+                                "CameraCenterX(\"\", 0) + deus.ox - projetil_inimigo.Width() / 2",
+                                "=",
+                                "CameraCenterY(\"\", 0) + deus.oy - projetil_inimigo.Height() / 2"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "AddForceAL"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "ToDeg(deus.investida_a) - 90",
+                                "deus.investida_tiro_vel",
+                                "1"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetAngle"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "=",
+                                "ToDeg(deus.investida_a) - 90"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetNumberObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "dano",
+                                "=",
+                                "deus.investida_tiro_dano"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetStringObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "origem",
+                                "=",
+                                "\"deus\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetStringObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "tipo",
+                                "=",
+                                "\"luz\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "ResetObjectTimer"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "\"vida\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetNumberObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "ttl",
+                                "=",
+                                "deus.investida_tiro_ttl"
                               ]
                             }
                           ]
@@ -165179,64 +165502,6 @@
                             "ultimo_agressor",
                             "=",
                             "\"deus\""
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": "BuiltinCommonInstructions::ForEach",
-                      "object": "canalizador",
-                      "conditions": [
-                        {
-                          "type": {
-                            "value": "BooleanObjectVariable"
-                          },
-                          "parameters": [
-                            "canalizador",
-                            "morto",
-                            "False",
-                            ""
-                          ]
-                        }
-                      ],
-                      "actions": [],
-                      "events": [
-                        {
-                          "type": "BuiltinCommonInstructions::Standard",
-                          "conditions": [
-                            {
-                              "type": {
-                                "value": "BuiltinCommonInstructions::CompareNumbers"
-                              },
-                              "parameters": [
-                                "(canalizador.CenterX() - deus.cx) * cos(ToRad(deus.juizo_ang)) + (canalizador.CenterY() - deus.cy) * sin(ToRad(deus.juizo_ang))",
-                                ">",
-                                "0"
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "BuiltinCommonInstructions::CompareNumbers"
-                              },
-                              "parameters": [
-                                "abs((canalizador.CenterY() - deus.cy) * cos(ToRad(deus.juizo_ang)) - (canalizador.CenterX() - deus.cx) * sin(ToRad(deus.juizo_ang)))",
-                                "<",
-                                "deus.juizo_largura / 2 + deus.juizo_folga"
-                              ]
-                            }
-                          ],
-                          "actions": [
-                            {
-                              "type": {
-                                "value": "SetNumberObjectVariable"
-                              },
-                              "parameters": [
-                                "canalizador",
-                                "vida",
-                                "=",
-                                "0"
-                              ]
-                            }
                           ]
                         }
                       ]

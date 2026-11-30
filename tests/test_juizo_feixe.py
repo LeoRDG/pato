@@ -101,8 +101,8 @@ class JuizoFeixe(unittest.TestCase):
         self.assertIn('"pato", "morto", "False"', c)
         self.assertIn('deus.juizo_largura / 2 + deus.juizo_folga', c)
         self.assertNotIn('invencivel', c, 'mata mesmo com invencibilidade')
-        anjo = next(e for e in self.evs if e.get('object') == 'canalizador')
-        self.assertIn('"canalizador", "vida", "=", "0"', tx(anjo))
+        # t242: o feixe não mata mais os protetores (esperar o Juízo pulava essa parte da luta)
+        self.assertFalse([e for e in self.evs if e.get('object') == 'canalizador'])
 
     # ---------- buracos ----------
     def test_buracos(self):
