@@ -53682,7 +53682,7 @@
           "name": "vida",
           "persistentUuid": "da3669e1-80f7-558d-8fcd-bf64b5f72788",
           "type": "number",
-          "value": 90
+          "value": 60
         },
         {
           "name": "dano",
@@ -53700,7 +53700,7 @@
           "name": "max_vida",
           "persistentUuid": "6744ac4a-844b-52a2-9d9f-9a2ef70ae67f",
           "type": "number",
-          "value": 90
+          "value": 60
         },
         {
           "name": "vida_controle",
@@ -53994,7 +53994,7 @@
           "name": "flecha_dano",
           "persistentUuid": "1eebe386-6576-57cd-ad5d-38d22c1637d3",
           "type": "number",
-          "value": 18
+          "value": 14
         },
         {
           "name": "flecha_lead",
@@ -55008,7 +55008,7 @@
           "name": "vida",
           "persistentUuid": "461cd618-2bb6-5da8-858e-df57a9de26eb",
           "type": "number",
-          "value": 90
+          "value": 60
         },
         {
           "name": "dano",
@@ -55026,7 +55026,7 @@
           "name": "max_vida",
           "persistentUuid": "0b4d6416-6a67-5c1f-bf19-76724a7cb181",
           "type": "number",
-          "value": 90
+          "value": 60
         },
         {
           "name": "vida_controle",
@@ -55356,7 +55356,7 @@
           "name": "luz_dano",
           "persistentUuid": "aa945e87-e718-5e61-bb15-c85c84b16ede",
           "type": "number",
-          "value": 16
+          "value": 12
         },
         {
           "name": "buraco_ang",
@@ -58158,7 +58158,7 @@
           "name": "vida",
           "persistentUuid": "a27c0229-6b20-531b-9802-978c6bca000d",
           "type": "number",
-          "value": 90
+          "value": 60
         },
         {
           "name": "dano",
@@ -58176,7 +58176,7 @@
           "name": "max_vida",
           "persistentUuid": "f6265538-ffea-58bc-bb3c-f4c248742d6f",
           "type": "number",
-          "value": 90
+          "value": 60
         },
         {
           "name": "vida_controle",
@@ -72541,7 +72541,7 @@
           "name": "vida_chefe_mult",
           "persistentUuid": "7800d798-8633-5840-8cc0-e4037636fa32",
           "type": "number",
-          "value": 2
+          "value": 1
         },
         {
           "name": "dano",
@@ -89330,7 +89330,20 @@
         "gameEditorMode": "instances-editor"
       },
       "objectsGroups": [],
-      "variables": [],
+      "variables": [
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "a4fc268d-0ad7-4dba-b0b8-ac4840b6833d",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "f263d1da-602d-420c-a984-a43c332340f0",
+          "type": "number",
+          "value": 1
+        }
+      ],
       "instances": [],
       "objects": [],
       "objectsFolderStructure": {
@@ -89965,6 +89978,18 @@
           "persistentUuid": "2c18392b-61d0-490f-aafc-c8b540292bbf",
           "type": "string",
           "value": ""
+        },
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "935fd414-95cf-45db-8fb6-8c5a98a857d0",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "082e5461-bf27-4c66-8f06-6738451251da",
+          "type": "number",
+          "value": 1
         }
       ],
       "instances": [
@@ -91803,6 +91828,18 @@
           "persistentUuid": "767293ca-ff68-4392-a29b-77bb13b465e2",
           "type": "string",
           "value": ""
+        },
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "bb741d6b-d52a-4b39-b51c-cddfc7ecbf03",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "6c24bef4-d937-4c75-9a15-d43d5b9927a8",
+          "type": "number",
+          "value": 1
         }
       ],
       "instances": [
@@ -93674,6 +93711,18 @@
           "persistentUuid": "20f74dff-69e8-43fb-a1e2-261f03f2c196",
           "type": "string",
           "value": ""
+        },
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "3aeb81f2-c908-4f4b-b187-e30a821e6697",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "bf2321a1-88a7-45bf-9502-25898aad8bc1",
+          "type": "number",
+          "value": 1
         }
       ],
       "instances": [
@@ -95451,6 +95500,18 @@
           "persistentUuid": "2f01df37-2115-5c49-8f86-f8eaaa10b45f",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "15545753-595f-48a4-9acb-b23f18661fb0",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "db2f0152-7daf-4181-a83d-9c1ee14e3ef0",
+          "type": "number",
+          "value": 1
         }
       ],
       "instances": [
@@ -98778,6 +98839,18 @@
           "persistentUuid": "e36b3e9e-7023-582f-8c78-03a46ec1182e",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "2078157b-29e7-4a2d-8850-c385459cb758",
+          "type": "number",
+          "value": 1.9
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "ccb2cb7a-0fd1-4124-a8cf-9b664bd68422",
+          "type": "number",
+          "value": 1.65
         }
       ],
       "instances": [
@@ -102426,6 +102499,18 @@
           "persistentUuid": "0506182c-4417-5769-b6d6-75953b21609a",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "4af9fc66-f944-4d2e-b14d-5ab064c50137",
+          "type": "number",
+          "value": 2.65
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "42cebb5c-8709-4b13-96c7-e16a4a379a53",
+          "type": "number",
+          "value": 2.1
         }
       ],
       "instances": [
@@ -107558,7 +107643,20 @@
         "gameEditorMode": "instances-editor"
       },
       "objectsGroups": [],
-      "variables": [],
+      "variables": [
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "d27de06a-94c4-49a1-b95f-a57ceb68d3de",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "c1d63199-3df1-4859-bb0b-8ff6d0b448ec",
+          "type": "number",
+          "value": 1
+        }
+      ],
       "instances": [],
       "objects": [],
       "objectsFolderStructure": {
@@ -108022,6 +108120,18 @@
           "persistentUuid": "7c3b41d5-7b15-5bdd-a7ff-76cdacf0b509",
           "type": "number",
           "value": 0
+        },
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "a31bcf51-9735-4630-963b-645c71fe1cb5",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "72b5be09-8839-4ef6-92c0-4d7f31cbcf07",
+          "type": "number",
+          "value": 1
         }
       ],
       "instances": [
@@ -109969,6 +110079,18 @@
           "persistentUuid": "8ac54514-b1e7-5abf-b912-ea6bd4e25fd4",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "3c79b8e4-a52f-4d18-8254-0d4f2ecedc50",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "f8094a01-a92b-4961-aeaa-8b4a4c1ca227",
+          "type": "number",
+          "value": 1
         }
       ],
       "instances": [],
@@ -116342,7 +116464,7 @@
                           "parameters": [
                             "corrida.dano",
                             "+",
-                            "max(1, round((pato.vida_ref - pato.vida) * dificuldade_dano))"
+                            "max(1, round((pato.vida_ref - pato.vida) * dificuldade_dano * fase_dano_inimigos))"
                           ]
                         },
                         {
@@ -116353,7 +116475,7 @@
                             "pato",
                             "vida",
                             "=",
-                            "pato.vida_ref - max(1, round((pato.vida_ref - pato.vida) * dificuldade_dano))"
+                            "pato.vida_ref - max(1, round((pato.vida_ref - pato.vida) * dificuldade_dano * fase_dano_inimigos))"
                           ]
                         },
                         {
@@ -121507,7 +121629,7 @@
                         "Inimigo",
                         "max_vida",
                         "*",
-                        "GlobalVariable(vida_inimigos_mult)"
+                        "GlobalVariable(vida_inimigos_mult) * fase_vida_inimigos"
                       ]
                     },
                     {
