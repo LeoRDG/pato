@@ -9936,70 +9936,6 @@
         "userAdded": true
       },
       {
-        "file": "assets/paraiso/deus/checkpoint_empireo/idle_00.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "assets/paraiso/deus/checkpoint_empireo/idle_00.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
-        "file": "assets/paraiso/deus/checkpoint_empireo/idle_01.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "assets/paraiso/deus/checkpoint_empireo/idle_01.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
-        "file": "assets/paraiso/deus/checkpoint_empireo/idle_02.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "assets/paraiso/deus/checkpoint_empireo/idle_02.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
-        "file": "assets/paraiso/deus/checkpoint_empireo/idle_03.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "assets/paraiso/deus/checkpoint_empireo/idle_03.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
-        "file": "assets/paraiso/deus/checkpoint_empireo/idle_04.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "assets/paraiso/deus/checkpoint_empireo/idle_04.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
-        "file": "assets/paraiso/deus/checkpoint_empireo/idle_05.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "assets/paraiso/deus/checkpoint_empireo/idle_05.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
-        "file": "assets/paraiso/deus/checkpoint_empireo/idle_06.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "assets/paraiso/deus/checkpoint_empireo/idle_06.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
-        "file": "assets/paraiso/deus/checkpoint_empireo/idle_07.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "assets/paraiso/deus/checkpoint_empireo/idle_07.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
         "file": "assets/paraiso/deus/asas_pato/idle_00.png",
         "kind": "image",
         "metadata": "",
@@ -12198,7 +12134,7 @@
           "name": "upg_cadencia",
           "persistentUuid": "e6a171c0-2196-4730-bd36-424e43287309",
           "type": "number",
-          "value": 0.85
+          "value": 0.9
         },
         {
           "name": "upg_recarga",
@@ -12210,7 +12146,7 @@
           "name": "upg_dano",
           "persistentUuid": "2a52e090-626c-4601-9443-d8a425c03c07",
           "type": "number",
-          "value": 0.2
+          "value": 0.15
         },
         {
           "name": "upg_velocidade",
@@ -12229,12 +12165,6 @@
           "persistentUuid": "8d49ab58-7ac5-4ee8-a1f2-41a2369bea10",
           "type": "number",
           "value": 25
-        },
-        {
-          "name": "f1_moedas",
-          "persistentUuid": "40ee2454-77ac-4ddf-84a3-f2e21c354dd5",
-          "type": "number",
-          "value": 500
         },
         {
           "name": "iframes_tempo",
@@ -12757,6 +12687,12 @@
           "persistentUuid": "bcfd14cb-a89e-58c0-8fc2-2e926abbd488",
           "type": "number",
           "value": 0.3
+        },
+        {
+          "name": "eletro_folga",
+          "persistentUuid": "3ca8d818-4b5f-4765-b121-a904b782d89e",
+          "type": "number",
+          "value": 1.3
         }
       ],
       "effects": [],
@@ -13451,14 +13387,8 @@
       "updateIfNotVisible": false,
       "variables": [
         {
-          "name": "dist_min",
-          "persistentUuid": "26dbbc29-47de-5b48-ae8e-3b2e8319a459",
-          "type": "number",
-          "value": 60
-        },
-        {
-          "name": "d",
-          "persistentUuid": "49b561ad-965e-5b9e-944e-fcca2c80d907",
+          "name": "giro",
+          "persistentUuid": "7c2c931b-947c-5c10-9ba9-0ca471089891",
           "type": "number",
           "value": 0
         }
@@ -13752,6 +13682,12 @@
           "persistentUuid": "7e5f92fc-d916-58b6-8d0e-311f09e96769",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "eletro_alc",
+          "persistentUuid": "b4a8fd05-0617-4996-bef7-ce3888ae3a50",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -14014,7 +13950,7 @@
           "name": "velocidade",
           "persistentUuid": "5117bd85-477b-4bb1-9e99-35c32aa7770a",
           "type": "number",
-          "value": 90
+          "value": 170
         },
         {
           "name": "animacao_temp",
@@ -14122,7 +14058,7 @@
           "name": "patrulha_fator",
           "persistentUuid": "dfd059d8-c799-4070-9894-f95b4c563475",
           "type": "number",
-          "value": 0.5
+          "value": 0.75
         },
         {
           "name": "patrulha_raio",
@@ -14303,6 +14239,18 @@
           "persistentUuid": "ba26cf53-0b43-51be-917d-4e53f077b6b9",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "35756df2-baf1-444a-8224-55708d7a7549",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "fba6637d-9b1e-48e6-b3b5-b7604a343137",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -15097,7 +15045,7 @@
           "name": "dano",
           "persistentUuid": "ba8a98a2-98a3-42c6-b7e7-042544aff832",
           "type": "number",
-          "value": 26
+          "value": 29
         },
         {
           "name": "alcance",
@@ -15671,6 +15619,18 @@
           "persistentUuid": "e1183004-e7b6-5802-b44f-9f0afc699c60",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "38172fc4-b5ec-4c23-8a17-9faf3de2c83c",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "ab32b414-c609-4215-943f-5aa472d323dd",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -17088,7 +17048,7 @@
           "name": "dano",
           "persistentUuid": "e00ed6ce-6217-46e5-a479-5e2a6578470c",
           "type": "number",
-          "value": 7
+          "value": 8
         },
         {
           "name": "alcance",
@@ -17335,7 +17295,7 @@
           "name": "dano",
           "persistentUuid": "faffb8a1-7781-4ebf-8d28-7bce4655efef",
           "type": "number",
-          "value": 11
+          "value": 12
         },
         {
           "name": "alcance",
@@ -17455,7 +17415,7 @@
           "name": "queda_fim",
           "persistentUuid": "31227b2a-16b4-4899-8c1f-b5b12ea2fe9f",
           "type": "number",
-          "value": 450
+          "value": 600
         },
         {
           "name": "ricochete_vel",
@@ -17805,13 +17765,13 @@
           "name": "chance_x5",
           "persistentUuid": "6b27cea4-0668-510f-8090-3e7ea129ece2",
           "type": "number",
-          "value": 0.25
+          "value": 0.12
         },
         {
           "name": "chance_x10",
           "persistentUuid": "7189c409-d28f-51ad-9862-f382eb5808ae",
           "type": "number",
-          "value": 0.08
+          "value": 0.03
         },
         {
           "name": "sorteio",
@@ -18831,7 +18791,7 @@
           "name": "velocidade",
           "persistentUuid": "c09d07b4-51f5-402a-b7e1-c69f6ddfb8ef",
           "type": "number",
-          "value": 130
+          "value": 210
         },
         {
           "name": "animacao_temp",
@@ -18939,7 +18899,7 @@
           "name": "patrulha_fator",
           "persistentUuid": "2a799cce-a722-41e0-8a19-0d2901fdc894",
           "type": "number",
-          "value": 0.5
+          "value": 0.75
         },
         {
           "name": "patrulha_raio",
@@ -19156,6 +19116,18 @@
           "persistentUuid": "597a462d-0e7b-5caa-bfe9-a79f71349a41",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "78322298-99f1-4da3-89ca-7600bafd4dd0",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "297a470a-68b0-4098-b3cd-2e935593f4ad",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -22400,7 +22372,7 @@
           "name": "vida_chefe_mult",
           "persistentUuid": "618d0cde-cbc1-5a0e-908f-da5339d56256",
           "type": "number",
-          "value": 3
+          "value": 4
         },
         {
           "name": "chefe_preparado",
@@ -22965,6 +22937,18 @@
           "persistentUuid": "bae87202-3f0e-510a-bace-c164a919a2a8",
           "type": "boolean",
           "value": true
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "a1503978-8304-45e4-91dc-efc1c865c3aa",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "3ada1577-0ba7-4384-99ae-ace590e32484",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -25475,7 +25459,7 @@
           "name": "velocidade",
           "persistentUuid": "8c303eac-36b7-4b92-a9f7-5b9910d5aeb0",
           "type": "number",
-          "value": 80
+          "value": 140
         },
         {
           "name": "animacao_temp",
@@ -25583,7 +25567,7 @@
           "name": "patrulha_fator",
           "persistentUuid": "85a3a4cc-37bc-4a68-a33c-48ead99f4f66",
           "type": "number",
-          "value": 0.5
+          "value": 0.75
         },
         {
           "name": "patrulha_raio",
@@ -25818,6 +25802,18 @@
           "persistentUuid": "9501bacc-ce85-51e5-aab7-7a2f24c4eade",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "a7740a70-25c4-4b7c-9b7c-3b3b4402ca08",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "9723e3f8-b661-4f2f-90b4-66d00f1e388f",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -32227,7 +32223,7 @@
           "name": "velocidade",
           "persistentUuid": "5117bd85-477b-4bb1-9e99-35c32aa7770a",
           "type": "number",
-          "value": 90
+          "value": 155
         },
         {
           "name": "animacao_temp",
@@ -32335,7 +32331,7 @@
           "name": "patrulha_fator",
           "persistentUuid": "22f124c6-9728-4154-94b6-7d4145fb43cd",
           "type": "number",
-          "value": 0.5
+          "value": 0.75
         },
         {
           "name": "patrulha_raio",
@@ -32582,6 +32578,18 @@
           "persistentUuid": "0e0bd74c-24cf-50cf-a2a7-d7f1df004efb",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "3f80eceb-b860-408a-87f5-2d9157fb75ae",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "477c4551-b20f-4345-b7df-969d913ba52e",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -33652,7 +33660,7 @@
           "name": "velocidade",
           "persistentUuid": "5117bd85-477b-4bb1-9e99-35c32aa7770a",
           "type": "number",
-          "value": 120
+          "value": 180
         },
         {
           "name": "animacao_temp",
@@ -33760,7 +33768,7 @@
           "name": "patrulha_fator",
           "persistentUuid": "674ab7c3-b6e5-48bf-b111-92a031011402",
           "type": "number",
-          "value": 0.5
+          "value": 0.75
         },
         {
           "name": "patrulha_raio",
@@ -33959,6 +33967,18 @@
           "persistentUuid": "2ea1fb43-59ee-5166-a4fe-61aade73a627",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "87238336-eadb-4fe5-b906-372ea003932a",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "f56b1929-f407-472b-88d7-19527c69ffa5",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -35006,6 +35026,18 @@
           "persistentUuid": "b3eabc8e-98e5-5b7e-9496-ba1f7bbe9aa6",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "ccf293be-c769-4e14-9309-67c8cb6afe00",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "abe90776-e1bf-4818-ae77-fcc9f0f10423",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -35990,6 +36022,18 @@
           "persistentUuid": "322ed650-15d2-5ede-9c90-f145ec366e70",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "cc4362cf-ca5d-4681-a6ef-1bb895d289c8",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "e8fa922c-d773-4eca-aff8-51b849cbcd88",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -36876,6 +36920,12 @@
           "persistentUuid": "5626615f-80d5-511a-94c7-6b5996f3f273",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "b8e87962-130d-412b-a07c-69e9b49567b5",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -37626,6 +37676,18 @@
           "persistentUuid": "ee1cdad7-27ca-596c-b888-39fabcf75c1c",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "24a9ce9f-1e6d-4acd-a251-33a23b26357a",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "ee69a0d4-3eba-4141-a3e7-2165fcdf6b73",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -38209,7 +38271,7 @@
           "name": "velocidade",
           "persistentUuid": "5117bd85-477b-4bb1-9e99-35c32aa7770a",
           "type": "number",
-          "value": 70
+          "value": 85
         },
         {
           "name": "animacao_temp",
@@ -38486,6 +38548,18 @@
           "persistentUuid": "5f340341-874a-597b-be83-41730c5136dd",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "1a050806-a156-4f89-9130-1a06cb52bfed",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "9749af62-2ce3-41c3-995c-9ffc9ecf2e5a",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -39368,6 +39442,18 @@
           "persistentUuid": "d8e7cff0-43a1-52a4-a89f-83707272fc8d",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "3169a5c8-7fee-4c32-a23f-a003732e7992",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "2d11268a-96c1-47fe-803d-0f8643266ba5",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -40108,12 +40194,6 @@
           "value": 4
         },
         {
-          "name": "roubo_max",
-          "persistentUuid": "8ddc0a7a-45d0-508c-b9f4-f02af110d3df",
-          "type": "number",
-          "value": 6
-        },
-        {
           "name": "roubadas",
           "persistentUuid": "ec14dad2-0be8-53a5-82ea-3895094d6e82",
           "type": "number",
@@ -40148,6 +40228,24 @@
           "persistentUuid": "436de716-eb6b-5801-a00b-4290b0ab9973",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "84bcbaee-20b9-400b-9351-b95fe52cc363",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "roubo_moedas",
+          "persistentUuid": "39aa3c5d-c534-47df-a9c0-54fc57966cc7",
+          "type": "number",
+          "value": 50
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "bcc96993-a4a6-4423-8972-869eda5fa738",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -41936,6 +42034,18 @@
           "persistentUuid": "0f1785ec-6e98-5f0a-90ab-5ae6f1c003e7",
           "type": "boolean",
           "value": true
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "f452adc1-94ce-4a5e-a879-e38fa3b9ac40",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "cd46fa2d-255c-4a6c-9831-be143b1765b3",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -52186,7 +52296,7 @@
           "name": "raio",
           "persistentUuid": "6e58033f-aa0e-48b4-8182-35bb560c9fce",
           "type": "number",
-          "value": 150
+          "value": 180
         },
         {
           "name": "kick",
@@ -52222,7 +52332,7 @@
           "name": "dano_explosao",
           "persistentUuid": "5238dab1-740d-4df6-8c6f-309272ebea8d",
           "type": "number",
-          "value": 90
+          "value": 130
         },
         {
           "name": "disp_tempo",
@@ -54001,6 +54111,18 @@
           "persistentUuid": "508b3404-ff7c-5ae4-9bf9-ad9d747a4f9b",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "17dfc422-be27-45ad-875c-043990b3a313",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "dcba5e88-ef06-4833-a204-5721a95f5c58",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -55321,6 +55443,18 @@
           "persistentUuid": "9f5ad02a-bddf-5279-8edc-f9475559c86f",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "f7820cc1-eeed-459d-96ad-5b4328745131",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "5c2d8d57-8623-486e-ada7-be417c2775b6",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -56448,13 +56582,13 @@
           "name": "invulneravel",
           "persistentUuid": "164d28c6-0264-5fdb-b267-07e937790cd3",
           "type": "boolean",
-          "value": true
+          "value": false
         },
         {
           "name": "reflete",
           "persistentUuid": "11286588-c619-5463-9795-d909d13fbb73",
           "type": "boolean",
-          "value": true
+          "value": false
         },
         {
           "name": "reflete_vel",
@@ -56592,7 +56726,7 @@
           "name": "altura",
           "persistentUuid": "dc5307f2-d2af-50db-a797-d0426e46c408",
           "type": "number",
-          "value": 200
+          "value": 400
         },
         {
           "name": "giro_fechado",
@@ -56694,7 +56828,7 @@
           "name": "guardiao_vida_mult",
           "persistentUuid": "2346c72b-a8e9-566d-a4b8-e84936dd5784",
           "type": "number",
-          "value": 15
+          "value": 20
         },
         {
           "name": "guardiao_aberto_fator",
@@ -56707,6 +56841,18 @@
           "persistentUuid": "dd234bf3-c4a4-5e3d-bc5f-04af09a05221",
           "type": "number",
           "value": 0.5
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "6ea6b6c4-92f1-40e4-8d67-5bea7c25d8ca",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "b1283f9d-64ba-4101-95ea-07c161cc672a",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -58447,6 +58593,18 @@
           "persistentUuid": "58b22619-2fbd-59b7-af59-e614ea871287",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "eb690dea-a08a-40b3-a3ed-1984c6ea7d2d",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "882ae716-a408-4da4-a9fa-40a6bd04255c",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -59761,7 +59919,7 @@
           "name": "vida",
           "persistentUuid": "a5a8c054-cd12-5d6b-86eb-f9df9bd46c53",
           "type": "number",
-          "value": 2500
+          "value": 5000
         },
         {
           "name": "dano",
@@ -59779,7 +59937,7 @@
           "name": "max_vida",
           "persistentUuid": "e959efc5-a2cb-5254-b1e0-990b6b07c3a2",
           "type": "number",
-          "value": 2500
+          "value": 5000
         },
         {
           "name": "vida_controle",
@@ -59791,7 +59949,7 @@
           "name": "velocidade",
           "persistentUuid": "8050c30c-d3c5-59d8-8100-0efa59b21d6c",
           "type": "number",
-          "value": 140
+          "value": 190
         },
         {
           "name": "animacao_temp",
@@ -59809,7 +59967,7 @@
           "name": "qtd_moedas",
           "persistentUuid": "f5421ac2-0094-59a9-9f9f-3236d8a58a31",
           "type": "number",
-          "value": 60
+          "value": 25
         },
         {
           "name": "estado",
@@ -59923,7 +60081,7 @@
           "name": "ataque_espera",
           "persistentUuid": "d08df557-cfad-5da6-ba7e-8cf6726070da",
           "type": "number",
-          "value": 1.8
+          "value": 1.4
         },
         {
           "name": "ataque_alcance",
@@ -60726,6 +60884,18 @@
         {
           "name": "socado",
           "persistentUuid": "66cdc1c2-5f91-5d8f-9cdf-1c81a77f5dc3",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "d68239ac-146b-457f-9bc1-fbcf2ac25b6b",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "c471a3c1-c5d8-467a-8f3e-72ca21adc184",
           "type": "number",
           "value": 0
         }
@@ -67769,174 +67939,6 @@
     {
       "adaptCollisionMaskAutomatically": false,
       "assetStoreId": "",
-      "name": "checkpoint_empireo",
-      "persistentUuid": "9247e111-cec8-542b-8a7c-7aae4c575d52",
-      "type": "Sprite",
-      "updateIfNotVisible": false,
-      "variables": [
-        {
-          "name": "som_volume",
-          "persistentUuid": "cf5cc889-b7cc-5514-bb7a-5b40148ed756",
-          "type": "number",
-          "value": 80
-        }
-      ],
-      "effects": [],
-      "behaviors": [],
-      "animations": [
-        {
-          "name": "idle",
-          "useMultipleDirections": false,
-          "directions": [
-            {
-              "looping": true,
-              "timeBetweenFrames": 0.1,
-              "sprites": [
-                {
-                  "hasCustomCollisionMask": false,
-                  "image": "assets/paraiso/deus/checkpoint_empireo/idle_00.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": []
-                },
-                {
-                  "hasCustomCollisionMask": false,
-                  "image": "assets/paraiso/deus/checkpoint_empireo/idle_01.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": []
-                },
-                {
-                  "hasCustomCollisionMask": false,
-                  "image": "assets/paraiso/deus/checkpoint_empireo/idle_02.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": []
-                },
-                {
-                  "hasCustomCollisionMask": false,
-                  "image": "assets/paraiso/deus/checkpoint_empireo/idle_03.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": []
-                },
-                {
-                  "hasCustomCollisionMask": false,
-                  "image": "assets/paraiso/deus/checkpoint_empireo/idle_04.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": []
-                },
-                {
-                  "hasCustomCollisionMask": false,
-                  "image": "assets/paraiso/deus/checkpoint_empireo/idle_05.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": []
-                },
-                {
-                  "hasCustomCollisionMask": false,
-                  "image": "assets/paraiso/deus/checkpoint_empireo/idle_06.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": []
-                },
-                {
-                  "hasCustomCollisionMask": false,
-                  "image": "assets/paraiso/deus/checkpoint_empireo/idle_07.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": []
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "adaptCollisionMaskAutomatically": false,
-      "assetStoreId": "",
       "name": "asas_pato",
       "persistentUuid": "ff0e3206-34cf-5baa-9554-4633ca48f0ad",
       "type": "Sprite",
@@ -70911,6 +70913,18 @@
           "persistentUuid": "bb662628-1a5a-5ec7-8447-9c283e775f7d",
           "type": "number",
           "value": 0
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "891f07d2-7d2f-4160-82cf-5b93b8f3c2a1",
+          "type": "boolean",
+          "value": true
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "c5ecacfe-78e1-4b8b-b136-7e3725c3ec03",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [],
@@ -72433,7 +72447,7 @@
           "name": "vida_chefe_mult",
           "persistentUuid": "7800d798-8633-5840-8cc0-e4037636fa32",
           "type": "number",
-          "value": 2
+          "value": 1
         },
         {
           "name": "dano",
@@ -73267,7 +73281,7 @@
           "name": "canal_respawn",
           "persistentUuid": "820352ca-f898-5a83-b392-30af74634065",
           "type": "number",
-          "value": 2.5
+          "value": 8
         },
         {
           "name": "canal_intervalo",
@@ -74041,13 +74055,13 @@
           "name": "investida_mira",
           "persistentUuid": "5c44cb5e-d147-5554-9fce-61a03c0629c4",
           "type": "number",
-          "value": 0.9
+          "value": 1.2
         },
         {
           "name": "investida_trava",
           "persistentUuid": "e1e51c30-406e-569c-9e04-04f9d1816fa7",
           "type": "number",
-          "value": 0.35
+          "value": 0.8
         },
         {
           "name": "investida_pisca",
@@ -74125,7 +74139,7 @@
           "name": "investida_alcance",
           "persistentUuid": "8af85322-d405-598b-82fb-fcf7a2c187bf",
           "type": "number",
-          "value": 3000
+          "value": 8000
         },
         {
           "name": "investida_trilha_cor",
@@ -74272,18 +74286,6 @@
           "value": 1.2
         },
         {
-          "name": "teste_c",
-          "persistentUuid": "6390d9ba-5301-597c-a906-317703a98c36",
-          "type": "boolean",
-          "value": true
-        },
-        {
-          "name": "teste_c_corte",
-          "persistentUuid": "b4b442ea-961b-551e-8197-fae65f9b1bfc",
-          "type": "number",
-          "value": 0.25
-        },
-        {
           "name": "juizo_recarga",
           "persistentUuid": "142a29fc-0621-5176-bc45-f142cd59b575",
           "type": "number",
@@ -74347,7 +74349,7 @@
           "name": "juizo_varrer",
           "persistentUuid": "fafe241a-80c9-54f2-b905-687c690c8a05",
           "type": "number",
-          "value": 3.5
+          "value": 2.3
         },
         {
           "name": "juizo_fecha",
@@ -74924,6 +74926,42 @@
           "persistentUuid": "3d2ca02d-4d45-5ff0-9521-f5f5bea49947",
           "type": "string",
           "value": "255;110;90"
+        },
+        {
+          "name": "invocada",
+          "persistentUuid": "529c4b91-eb8e-44c0-8a17-f0b071608c5b",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "atordoa_livre",
+          "persistentUuid": "f51a4706-58c3-455b-834f-6ebcdac37991",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "investida_tiro_intervalo",
+          "persistentUuid": "dad80257-6998-4701-9fa2-f15cfc1e0db1",
+          "type": "number",
+          "value": 0.12
+        },
+        {
+          "name": "investida_tiro_vel",
+          "persistentUuid": "31dca7d3-f6ce-4457-9d0c-558add2f0819",
+          "type": "number",
+          "value": 380
+        },
+        {
+          "name": "investida_tiro_dano",
+          "persistentUuid": "c7866c33-75c8-407e-8c9a-a6b9f096a017",
+          "type": "number",
+          "value": 15
+        },
+        {
+          "name": "investida_tiro_ttl",
+          "persistentUuid": "59f2829b-9768-40e7-be8b-3e10a5d19d87",
+          "type": "number",
+          "value": 4
         }
       ],
       "effects": [
@@ -82885,7 +82923,7 @@
           "name": "dano",
           "persistentUuid": "fbded296-0862-587f-a9f0-fc63c96620a2",
           "type": "number",
-          "value": 8
+          "value": 9
         },
         {
           "name": "alcance",
@@ -83152,7 +83190,7 @@
           "name": "dano",
           "persistentUuid": "a87dd04d-5bda-5e41-9146-2bea5b78d0e8",
           "type": "number",
-          "value": 95
+          "value": 175
         },
         {
           "name": "alcance",
@@ -83920,9 +83958,6 @@
           },
           {
             "objectName": "bg_purgatorio_nevoa"
-          },
-          {
-            "objectName": "checkpoint_empireo"
           },
           {
             "objectName": "barreira_empireo"
@@ -84828,7 +84863,7 @@
               "name": "descricao",
               "persistentUuid": "6a363ca8-10df-4818-a7b1-6c02ea0f5db7",
               "type": "string",
-              "value": "-15% de espera entre tiros por nivel"
+              "value": "-10% de espera entre tiros e -20% de recarga"
             },
             {
               "name": "id",
@@ -84858,7 +84893,7 @@
               "name": "preco_mult",
               "persistentUuid": "2cab4aef-adfb-47d3-9e9d-ef08847def1b",
               "type": "number",
-              "value": 1.5
+              "value": 2.0
             },
             {
               "name": "requer",
@@ -84882,7 +84917,7 @@
               "name": "descricao",
               "persistentUuid": "138539b1-7436-4a29-b737-154654f9c51b",
               "type": "string",
-              "value": "+20% de dano por nivel"
+              "value": "+15% de dano por nivel"
             },
             {
               "name": "id",
@@ -84912,7 +84947,7 @@
               "name": "preco_mult",
               "persistentUuid": "2d446a89-f58d-4cf2-8970-d1d85902e4a5",
               "type": "number",
-              "value": 1.5
+              "value": 2.0
             },
             {
               "name": "requer",
@@ -84923,60 +84958,6 @@
             {
               "name": "tipo",
               "persistentUuid": "8b4250d7-281a-4d82-b4be-e3048d1d26c2",
-              "type": "string",
-              "value": "upgrade"
-            }
-          ]
-        },
-        {
-          "persistentUuid": "f3a0961d-f259-4d86-9b85-484d3f3c20db",
-          "type": "structure",
-          "children": [
-            {
-              "name": "descricao",
-              "persistentUuid": "e4a65292-6e6d-4de0-8625-e7b9faf51da3",
-              "type": "string",
-              "value": "-20% no tempo de recarga por nivel"
-            },
-            {
-              "name": "id",
-              "persistentUuid": "a75ff9a7-26fd-4170-a38a-8b44275d515f",
-              "type": "string",
-              "value": "recarga"
-            },
-            {
-              "name": "nivel_max",
-              "persistentUuid": "27877f10-645c-4be2-b0ae-40e903eb2fa1",
-              "type": "number",
-              "value": 3
-            },
-            {
-              "name": "nome",
-              "persistentUuid": "c35ce693-0713-4f33-b7e6-580ee6fb2081",
-              "type": "string",
-              "value": "Recarga"
-            },
-            {
-              "name": "preco_base",
-              "persistentUuid": "a2b1374a-9af4-47c0-a068-4195b2d48820",
-              "type": "number",
-              "value": 100
-            },
-            {
-              "name": "preco_mult",
-              "persistentUuid": "593eb033-d37d-4970-b516-8c0de4277ceb",
-              "type": "number",
-              "value": 1.5
-            },
-            {
-              "name": "requer",
-              "persistentUuid": "8c236249-f5e2-4db6-84f1-19a4170a77d6",
-              "type": "string",
-              "value": ""
-            },
-            {
-              "name": "tipo",
-              "persistentUuid": "779ef79c-b77a-4cd1-9e11-921f395285a5",
               "type": "string",
               "value": "upgrade"
             }
@@ -85020,7 +85001,7 @@
               "name": "preco_mult",
               "persistentUuid": "d2f19da1-6bb7-4b06-a196-0b539e632bce",
               "type": "number",
-              "value": 1.5
+              "value": 2.0
             },
             {
               "name": "requer",
@@ -85031,60 +85012,6 @@
             {
               "name": "tipo",
               "persistentUuid": "0dddd0be-5b2d-462b-b14d-cebb85d29a73",
-              "type": "string",
-              "value": "upgrade"
-            }
-          ]
-        },
-        {
-          "persistentUuid": "2499371c-862f-5f20-a414-0d21df7e56ef",
-          "type": "structure",
-          "children": [
-            {
-              "name": "descricao",
-              "persistentUuid": "21c14e39-5d8c-5ec9-970e-bec7efbe7ce3",
-              "type": "string",
-              "value": "+1 pulo no ar por nivel"
-            },
-            {
-              "name": "id",
-              "persistentUuid": "1b91f791-326d-5eab-88c9-578882011a03",
-              "type": "string",
-              "value": "pulo"
-            },
-            {
-              "name": "nivel_max",
-              "persistentUuid": "d80aa2ca-85ff-5923-9a97-18f6233b9d3f",
-              "type": "number",
-              "value": 3
-            },
-            {
-              "name": "nome",
-              "persistentUuid": "af55fc2e-3851-5adc-b012-0ad2b83aa673",
-              "type": "string",
-              "value": "Pulo"
-            },
-            {
-              "name": "preco_base",
-              "persistentUuid": "73289183-26d3-5385-b91b-104c3b9e58cf",
-              "type": "number",
-              "value": 100
-            },
-            {
-              "name": "preco_mult",
-              "persistentUuid": "9752f567-a3d4-5a82-ae12-20916b087dbf",
-              "type": "number",
-              "value": 1.5
-            },
-            {
-              "name": "requer",
-              "persistentUuid": "26a2b994-0a54-5556-86ab-31517c30e543",
-              "type": "string",
-              "value": ""
-            },
-            {
-              "name": "tipo",
-              "persistentUuid": "4ec42905-9457-531d-b67a-ffe0ce76d67f",
               "type": "string",
               "value": "upgrade"
             }
@@ -85128,7 +85055,7 @@
               "name": "preco_mult",
               "persistentUuid": "ec140ec3-236a-47e5-9ad2-9c76bec9d663",
               "type": "number",
-              "value": 1.5
+              "value": 2.0
             },
             {
               "name": "requer",
@@ -85182,7 +85109,7 @@
               "name": "preco_mult",
               "persistentUuid": "b8eeda77-a052-4218-8e3d-e2b5e4a1e2e5",
               "type": "number",
-              "value": 1.5
+              "value": 2.0
             },
             {
               "name": "requer",
@@ -85236,7 +85163,7 @@
               "name": "preco_mult",
               "persistentUuid": "eedd2fba-4ee2-4b85-9c4e-c97ff7bd311f",
               "type": "number",
-              "value": 1.5
+              "value": 2.0
             },
             {
               "name": "requer",
@@ -85290,7 +85217,7 @@
               "name": "preco_mult",
               "persistentUuid": "e90fcc6f-7922-4df8-a21a-2e387aa1fc9e",
               "type": "number",
-              "value": 1.5
+              "value": 2.0
             },
             {
               "name": "requer",
@@ -85301,168 +85228,6 @@
             {
               "name": "tipo",
               "persistentUuid": "a9bea54d-dfe9-4840-8534-26fcbc47845f",
-              "type": "string",
-              "value": "upgrade"
-            }
-          ]
-        },
-        {
-          "persistentUuid": "12da5641-2b5a-410a-94db-92da5c8b59f4",
-          "type": "structure",
-          "children": [
-            {
-              "name": "descricao",
-              "persistentUuid": "c0477bdd-9d79-493a-a06e-7e61f84c144f",
-              "type": "string",
-              "value": "Mira a laser: mostra para onde a arma aponta"
-            },
-            {
-              "name": "id",
-              "persistentUuid": "50780f10-26fb-4f9b-9660-4d97c0828d67",
-              "type": "string",
-              "value": "laser"
-            },
-            {
-              "name": "nivel_max",
-              "persistentUuid": "d39c6d1a-c31a-4510-8cd7-22e42a187e98",
-              "type": "number",
-              "value": 1
-            },
-            {
-              "name": "nome",
-              "persistentUuid": "b46bd5d1-e017-4a71-be0b-2b1629b214ce",
-              "type": "string",
-              "value": "Laser"
-            },
-            {
-              "name": "preco_base",
-              "persistentUuid": "a9f89724-b92e-42b3-9ca3-87734012c1bc",
-              "type": "number",
-              "value": 800
-            },
-            {
-              "name": "preco_mult",
-              "persistentUuid": "88cb0f56-cbf1-4d78-868d-467babb2b57c",
-              "type": "number",
-              "value": 1.5
-            },
-            {
-              "name": "requer",
-              "persistentUuid": "76d798ea-0044-44d4-9289-210cac2c8789",
-              "type": "string",
-              "value": ""
-            },
-            {
-              "name": "tipo",
-              "persistentUuid": "24f982ce-8878-4670-a310-8ed85ee5b048",
-              "type": "string",
-              "value": "upgrade"
-            }
-          ]
-        },
-        {
-          "persistentUuid": "924f035b-dccb-563a-bf33-15c2a5e90956",
-          "type": "structure",
-          "children": [
-            {
-              "name": "descricao",
-              "persistentUuid": "1aa02ec7-d5d7-550b-971c-0be2d6027f88",
-              "type": "string",
-              "value": "Cada inimigo morto cura 4 de vida por nivel"
-            },
-            {
-              "name": "id",
-              "persistentUuid": "5ff8e9a4-7077-5dc1-90d8-a2d3455cb978",
-              "type": "string",
-              "value": "vampirismo"
-            },
-            {
-              "name": "nivel_max",
-              "persistentUuid": "039525ef-d87e-5218-a8fb-6ee7eb00c84c",
-              "type": "number",
-              "value": 3
-            },
-            {
-              "name": "nome",
-              "persistentUuid": "2e4848f5-13d9-56a8-bbcc-993c23a3267b",
-              "type": "string",
-              "value": "Vampirismo"
-            },
-            {
-              "name": "preco_base",
-              "persistentUuid": "9c828df6-1014-5162-9bb6-e0fb93fd7865",
-              "type": "number",
-              "value": 200
-            },
-            {
-              "name": "preco_mult",
-              "persistentUuid": "ea87ce2d-f9b9-5b06-9c47-95178f4b0dba",
-              "type": "number",
-              "value": 1.5
-            },
-            {
-              "name": "requer",
-              "persistentUuid": "5c0a8caf-8adb-5e80-a4a0-b0f0e30db1a2",
-              "type": "string",
-              "value": ""
-            },
-            {
-              "name": "tipo",
-              "persistentUuid": "ac9a07ef-e899-5dd4-9970-725fc5e0160f",
-              "type": "string",
-              "value": "upgrade"
-            }
-          ]
-        },
-        {
-          "persistentUuid": "15a5f8c1-e993-5a35-b3f5-8daa076413b2",
-          "type": "structure",
-          "children": [
-            {
-              "name": "descricao",
-              "persistentUuid": "420373dd-f5aa-526e-9610-ca1232990180",
-              "type": "string",
-              "value": "A bala que acerta vira 5 estilhacos que voam em volta; +dano dos estilhacos por nivel"
-            },
-            {
-              "name": "id",
-              "persistentUuid": "e20c8bf4-cb20-5001-b73b-297faaf34df5",
-              "type": "string",
-              "value": "estilhaco"
-            },
-            {
-              "name": "nivel_max",
-              "persistentUuid": "62391935-50b5-51b5-8370-7d76e943de12",
-              "type": "number",
-              "value": 3
-            },
-            {
-              "name": "nome",
-              "persistentUuid": "a91fe73e-5a74-521c-88ec-167048a1da61",
-              "type": "string",
-              "value": "Estilhacos"
-            },
-            {
-              "name": "preco_base",
-              "persistentUuid": "33a8f7c0-bbac-546e-9d8e-0f359c207a9f",
-              "type": "number",
-              "value": 200
-            },
-            {
-              "name": "preco_mult",
-              "persistentUuid": "1754ef11-68e2-5a95-8d20-46561bb5ff94",
-              "type": "number",
-              "value": 1.5
-            },
-            {
-              "name": "requer",
-              "persistentUuid": "8996d59e-737e-5f91-acb9-de56f4e2e952",
-              "type": "string",
-              "value": ""
-            },
-            {
-              "name": "tipo",
-              "persistentUuid": "0bb1662a-414d-51f0-9b8e-1d5aa00f2e47",
               "type": "string",
               "value": "upgrade"
             }
@@ -85582,7 +85347,7 @@
       "name": "vida_inimigos_mult",
       "persistentUuid": "a0310703-78ff-55ce-9fbd-52219233352a",
       "type": "number",
-      "value": 2
+      "value": 2.5
     },
     {
       "name": "mouse_sensibilidade",
@@ -87278,116 +87043,6 @@
                   "value": ""
                 }
               ]
-            },
-            {
-              "name": "l5",
-              "persistentUuid": "e98d27f9-4c58-5e88-aa6c-52a579727061",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "a",
-                  "persistentUuid": "3e37f057-a282-5f1e-9ba1-37a4a8a54377",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "b",
-                  "persistentUuid": "ae3fb28b-5d7c-5f0f-9f2e-d7a8b9003bdc",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "delta",
-                  "persistentUuid": "7844dd7e-d328-58bd-bde4-061c8769bcc3",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "delta_cor",
-                  "persistentUuid": "e9db7a90-4af6-5112-9934-cda0b0d73924",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "rot",
-                  "persistentUuid": "8c82e032-0881-52c8-a5cd-3f8880d1e845",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "rot_cor",
-                  "persistentUuid": "f8f4cf32-14dc-56c8-bd8e-de4b9e763278",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "val",
-                  "persistentUuid": "5bed10d4-b104-5148-959d-f56dff933ec6",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "val_cor",
-                  "persistentUuid": "e36f3929-5ca7-5678-b1f9-0ed46cdbbd73",
-                  "type": "string",
-                  "value": ""
-                }
-              ]
-            },
-            {
-              "name": "l6",
-              "persistentUuid": "5e0e3a1b-c649-5e23-a698-f73dd1c1e815",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "a",
-                  "persistentUuid": "ed2a53ab-d2d4-5c54-9b68-6fb05d727ed0",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "b",
-                  "persistentUuid": "d7ee8973-bb18-5678-85ce-8c73954f8e24",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "delta",
-                  "persistentUuid": "6fea9e1d-1837-547f-9be6-18e03e7b9d57",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "delta_cor",
-                  "persistentUuid": "56afbab1-ef7c-57a8-b58d-81f54d31f200",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "rot",
-                  "persistentUuid": "d188d24c-6966-5258-bcb3-a28130613b0b",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "rot_cor",
-                  "persistentUuid": "5ef32e7a-5388-5876-a679-989838486f4c",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "val",
-                  "persistentUuid": "bb89c0f0-2db4-5fb3-9334-62cf34edaafc",
-                  "type": "string",
-                  "value": ""
-                },
-                {
-                  "name": "val_cor",
-                  "persistentUuid": "1f92e34c-c813-59d8-8b0f-5b845d2812a7",
-                  "type": "string",
-                  "value": ""
-                }
-              ]
             }
           ]
         },
@@ -88035,7 +87690,7 @@
       "name": "dificuldade_dano",
       "persistentUuid": "0beb53ad-dc24-56a1-9080-797db5b3f200",
       "type": "number",
-      "value": 0.7
+      "value": 1.0
     },
     {
       "name": "placar",
@@ -88064,13 +87719,13 @@
           "name": "pts_ida_hub",
           "persistentUuid": "054b8d5c-8421-5021-bd12-6feefc571182",
           "type": "number",
-          "value": 0
+          "value": 200
         },
         {
           "name": "pts_morte",
           "persistentUuid": "5414bff6-e6a4-5a4a-8c11-e7018c4d22eb",
           "type": "number",
-          "value": 500
+          "value": 1000
         },
         {
           "name": "pts_segundo",
@@ -88619,7 +88274,7 @@
           "name": "top_n",
           "persistentUuid": "e4d5f012-2690-579e-b52c-4ee1992221fb",
           "type": "number",
-          "value": 8
+          "value": 15
         },
         {
           "name": "y_dica_base",
@@ -88795,7 +88450,7 @@
           "name": "lin_h",
           "persistentUuid": "8b1365d3-b22e-5f92-9d62-4803c58379c4",
           "type": "number",
-          "value": 36
+          "value": 30
         },
         {
           "name": "opacidade",
@@ -88825,7 +88480,7 @@
           "name": "tam_linha",
           "persistentUuid": "52f8412a-1ee7-5f33-91f7-b6f6f7705fcd",
           "type": "number",
-          "value": 24
+          "value": 22
         },
         {
           "name": "tam_titulo",
@@ -88837,7 +88492,7 @@
           "name": "top_n",
           "persistentUuid": "a98b1325-1c16-5595-811e-2e3ec2a34cee",
           "type": "number",
-          "value": 5
+          "value": 8
         }
       ]
     },
@@ -89419,6 +89074,182 @@
           "value": true
         }
       ]
+    },
+    {
+      "name": "upgrades_removidos",
+      "persistentUuid": "2b741188-027c-407c-a7ae-103cda54e62b",
+      "type": "structure",
+      "children": [
+        {
+          "name": "recarga",
+          "persistentUuid": "bdac8c67-dda9-4529-ada6-147ff598f81a",
+          "type": "structure",
+          "children": [
+            {
+              "name": "preco_base",
+              "persistentUuid": "96148fc6-8a21-424a-b083-f0997f939243",
+              "type": "number",
+              "value": 100
+            },
+            {
+              "name": "preco_mult",
+              "persistentUuid": "6390dfdc-23f7-417c-925c-b0e78836444c",
+              "type": "number",
+              "value": 1.5
+            }
+          ]
+        },
+        {
+          "name": "pulo",
+          "persistentUuid": "ac4c35a0-7860-411a-a2a6-0f42ae16b40b",
+          "type": "structure",
+          "children": [
+            {
+              "name": "preco_base",
+              "persistentUuid": "84bd7384-b490-4730-aa3e-22c0919a2562",
+              "type": "number",
+              "value": 100
+            },
+            {
+              "name": "preco_mult",
+              "persistentUuid": "bf17fe1e-571e-480a-82fb-a28efefcab49",
+              "type": "number",
+              "value": 1.5
+            }
+          ]
+        },
+        {
+          "name": "laser",
+          "persistentUuid": "965afd6c-e38c-4a02-8e70-0d91c90739cf",
+          "type": "structure",
+          "children": [
+            {
+              "name": "preco_base",
+              "persistentUuid": "00443573-ea9d-49c2-a7b6-dbe19b6487d1",
+              "type": "number",
+              "value": 800
+            },
+            {
+              "name": "preco_mult",
+              "persistentUuid": "18d4f20d-3da9-4473-a5e9-a46b33256370",
+              "type": "number",
+              "value": 1.5
+            }
+          ]
+        },
+        {
+          "name": "vampirismo",
+          "persistentUuid": "d89acbcd-62ee-4f3f-af9c-eaab1631ab77",
+          "type": "structure",
+          "children": [
+            {
+              "name": "preco_base",
+              "persistentUuid": "08c09846-8cfa-4c2a-a1ef-b4cddaf437a9",
+              "type": "number",
+              "value": 200
+            },
+            {
+              "name": "preco_mult",
+              "persistentUuid": "e1536c26-a9de-4ecc-a133-e12f1e402c38",
+              "type": "number",
+              "value": 1.5
+            }
+          ]
+        },
+        {
+          "name": "estilhaco",
+          "persistentUuid": "63f02fc2-ee7d-42f2-9a16-ccf05c7c8f88",
+          "type": "structure",
+          "children": [
+            {
+              "name": "preco_base",
+              "persistentUuid": "b2bd7d88-fc26-4cd1-813b-fe44956f03b7",
+              "type": "number",
+              "value": 200
+            },
+            {
+              "name": "preco_mult",
+              "persistentUuid": "32332503-ac7a-4f3f-ba1d-6a327601b729",
+              "type": "number",
+              "value": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mira_laser",
+      "persistentUuid": "9170655b-9eb7-4a7d-ace6-c5e4b54c513f",
+      "type": "boolean",
+      "value": true
+    },
+    {
+      "name": "fases_concluidas",
+      "persistentUuid": "43ae02f9-e675-4352-aa1d-54b74d74c235",
+      "type": "structure",
+      "children": [
+        {
+          "name": "Inferno",
+          "persistentUuid": "fd6f9b21-fbc0-432d-8706-4133f3827647",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "Purgatorio",
+          "persistentUuid": "7b2a28c2-6351-418c-ab8e-32f8ae72bafc",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "name": "Paraiso",
+          "persistentUuid": "bc5ad7a8-6839-4f31-8752-241a7f7ef680",
+          "type": "boolean",
+          "value": false
+        }
+      ]
+    },
+    {
+      "name": "loja_nivel_fase",
+      "persistentUuid": "241d274c-86a5-48ec-a7dd-76f4e94a7d2b",
+      "type": "structure",
+      "children": [
+        {
+          "name": "inicio",
+          "persistentUuid": "2537454b-2701-427a-b84b-55ab44b19813",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "Inferno",
+          "persistentUuid": "828ee438-ebb3-47f0-aa8b-4645c24c3d3e",
+          "type": "number",
+          "value": 2
+        },
+        {
+          "name": "Purgatorio",
+          "persistentUuid": "9bb4490e-4139-421f-8c64-93542ee2cf6a",
+          "type": "number",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "name": "vel_inimigos_mult",
+      "persistentUuid": "86abe19f-ad4e-415f-a9de-8c3eca143dcc",
+      "type": "number",
+      "value": 1.3
+    },
+    {
+      "name": "atordoa_espera",
+      "persistentUuid": "fc5ddce8-d281-4c2a-9b3e-0383f4f6a8ff",
+      "type": "number",
+      "value": 1.0
+    },
+    {
+      "name": "eletro_alc",
+      "persistentUuid": "4a90c779-4904-4d1b-bd35-0fa99875854e",
+      "type": "number",
+      "value": 0
     }
   ],
   "layouts": [
@@ -89450,7 +89281,20 @@
         "gameEditorMode": "instances-editor"
       },
       "objectsGroups": [],
-      "variables": [],
+      "variables": [
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "a4fc268d-0ad7-4dba-b0b8-ac4840b6833d",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "f263d1da-602d-420c-a984-a43c332340f0",
+          "type": "number",
+          "value": 1
+        }
+      ],
       "instances": [],
       "objects": [],
       "objectsFolderStructure": {
@@ -89487,8 +89331,25 @@
                 "        if (x && typeof x === \"object\" && !Array.isArray(x)) { for (const k in x) poe(v.getChild(k), x[k]); }",
                 "        else v.fromJSObject(x);",
                 "      };",
-                "      for (const k of [\"moedas_total\", \"mortes\", \"upgrades\", \"armas\", \"waypoints\", \"corrida\", \"corridas\", \"jogador_nome\", \"ultimo_hub\"]) if (k in s && k !== \"ultimo_hub\") poe(V.get(k), s[k]);",
+                "      for (const k of [\"moedas_total\", \"mortes\", \"upgrades\", \"armas\", \"waypoints\", \"corrida\", \"corridas\", \"jogador_nome\", \"ultimo_hub\", \"fases_concluidas\"]) if (k in s && k !== \"ultimo_hub\") poe(V.get(k), s[k]);",
                 "      if (typeof s.ultimo_hub === \"string\" && jogo.hasScene(s.ultimo_hub)) V.get(\"ultimo_hub\").setString(s.ultimo_hub);",
+                "      // save de antes das fases_concluidas (t228): as fases terminadas vêm do último hub visitado",
+                "      if (!(\"fases_concluidas\" in s)) {",
+                "        const F = V.get(\"fases_concluidas\"), h = V.get(\"ultimo_hub\").getAsString();",
+                "        if (h === \"HubPurgatorio\" || h === \"HubParaiso\") F.getChild(\"Inferno\").setBoolean(true);",
+                "        if (h === \"HubParaiso\") F.getChild(\"Purgatorio\").setBoolean(true);",
+                "      }",
+                "      // upgrades que saíram da loja (t227): devolve as moedas gastas neles e zera o nível",
+                "      const RM = V.get(\"upgrades_removidos\"), UP = V.get(\"upgrades\");",
+                "      for (const id of Object.keys(RM.getAllChildren())) {",
+                "        const n = UP.hasChild(id) ? UP.getChild(id).getAsNumber() : 0;",
+                "        if (n <= 0) continue;",
+                "        const base = RM.getChild(id).getChild(\"preco_base\").getAsNumber(), mult = RM.getChild(id).getChild(\"preco_mult\").getAsNumber();",
+                "        let total = 0;",
+                "        for (let i = 0; i < n; i++) total += Math.round(base * Math.pow(mult, i));",
+                "        V.get(\"moedas_total\").add(total);",
+                "        UP.getChild(id).setNumber(0);",
+                "      }",
                 "    }",
                 "  }",
                 "} catch (e) { /* save estragado ou armazenamento bloqueado: o jogo segue sem ele */ }"
@@ -90044,6 +89905,42 @@
           "persistentUuid": "039430be-6030-5c1b-b2ae-f6c664ee9fdf",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "loja_lim",
+          "persistentUuid": "b830387a-94f9-4326-a0e4-83cd0c506039",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "loja_prox",
+          "persistentUuid": "ee0c59bf-9eed-4197-9b43-81b5e50035f6",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "loja_trava",
+          "persistentUuid": "8292fc1d-dd1a-44a8-abf6-060e4fa46f27",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "loja_sel_trava",
+          "persistentUuid": "2c18392b-61d0-490f-aafc-c8b540292bbf",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "935fd414-95cf-45db-8fb6-8c5a98a857d0",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "082e5461-bf27-4c66-8f06-6738451251da",
+          "type": "number",
+          "value": 1
         }
       ],
       "instances": [
@@ -91858,6 +91755,42 @@
           "persistentUuid": "ea944f6c-5467-5ba2-ab0d-d7d54322ce10",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "loja_lim",
+          "persistentUuid": "9748970c-5c40-40c3-bae5-db3200dee4f0",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "loja_prox",
+          "persistentUuid": "51a0c3e5-be35-4ab0-91de-aa3cc94fa02a",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "loja_trava",
+          "persistentUuid": "7eaa3c48-a982-498d-9ee6-28fdb6e86618",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "loja_sel_trava",
+          "persistentUuid": "767293ca-ff68-4392-a29b-77bb13b465e2",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "bb741d6b-d52a-4b39-b51c-cddfc7ecbf03",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "6c24bef4-d937-4c75-9a15-d43d5b9927a8",
+          "type": "number",
+          "value": 1
         }
       ],
       "instances": [
@@ -93705,6 +93638,42 @@
           "persistentUuid": "d457f5c5-ce72-5b70-a1ca-63898491693c",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "loja_lim",
+          "persistentUuid": "26186033-5e86-446d-a338-7242cc870b40",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "loja_prox",
+          "persistentUuid": "6be7c686-45b4-4653-9ee3-2c940c7991b9",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "loja_trava",
+          "persistentUuid": "ffdb2a2e-666a-4629-b65a-b1ae49493ed1",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "loja_sel_trava",
+          "persistentUuid": "20f74dff-69e8-43fb-a1e2-261f03f2c196",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "3aeb81f2-c908-4f4b-b187-e30a821e6697",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "bf2321a1-88a7-45bf-9502-25898aad8bc1",
+          "type": "number",
+          "value": 1
         }
       ],
       "instances": [
@@ -95482,6 +95451,18 @@
           "persistentUuid": "2f01df37-2115-5c49-8f86-f8eaaa10b45f",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "15545753-595f-48a4-9acb-b23f18661fb0",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "db2f0152-7daf-4181-a83d-9c1ee14e3ef0",
+          "type": "number",
+          "value": 1
         }
       ],
       "instances": [
@@ -96328,7 +96309,7 @@
               "name": "velocidade",
               "persistentUuid": "05b33362-c43d-504f-a58d-dff26347e3da",
               "type": "number",
-              "value": 200
+              "value": 300
             },
             {
               "name": "fim_y",
@@ -96394,7 +96375,7 @@
               "name": "velocidade",
               "persistentUuid": "05b33362-c43d-504f-a58d-dff26347e3da",
               "type": "number",
-              "value": 251
+              "value": 377
             },
             {
               "name": "fim_y",
@@ -96963,14 +96944,7 @@
           "zOrder": 2803,
           "numberProperties": [],
           "stringProperties": [],
-          "initialVariables": [
-            {
-              "name": "vida",
-              "persistentUuid": "a5a8c054-cd12-5d6b-86eb-f9df9bd46c53",
-              "type": "number",
-              "value": 1251
-            }
-          ]
+          "initialVariables": []
         },
         {
           "angle": 0,
@@ -98816,6 +98790,18 @@
           "persistentUuid": "e36b3e9e-7023-582f-8c78-03a46ec1182e",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "2078157b-29e7-4a2d-8850-c385459cb758",
+          "type": "number",
+          "value": 1.9
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "ccb2cb7a-0fd1-4124-a8cf-9b664bd68422",
+          "type": "number",
+          "value": 1.65
         }
       ],
       "instances": [
@@ -101037,14 +101023,14 @@
         {
           "angle": 0,
           "customSize": true,
-          "height": 160,
+          "height": 240.0,
           "keepRatio": true,
           "layer": "",
           "name": "pigman",
           "persistentUuid": "b4f3e152-a308-5bd8-b940-e3d66e73c67c",
-          "width": 160,
-          "x": 2620,
-          "y": -674,
+          "width": 240.0,
+          "x": 2580.0,
+          "y": -754.0,
           "zOrder": 3010,
           "numberProperties": [],
           "stringProperties": [],
@@ -101069,14 +101055,14 @@
         {
           "angle": 0,
           "customSize": true,
-          "height": 256,
+          "height": 192.0,
           "keepRatio": true,
           "layer": "",
           "name": "sapo",
           "persistentUuid": "3e5146fe-96b1-526b-993f-0f5e17d5419a",
-          "width": 768,
-          "x": 1416,
-          "y": -1090,
+          "width": 576.0,
+          "x": 1512.0,
+          "y": -1026.0,
           "zOrder": 3010,
           "numberProperties": [],
           "stringProperties": [],
@@ -101085,14 +101071,14 @@
         {
           "angle": 0,
           "customSize": true,
-          "height": 160,
+          "height": 240.0,
           "keepRatio": true,
           "layer": "",
           "name": "pigman",
           "persistentUuid": "cd449dd9-cfc1-59ba-b8eb-7dad1e17a9ef",
-          "width": 160,
-          "x": 1070,
-          "y": -2594,
+          "width": 240.0,
+          "x": 1030.0,
+          "y": -2674.0,
           "zOrder": 3010,
           "numberProperties": [],
           "stringProperties": [],
@@ -101101,14 +101087,14 @@
         {
           "angle": 0,
           "customSize": true,
-          "height": 256,
+          "height": 192.0,
           "keepRatio": true,
           "layer": "",
           "name": "sapo",
           "persistentUuid": "64cd7620-70a8-5696-a5fe-c74779624ce5",
-          "width": 768,
-          "x": 916,
-          "y": -5186,
+          "width": 576.0,
+          "x": 1012.0,
+          "y": -5122.0,
           "zOrder": 3010,
           "numberProperties": [],
           "stringProperties": [],
@@ -101117,14 +101103,14 @@
         {
           "angle": 0,
           "customSize": true,
-          "height": 160,
+          "height": 240.0,
           "keepRatio": true,
           "layer": "",
           "name": "pigman",
           "persistentUuid": "8519eec8-20fd-537e-b0dd-3ec35de7e1c0",
-          "width": 160,
-          "x": 1370,
-          "y": -6946,
+          "width": 240.0,
+          "x": 1330.0,
+          "y": -7026.0,
           "zOrder": 3010,
           "numberProperties": [],
           "stringProperties": [],
@@ -101133,14 +101119,14 @@
         {
           "angle": 0,
           "customSize": true,
-          "height": 160,
+          "height": 240.0,
           "keepRatio": true,
           "layer": "",
           "name": "pigman",
           "persistentUuid": "159150f2-cc7b-526a-a082-874955d765b5",
-          "width": 160,
-          "x": 220,
-          "y": -9570,
+          "width": 240.0,
+          "x": 180.0,
+          "y": -9650.0,
           "zOrder": 3010,
           "numberProperties": [],
           "stringProperties": [],
@@ -101149,14 +101135,14 @@
         {
           "angle": 0,
           "customSize": true,
-          "height": 256,
+          "height": 192.0,
           "keepRatio": true,
           "layer": "",
           "name": "sapo",
           "persistentUuid": "9a42bc46-a575-5f4d-a58a-d9b434000cfd",
-          "width": 768,
-          "x": 816,
-          "y": -9666,
+          "width": 576.0,
+          "x": 912.0,
+          "y": -9602.0,
           "zOrder": 3010,
           "numberProperties": [],
           "stringProperties": [],
@@ -101181,14 +101167,14 @@
         {
           "angle": 0,
           "customSize": true,
-          "height": 256,
+          "height": 192.0,
           "keepRatio": true,
           "layer": "",
           "name": "sapo",
           "persistentUuid": "40c40dca-10ef-5880-88f9-0dc40c8d2d8a",
-          "width": 768,
-          "x": -1984,
-          "y": -12418,
+          "width": 576.0,
+          "x": -1888.0,
+          "y": -12354.0,
           "zOrder": 3010,
           "numberProperties": [],
           "stringProperties": [],
@@ -101197,14 +101183,14 @@
         {
           "angle": 0,
           "customSize": true,
-          "height": 160,
+          "height": 240.0,
           "keepRatio": true,
           "layer": "",
           "name": "pigman",
           "persistentUuid": "ffa09359-8b28-552d-b8ac-9d49556b0ccf",
-          "width": 160,
-          "x": -1080,
-          "y": -12386,
+          "width": 240.0,
+          "x": -1120.0,
+          "y": -12466.0,
           "zOrder": 3010,
           "numberProperties": [],
           "stringProperties": [],
@@ -102464,6 +102450,24 @@
           "persistentUuid": "0506182c-4417-5769-b6d6-75953b21609a",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "4af9fc66-f944-4d2e-b14d-5ab064c50137",
+          "type": "number",
+          "value": 2.65
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "42cebb5c-8709-4b13-96c7-e16a4a379a53",
+          "type": "number",
+          "value": 2.1
+        },
+        {
+          "name": "asas_som_volume",
+          "persistentUuid": "49498d62-51b5-43be-8544-9aed3d0374f2",
+          "type": "number",
+          "value": 80
         }
       ],
       "instances": [
@@ -103844,22 +103848,6 @@
         },
         {
           "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "",
-          "name": "checkpoint_empireo",
-          "persistentUuid": "0425a558-6186-5ff0-b1d0-3d5eb7ac5658",
-          "width": 0,
-          "x": 10750,
-          "y": -4288,
-          "zOrder": 2798,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
           "customSize": true,
           "height": 2048,
           "keepRatio": true,
@@ -103873,6 +103861,52 @@
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "portal",
+          "persistentUuid": "0b021b89-d164-497b-ad5d-55eb800f34e0",
+          "width": 0,
+          "x": 10766,
+          "y": -4320,
+          "zOrder": 2798,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "entrar_com_e",
+              "persistentUuid": "82b02c3a-98c8-420a-93d9-1418a3822431",
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "portal",
+          "persistentUuid": "221ce437-dd77-4dd4-834f-dabc58bdd1f7",
+          "width": 0,
+          "x": 11696,
+          "y": -4320,
+          "zOrder": 2798,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "final",
+              "persistentUuid": "237202b4-f9b7-4271-9d76-bf58f5ea1b2d",
+              "type": "boolean",
+              "value": true
+            }
+          ]
         }
       ],
       "objects": [],
@@ -104973,9 +105007,20 @@
                   },
                   "parameters": [
                     "pato",
-                    "checkpoint_empireo",
+                    "portal",
                     "",
                     "",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "BooleanObjectVariable"
+                  },
+                  "parameters": [
+                    "portal",
+                    "final",
+                    "False",
                     ""
                   ]
                 },
@@ -105043,7 +105088,7 @@
                   "parameters": [
                     "waypoints[CurrentSceneName()].x",
                     "=",
-                    "checkpoint_empireo.CenterX()"
+                    "portal.CenterX()"
                   ]
                 },
                 {
@@ -105053,7 +105098,7 @@
                   "parameters": [
                     "waypoints[CurrentSceneName()].y",
                     "=",
-                    "checkpoint_empireo.CenterY()"
+                    "portal.CenterY()"
                   ]
                 },
                 {
@@ -105074,19 +105119,8 @@
                     "",
                     "som_luz.wav",
                     "",
-                    "checkpoint_empireo.som_volume",
+                    "asas_som_volume",
                     "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "AnimatableCapability::AnimatableBehavior::SetName"
-                  },
-                  "parameters": [
-                    "checkpoint_empireo",
-                    "Animation",
-                    "=",
-                    "\"idle\""
                   ]
                 }
               ]
@@ -105138,190 +105172,6 @@
                     "asas_pato",
                     "=",
                     "pato.ZOrder() - 1"
-                  ]
-                }
-              ]
-            }
-          ],
-          "parameters": []
-        },
-        {
-          "colorB": 228,
-          "colorG": 176,
-          "colorR": 74,
-          "creationTime": 0,
-          "name": "Saída no Empíreo",
-          "source": "",
-          "type": "BuiltinCommonInstructions::Group",
-          "events": [
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "DepartScene"
-                  },
-                  "parameters": [
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "StringVariable"
-                  },
-                  "parameters": [
-                    "proxima_cena",
-                    "=",
-                    "\"Hub\""
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "proxima_cena",
-                    "=",
-                    "hub"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "BooleanObjectVariable"
-                  },
-                  "parameters": [
-                    "pato",
-                    "morto",
-                    "False",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "BuiltinCommonInstructions::CompareNumbers"
-                  },
-                  "parameters": [
-                    "pato.CenterX()",
-                    ">=",
-                    "saida_x_min"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "BuiltinCommonInstructions::CompareNumbers"
-                  },
-                  "parameters": [
-                    "pato.CenterX()",
-                    "<=",
-                    "saida_x_max"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "BuiltinCommonInstructions::CompareNumbers"
-                  },
-                  "parameters": [
-                    "pato.Y() + pato.Height()",
-                    "<=",
-                    "saida_y"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "BooleanVariable"
-                  },
-                  "parameters": [
-                    "chefe_final_morto",
-                    "True",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "BooleanVariable"
-                  },
-                  "parameters": [
-                    "luta",
-                    "False",
-                    ""
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "Scene"
-                  },
-                  "parameters": [
-                    "",
-                    "proxima_cena",
-                    ""
-                  ]
-                }
-              ],
-              "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "BooleanVariable"
-                      },
-                      "parameters": [
-                        "corrida.ativa",
-                        "True",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "StringVariable"
-                      },
-                      "parameters": [
-                        "corrida.nivel",
-                        "=",
-                        "CurrentSceneName()"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetBooleanVariable"
-                      },
-                      "parameters": [
-                        "corrida.concluir",
-                        "True",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "resultado_volta",
-                        "=",
-                        "proxima_cena"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "Scene"
-                      },
-                      "parameters": [
-                        "",
-                        "\"Resultado\"",
-                        ""
-                      ]
-                    }
                   ]
                 }
               ]
@@ -107586,7 +107436,20 @@
         "gameEditorMode": "instances-editor"
       },
       "objectsGroups": [],
-      "variables": [],
+      "variables": [
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "d27de06a-94c4-49a1-b95f-a57ceb68d3de",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "c1d63199-3df1-4859-bb0b-8ff6d0b448ec",
+          "type": "number",
+          "value": 1
+        }
+      ],
       "instances": [],
       "objects": [],
       "objectsFolderStructure": {
@@ -108050,6 +107913,18 @@
           "persistentUuid": "7c3b41d5-7b15-5bdd-a7ff-76cdacf0b509",
           "type": "number",
           "value": 0
+        },
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "a31bcf51-9735-4630-963b-645c71fe1cb5",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "72b5be09-8839-4ef6-92c0-4d7f31cbcf07",
+          "type": "number",
+          "value": 1
         }
       ],
       "instances": [
@@ -109997,6 +109872,18 @@
           "persistentUuid": "8ac54514-b1e7-5abf-b912-ea6bd4e25fd4",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "fase_vida_inimigos",
+          "persistentUuid": "3c79b8e4-a52f-4d18-8254-0d4f2ecedc50",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "fase_dano_inimigos",
+          "persistentUuid": "f8094a01-a92b-4961-aeaa-8b4a4c1ca227",
+          "type": "number",
+          "value": 1
         }
       ],
       "instances": [],
@@ -110098,7 +109985,10 @@
                 "    parcial: [\"SESSAO PARCIAL: NAO ENTRA NO PLACAR\", \"ui_cor_dim\"],",
                 "    sem_placar: [\"PLACAR GLOBAL DESLIGADO\", \"ui_cor_dim\"],",
                 "  }[F.envio];",
-                "  if (estado) txt(\"estado\", estado[0], xe, y, n(\"tam_linha\"), cor(estado[1]));",
+                "  // em duas linhas (antes do \": \" e depois), para não entrar na tabela do meio",
+                "  const quebra = estado ? estado[0].indexOf(\": \") : -1;",
+                "  if (estado) (quebra < 0 ? [estado[0]] : [estado[0].slice(0, quebra + 1), estado[0].slice(quebra + 2)]).forEach((s, i) =>",
+                "    txt(\"estado\" + (i || \"\"), s, xe, y + i * n(\"lin_h\"), n(\"tam_linha\"), cor(estado[1])));",
                 "",
                 "  // placares da fase: pede quando o envio terminou (para esta corrida já aparecer)",
                 "  if (url && !st.pedido && F.envio !== \"enviando\") {",
@@ -116367,7 +116257,7 @@
                           "parameters": [
                             "corrida.dano",
                             "+",
-                            "max(1, round((pato.vida_ref - pato.vida) * dificuldade_dano))"
+                            "max(1, round((pato.vida_ref - pato.vida) * dificuldade_dano * fase_dano_inimigos))"
                           ]
                         },
                         {
@@ -116378,7 +116268,7 @@
                             "pato",
                             "vida",
                             "=",
-                            "pato.vida_ref - max(1, round((pato.vida_ref - pato.vida) * dificuldade_dano))"
+                            "pato.vida_ref - max(1, round((pato.vida_ref - pato.vida) * dificuldade_dano * fase_dano_inimigos))"
                           ]
                         },
                         {
@@ -116555,44 +116445,6 @@
                             ""
                           ]
                         }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "KeyFromTextJustPressed"
-                      },
-                      "parameters": [
-                        "",
-                        "\"x\""
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "vida",
-                        "=",
-                        "-10"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "vida_ref",
-                        "=",
-                        "pato.vida"
                       ]
                     }
                   ]
@@ -118061,9 +117913,9 @@
                               },
                               "parameters": [
                                 "alvo",
-                                "d",
+                                "giro",
                                 "=",
-                                "max(alvo.dist_min, (mira_x - bocal_x) * mira_lado * cos(mira_a) + (mira_y - bocal_y) * sin(mira_a))"
+                                "-mira_lado * ToRad(recuo)"
                               ]
                             },
                             {
@@ -118073,9 +117925,9 @@
                               "parameters": [
                                 "alvo",
                                 "=",
-                                "bocal_x + mira_lado * cos(mira_a) * alvo.d - alvo.Width() * .5",
+                                "pato.CenterX() + (mira_x - pato.CenterX()) * cos(alvo.giro) - (mira_y - (pato.Y() + pato.Height() * 0.68)) * sin(alvo.giro) - alvo.Width() * .5",
                                 "=",
-                                "bocal_y + sin(mira_a) * alvo.d - alvo.Height() * .5"
+                                "(pato.Y() + pato.Height() * 0.68) + (mira_x - pato.CenterX()) * sin(alvo.giro) + (mira_y - (pato.Y() + pato.Height() * 0.68)) * cos(alvo.giro) - alvo.Height() * .5"
                               ]
                             },
                             {
@@ -118119,12 +117971,12 @@
                               "conditions": [
                                 {
                                   "type": {
-                                    "value": "BuiltinCommonInstructions::CompareNumbers"
+                                    "value": "BooleanVariable"
                                   },
                                   "parameters": [
-                                    "GlobalVariable(upgrades.laser)",
-                                    ">",
-                                    "0"
+                                    "mira_laser",
+                                    "True",
+                                    ""
                                   ]
                                 },
                                 {
@@ -118150,12 +118002,12 @@
                               "conditions": [
                                 {
                                   "type": {
-                                    "value": "BuiltinCommonInstructions::CompareNumbers"
+                                    "value": "BooleanVariable"
                                   },
                                   "parameters": [
-                                    "GlobalVariable(upgrades.laser)",
-                                    ">",
-                                    "0"
+                                    "mira_laser",
+                                    "True",
+                                    ""
                                   ]
                                 }
                               ],
@@ -120405,7 +120257,7 @@
                       "parameters": [
                         "Arma",
                         "FireBullet",
-                        "Arma.recarga_base * pow(pato.upg_recarga, GlobalVariable(upgrades.recarga))",
+                        "Arma.recarga_base * pow(pato.upg_recarga, GlobalVariable(upgrades.cadencia))",
                         ""
                       ]
                     },
@@ -120482,45 +120334,6 @@
                         "reaplicar_upgrades",
                         "False",
                         ""
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "parameters": []
-            },
-            {
-              "colorB": 228,
-              "colorG": 176,
-              "colorR": 74,
-              "creationTime": 0,
-              "folded": true,
-              "name": "Debug (remover antes da entrega)",
-              "source": "",
-              "type": "BuiltinCommonInstructions::Group",
-              "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "KeyFromTextJustPressed"
-                      },
-                      "parameters": [
-                        "",
-                        "\"F1\""
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetNumberVariable"
-                      },
-                      "parameters": [
-                        "moedas_total",
-                        "+",
-                        "pato.f1_moedas"
                       ]
                     }
                   ]
@@ -121316,7 +121129,7 @@
                 "    S.salva = () => {",
                 "      try {",
                 "        const o = { versao: 1 };",
-                "        for (const k of [\"moedas_total\", \"mortes\", \"upgrades\", \"armas\", \"waypoints\", \"corrida\", \"corridas\", \"jogador_nome\", \"ultimo_hub\"]) if (V.has(k)) o[k] = V.get(k).toJSObject();",
+                "        for (const k of [\"moedas_total\", \"mortes\", \"upgrades\", \"armas\", \"waypoints\", \"corrida\", \"corridas\", \"jogador_nome\", \"ultimo_hub\", \"fases_concluidas\"]) if (V.has(k)) o[k] = V.get(k).toJSObject();",
                 "        localStorage.setItem(\"pato_save\", JSON.stringify(o));",
                 "      } catch (e) {}",
                 "    };",
@@ -121609,7 +121422,7 @@
                         "Inimigo",
                         "max_vida",
                         "*",
-                        "GlobalVariable(vida_inimigos_mult)"
+                        "GlobalVariable(vida_inimigos_mult) * fase_vida_inimigos"
                       ]
                     },
                     {
@@ -121632,6 +121445,122 @@
                         "vida_controle",
                         "=",
                         "Inimigo.vida"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::CompareStrings"
+                      },
+                      "parameters": [
+                        "Inimigo.ObjectName()",
+                        "!=",
+                        "\"trader\""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "Inimigo",
+                        "velocidade",
+                        "*",
+                        "GlobalVariable(vel_inimigos_mult)"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "Inimigo",
+                        "patrulha_vel",
+                        "*",
+                        "GlobalVariable(vel_inimigos_mult)"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "Inimigo",
+                        "mergulho_vel",
+                        "*",
+                        "GlobalVariable(vel_inimigos_mult)"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "Inimigo",
+                        "investida_vel",
+                        "*",
+                        "GlobalVariable(vel_inimigos_mult)"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "Inimigo",
+                        "carga_vel",
+                        "*",
+                        "GlobalVariable(vel_inimigos_mult)"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "Inimigo",
+                        "fuga_vel",
+                        "*",
+                        "GlobalVariable(vel_inimigos_mult)"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "Inimigo",
+                        "rolagem_vel",
+                        "*",
+                        "GlobalVariable(vel_inimigos_mult)"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "Inimigo",
+                        "voo_vel",
+                        "*",
+                        "GlobalVariable(vel_inimigos_mult)"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "Inimigo",
+                        "segue",
+                        "*",
+                        "GlobalVariable(vel_inimigos_mult)"
                       ]
                     }
                   ]
@@ -122552,6 +122481,16 @@
                             "False",
                             ""
                           ]
+                        },
+                        {
+                          "type": {
+                            "value": "BuiltinCommonInstructions::CompareNumbers"
+                          },
+                          "parameters": [
+                            "TimeFromStart()",
+                            ">=",
+                            "Terrestre.atordoa_livre"
+                          ]
                         }
                       ],
                       "actions": [
@@ -122606,6 +122545,17 @@
                             "Animation",
                             "=",
                             "\"tomou_dano\""
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "Terrestre",
+                            "atordoa_livre",
+                            "=",
+                            "TimeFromStart() + Terrestre.dano_duracao + GlobalVariable(atordoa_espera)"
                           ]
                         }
                       ]
@@ -123538,16 +123488,6 @@
                         "False",
                         ""
                       ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetX"
-                      },
-                      "parameters": [
-                        "Voador",
-                        "+",
-                        "Voador.kb_dir * Voador.empurrao_x"
-                      ]
                     }
                   ],
                   "events": [
@@ -123586,9 +123526,29 @@
                             "False",
                             ""
                           ]
+                        },
+                        {
+                          "type": {
+                            "value": "BuiltinCommonInstructions::CompareNumbers"
+                          },
+                          "parameters": [
+                            "TimeFromStart()",
+                            ">=",
+                            "Voador.atordoa_livre"
+                          ]
                         }
                       ],
                       "actions": [
+                        {
+                          "type": {
+                            "value": "SetX"
+                          },
+                          "parameters": [
+                            "Voador",
+                            "+",
+                            "Voador.kb_dir * Voador.empurrao_x"
+                          ]
+                        },
                         {
                           "type": {
                             "value": "SetStringObjectVariable"
@@ -123607,6 +123567,17 @@
                           "parameters": [
                             "Voador",
                             "\"estado\""
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "Voador",
+                            "atordoa_livre",
+                            "=",
+                            "TimeFromStart() + Voador.dano_duracao + GlobalVariable(atordoa_espera)"
                           ]
                         }
                       ]
@@ -124072,6 +124043,10 @@
                 "    r.resolution = res;",
                 "    r.resize(jogo.getGameResolutionWidth(), jogo.getGameResolutionHeight());",
                 "  }",
+                "  // o GDevelop refaz a escala da cena (largura do buffer / largura do jogo) quando a resolução do jogo muda;",
+                "  // com o buffer reduzido isso daria resolucao_celular e encolheria a cena para o canto: a escala fica em 1",
+                "  const cena = runtimeScene.getRenderer().getPIXIContainer();",
+                "  if (r && res > 0 && (cena.scale.x !== 1 || cena.scale.y !== 1)) cena.scale.set(1, 1);",
                 "  // fps: máximo e mínimo do celular (abaixo do mínimo o jogo fica em câmera lenta)",
                 "  jogo.setMaximumFps(num(\"fps_max_celular\"));",
                 "  jogo._minFPS = num(\"fps_min_celular\");",
@@ -124882,6 +124857,17 @@
                         "iniciado",
                         "True",
                         ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "projetil",
+                        "eletro_alc",
+                        "=",
+                        "Arma.valocidade_bala * Arma.cooldown_base * pato.eletro_folga"
                       ]
                     }
                   ]
@@ -128166,6 +128152,17 @@
                         "True",
                         ""
                       ]
+                    },
+                    {
+                      "type": {
+                        "value": "BooleanObjectVariable"
+                      },
+                      "parameters": [
+                        "Inimigo",
+                        "invocada",
+                        "False",
+                        ""
+                      ]
                     }
                   ],
                   "actions": [
@@ -129579,6 +129576,16 @@
                         "=",
                         "projetil.serie"
                       ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "eletro_alc",
+                        "=",
+                        "projetil.eletro_alc"
+                      ]
                     }
                   ],
                   "events": [
@@ -129681,7 +129688,7 @@
                               "parameters": [
                                 "eletro_len",
                                 "<=",
-                                "pato.eletro_alcance"
+                                "max(pato.eletro_alcance, eletro_alc)"
                               ]
                             }
                           ],
@@ -132511,6 +132518,183 @@
                   "actions": [
                     {
                       "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "loja_lim",
+                        "=",
+                        "GlobalVariable(loja_nivel_fase.inicio)"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "loja_prox",
+                        "=",
+                        "\"Inferno\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "loja_trava",
+                        "=",
+                        "\"\""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BooleanVariable"
+                      },
+                      "parameters": [
+                        "fases_concluidas.Inferno",
+                        "True",
+                        ""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "loja_lim",
+                        "=",
+                        "max(loja_lim, GlobalVariable(loja_nivel_fase.Inferno))"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "loja_prox",
+                        "=",
+                        "\"Purgatorio\""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BooleanVariable"
+                      },
+                      "parameters": [
+                        "fases_concluidas.Purgatorio",
+                        "True",
+                        ""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "loja_lim",
+                        "=",
+                        "max(loja_lim, GlobalVariable(loja_nivel_fase.Purgatorio))"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "loja_prox",
+                        "=",
+                        "\"\""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "loja_bloq",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "loja_nivel",
+                        "<",
+                        "loja_max"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "loja_nivel",
+                        ">=",
+                        "loja_lim"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::CompareStrings"
+                      },
+                      "parameters": [
+                        "loja_prox",
+                        "!=",
+                        "\"\""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "loja_bloq",
+                        "=",
+                        "1"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "loja_trava",
+                        "=",
+                        "loja_prox"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [],
+                  "actions": [
+                    {
+                      "type": {
                         "value": "TextContainerCapability::TextContainerBehavior::SetValue"
                       },
                       "parameters": [
@@ -132726,6 +132910,16 @@
                         "loja_sel_bloq",
                         "=",
                         "loja_bloq"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "loja_sel_trava",
+                        "=",
+                        "loja_trava"
                       ]
                     }
                   ]
@@ -135286,6 +135480,16 @@
                       "parameters": [
                         "waypoints[CurrentSceneName()].ativo",
                         "False",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetBooleanVariable"
+                      },
+                      "parameters": [
+                        "fases_concluidas[CurrentSceneName()]",
+                        "True",
                         ""
                       ]
                     }
@@ -140296,11 +140500,10 @@
                 },
                 {
                   "type": {
-                    "value": "NumberObjectVariable"
+                    "value": "NumberVariable"
                   },
                   "parameters": [
-                    "pato",
-                    "moedas",
+                    "moedas_total",
                     ">",
                     "0"
                   ]
@@ -140315,28 +140518,16 @@
                     "diabinho",
                     "roubadas",
                     "=",
-                    "min(pato.moedas, diabinho.roubo_max)"
+                    "min(moedas_total, diabinho.roubo_moedas)"
                   ]
                 },
                 {
                   "type": {
-                    "value": "SetNumberObjectVariable"
+                    "value": "SetNumberVariable"
                   },
                   "parameters": [
-                    "pato",
-                    "moedas",
+                    "moedas_total",
                     "-",
-                    "diabinho.roubadas"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "diabinho",
-                    "qtd_moedas",
-                    "+",
                     "diabinho.roubadas"
                   ]
                 },
@@ -140413,6 +140604,135 @@
                   "parameters": [
                     "diabinho",
                     "\"estado\""
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::ForEach",
+              "object": "diabinho",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "BooleanObjectVariable"
+                  },
+                  "parameters": [
+                    "diabinho",
+                    "morto",
+                    "True",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "NumberObjectVariable"
+                  },
+                  "parameters": [
+                    "diabinho",
+                    "roubadas",
+                    ">",
+                    "0"
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "Create"
+                  },
+                  "parameters": [
+                    "",
+                    "moeda",
+                    "diabinho.CenterX()",
+                    "diabinho.CenterY()",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "ScalableCapability::ScalableBehavior::SetValue"
+                  },
+                  "parameters": [
+                    "moeda",
+                    "Scale",
+                    "=",
+                    "moeda.escala"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetXY"
+                  },
+                  "parameters": [
+                    "moeda",
+                    "=",
+                    "diabinho.CenterX() - moeda.Width() / 2",
+                    "=",
+                    "diabinho.CenterY() - moeda.Height() / 2"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetNumberObjectVariable"
+                  },
+                  "parameters": [
+                    "moeda",
+                    "vx",
+                    "=",
+                    "RandomInRange(-moeda.espalha_x, moeda.espalha_x)"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetNumberObjectVariable"
+                  },
+                  "parameters": [
+                    "moeda",
+                    "vy",
+                    "=",
+                    "RandomInRange(-moeda.lanca_max, -moeda.lanca_min)"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "ResetObjectTimer"
+                  },
+                  "parameters": [
+                    "moeda",
+                    "\"vida\""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetNumberObjectVariable"
+                  },
+                  "parameters": [
+                    "moeda",
+                    "valor",
+                    "=",
+                    "diabinho.roubadas"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetNumberObjectVariable"
+                  },
+                  "parameters": [
+                    "moeda",
+                    "mult",
+                    "=",
+                    "1"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetNumberObjectVariable"
+                  },
+                  "parameters": [
+                    "diabinho",
+                    "roubadas",
+                    "=",
+                    "0"
                   ]
                 }
               ]
@@ -155537,28 +155857,6 @@
                     },
                     {
                       "type": {
-                        "value": "SetBooleanObjectVariable"
-                      },
-                      "parameters": [
-                        "ofanim",
-                        "invulneravel",
-                        "False",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetBooleanObjectVariable"
-                      },
-                      "parameters": [
-                        "ofanim",
-                        "reflete",
-                        "False",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
                         "value": "AnimatableCapability::AnimatableBehavior::SetName"
                       },
                       "parameters": [
@@ -155658,28 +155956,6 @@
                         "ofanim",
                         "aberto",
                         "False",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetBooleanObjectVariable"
-                      },
-                      "parameters": [
-                        "ofanim",
-                        "invulneravel",
-                        "True",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetBooleanObjectVariable"
-                      },
-                      "parameters": [
-                        "ofanim",
-                        "reflete",
-                        "True",
                         ""
                       ]
                     },
@@ -156712,6 +156988,15 @@
                         "ferida_vista",
                         "=",
                         "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ResetObjectTimer"
+                      },
+                      "parameters": [
+                        "deus",
+                        "\"investida_tiro\""
                       ]
                     }
                   ]
@@ -162377,6 +162662,15 @@
                             "deus.som_volume",
                             "RandomFloatInRange(1 - deus.som_variacao, 1 + deus.som_variacao)"
                           ]
+                        },
+                        {
+                          "type": {
+                            "value": "ResetObjectTimer"
+                          },
+                          "parameters": [
+                            "deus",
+                            "\"investida_tiro\""
+                          ]
                         }
                       ]
                     }
@@ -162706,6 +163000,287 @@
                                 "cy",
                                 "=",
                                 "CameraCenterY(\"\", 0) + deus.oy"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "CompareObjectTimer"
+                          },
+                          "parameters": [
+                            "deus",
+                            "\"investida_tiro\"",
+                            ">",
+                            "deus.investida_tiro_intervalo"
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "ResetObjectTimer"
+                          },
+                          "parameters": [
+                            "deus",
+                            "\"investida_tiro\""
+                          ]
+                        }
+                      ],
+                      "events": [
+                        {
+                          "type": "BuiltinCommonInstructions::Standard",
+                          "conditions": [],
+                          "actions": [
+                            {
+                              "type": {
+                                "value": "Create"
+                              },
+                              "parameters": [
+                                "",
+                                "projetil_inimigo",
+                                "CameraCenterX(\"\", 0) + deus.ox",
+                                "CameraCenterY(\"\", 0) + deus.oy",
+                                "\"\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "ScalableCapability::ScalableBehavior::SetValue"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "Scale",
+                                "=",
+                                "deus.aneis_escala"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "AnimatableCapability::AnimatableBehavior::SetName"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "Animation",
+                                "=",
+                                "\"luz\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetXY"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "=",
+                                "CameraCenterX(\"\", 0) + deus.ox - projetil_inimigo.Width() / 2",
+                                "=",
+                                "CameraCenterY(\"\", 0) + deus.oy - projetil_inimigo.Height() / 2"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "AddForceAL"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "ToDeg(deus.investida_a) + 90",
+                                "deus.investida_tiro_vel",
+                                "1"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetAngle"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "=",
+                                "ToDeg(deus.investida_a) + 90"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetNumberObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "dano",
+                                "=",
+                                "deus.investida_tiro_dano"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetStringObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "origem",
+                                "=",
+                                "\"deus\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetStringObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "tipo",
+                                "=",
+                                "\"luz\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "ResetObjectTimer"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "\"vida\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetNumberObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "ttl",
+                                "=",
+                                "deus.investida_tiro_ttl"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "BuiltinCommonInstructions::Standard",
+                          "conditions": [],
+                          "actions": [
+                            {
+                              "type": {
+                                "value": "Create"
+                              },
+                              "parameters": [
+                                "",
+                                "projetil_inimigo",
+                                "CameraCenterX(\"\", 0) + deus.ox",
+                                "CameraCenterY(\"\", 0) + deus.oy",
+                                "\"\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "ScalableCapability::ScalableBehavior::SetValue"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "Scale",
+                                "=",
+                                "deus.aneis_escala"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "AnimatableCapability::AnimatableBehavior::SetName"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "Animation",
+                                "=",
+                                "\"luz\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetXY"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "=",
+                                "CameraCenterX(\"\", 0) + deus.ox - projetil_inimigo.Width() / 2",
+                                "=",
+                                "CameraCenterY(\"\", 0) + deus.oy - projetil_inimigo.Height() / 2"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "AddForceAL"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "ToDeg(deus.investida_a) - 90",
+                                "deus.investida_tiro_vel",
+                                "1"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetAngle"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "=",
+                                "ToDeg(deus.investida_a) - 90"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetNumberObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "dano",
+                                "=",
+                                "deus.investida_tiro_dano"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetStringObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "origem",
+                                "=",
+                                "\"deus\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetStringObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "tipo",
+                                "=",
+                                "\"luz\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "ResetObjectTimer"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "\"vida\""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetNumberObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "ttl",
+                                "=",
+                                "deus.investida_tiro_ttl"
                               ]
                             }
                           ]
@@ -164927,64 +165502,6 @@
                             "ultimo_agressor",
                             "=",
                             "\"deus\""
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": "BuiltinCommonInstructions::ForEach",
-                      "object": "canalizador",
-                      "conditions": [
-                        {
-                          "type": {
-                            "value": "BooleanObjectVariable"
-                          },
-                          "parameters": [
-                            "canalizador",
-                            "morto",
-                            "False",
-                            ""
-                          ]
-                        }
-                      ],
-                      "actions": [],
-                      "events": [
-                        {
-                          "type": "BuiltinCommonInstructions::Standard",
-                          "conditions": [
-                            {
-                              "type": {
-                                "value": "BuiltinCommonInstructions::CompareNumbers"
-                              },
-                              "parameters": [
-                                "(canalizador.CenterX() - deus.cx) * cos(ToRad(deus.juizo_ang)) + (canalizador.CenterY() - deus.cy) * sin(ToRad(deus.juizo_ang))",
-                                ">",
-                                "0"
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "BuiltinCommonInstructions::CompareNumbers"
-                              },
-                              "parameters": [
-                                "abs((canalizador.CenterY() - deus.cy) * cos(ToRad(deus.juizo_ang)) - (canalizador.CenterX() - deus.cx) * sin(ToRad(deus.juizo_ang)))",
-                                "<",
-                                "deus.juizo_largura / 2 + deus.juizo_folga"
-                              ]
-                            }
-                          ],
-                          "actions": [
-                            {
-                              "type": {
-                                "value": "SetNumberObjectVariable"
-                              },
-                              "parameters": [
-                                "canalizador",
-                                "vida",
-                                "=",
-                                "0"
-                              ]
-                            }
                           ]
                         }
                       ]
@@ -171403,78 +171920,6 @@
                       },
                       "parameters": [
                         "deus_feridas"
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "parameters": []
-            },
-            {
-              "colorB": 228,
-              "colorG": 176,
-              "colorR": 74,
-              "creationTime": 0,
-              "name": "Teste: C tira vida",
-              "source": "",
-              "type": "BuiltinCommonInstructions::Group",
-              "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "KeyFromTextJustPressed"
-                      },
-                      "parameters": [
-                        "",
-                        "\"c\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SceneInstancesCount"
-                      },
-                      "parameters": [
-                        "",
-                        "deus",
-                        ">",
-                        "0"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "BooleanObjectVariable"
-                      },
-                      "parameters": [
-                        "deus",
-                        "teste_c",
-                        "True",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "BooleanObjectVariable"
-                      },
-                      "parameters": [
-                        "deus",
-                        "morto",
-                        "False",
-                        ""
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "deus",
-                        "vida",
-                        "-",
-                        "deus.max_vida * deus.teste_c_corte"
                       ]
                     }
                   ]
@@ -188930,732 +189375,6 @@
               "actions": [
                 {
                   "type": {
-                    "value": "Create"
-                  },
-                  "parameters": [
-                    "",
-                    "ui_txt",
-                    "0",
-                    "0",
-                    "\"HUD\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "card",
-                    "=",
-                    "\"lpato\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "linha",
-                    "=",
-                    "5"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dx",
-                    "=",
-                    "GlobalVariable(ui_m_pad)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dir",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dy",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "campo",
-                    "=",
-                    "\"rot\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "ChangePlan"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_z) + 2"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Hide"
-                  },
-                  "parameters": [
-                    "ui_txt"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "TextObject::Text::SetFontSize"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_tam_rot)"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "DepartScene"
-                  },
-                  "parameters": [
-                    ""
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "Create"
-                  },
-                  "parameters": [
-                    "",
-                    "ui_txt",
-                    "0",
-                    "0",
-                    "\"HUD\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "card",
-                    "=",
-                    "\"lpato\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "linha",
-                    "=",
-                    "5"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dx",
-                    "=",
-                    "GlobalVariable(ui_m_col_val)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dir",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dy",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "campo",
-                    "=",
-                    "\"val\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "ChangePlan"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_z) + 2"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Hide"
-                  },
-                  "parameters": [
-                    "ui_txt"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "TextObject::Text::SetFontSize"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_tam_val)"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "DepartScene"
-                  },
-                  "parameters": [
-                    ""
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "Create"
-                  },
-                  "parameters": [
-                    "",
-                    "ui_txt",
-                    "0",
-                    "0",
-                    "\"HUD\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "card",
-                    "=",
-                    "\"lpato\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "linha",
-                    "=",
-                    "5"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dx",
-                    "=",
-                    "GlobalVariable(ui_m_col_delta)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dir",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dy",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "campo",
-                    "=",
-                    "\"delta\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "ChangePlan"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_z) + 2"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Hide"
-                  },
-                  "parameters": [
-                    "ui_txt"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "TextObject::Text::SetFontSize"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_tam_delta)"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "DepartScene"
-                  },
-                  "parameters": [
-                    ""
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "Create"
-                  },
-                  "parameters": [
-                    "",
-                    "ui_txt",
-                    "0",
-                    "0",
-                    "\"HUD\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "card",
-                    "=",
-                    "\"lpato\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "linha",
-                    "=",
-                    "6"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dx",
-                    "=",
-                    "GlobalVariable(ui_m_pad)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dir",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dy",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "campo",
-                    "=",
-                    "\"rot\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "ChangePlan"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_z) + 2"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Hide"
-                  },
-                  "parameters": [
-                    "ui_txt"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "TextObject::Text::SetFontSize"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_tam_rot)"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "DepartScene"
-                  },
-                  "parameters": [
-                    ""
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "Create"
-                  },
-                  "parameters": [
-                    "",
-                    "ui_txt",
-                    "0",
-                    "0",
-                    "\"HUD\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "card",
-                    "=",
-                    "\"lpato\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "linha",
-                    "=",
-                    "6"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dx",
-                    "=",
-                    "GlobalVariable(ui_m_col_val)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dir",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dy",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "campo",
-                    "=",
-                    "\"val\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "ChangePlan"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_z) + 2"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Hide"
-                  },
-                  "parameters": [
-                    "ui_txt"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "TextObject::Text::SetFontSize"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_tam_val)"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "DepartScene"
-                  },
-                  "parameters": [
-                    ""
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "Create"
-                  },
-                  "parameters": [
-                    "",
-                    "ui_txt",
-                    "0",
-                    "0",
-                    "\"HUD\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "card",
-                    "=",
-                    "\"lpato\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "linha",
-                    "=",
-                    "6"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dx",
-                    "=",
-                    "GlobalVariable(ui_m_col_delta)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dir",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "dy",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringObjectVariable"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "campo",
-                    "=",
-                    "\"delta\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "ChangePlan"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_z) + 2"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Hide"
-                  },
-                  "parameters": [
-                    "ui_txt"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "TextObject::Text::SetFontSize"
-                  },
-                  "parameters": [
-                    "ui_txt",
-                    "=",
-                    "GlobalVariable(ui_tam_delta)"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "DepartScene"
-                  },
-                  "parameters": [
-                    ""
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
                     "value": "SetNumberVariable"
                   },
                   "parameters": [
@@ -190926,7 +190645,7 @@
                   "parameters": [
                     "stats_nivel.recarga",
                     "=",
-                    "GlobalVariable(upgrades.recarga)"
+                    "GlobalVariable(upgrades.cadencia)"
                   ]
                 },
                 {
@@ -190982,6 +190701,16 @@
                     "loja_sel_nivel",
                     "<",
                     "loja_sel_max"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "NumberVariable"
+                  },
+                  "parameters": [
+                    "loja_sel_bloq",
+                    "=",
+                    "0"
                   ]
                 }
               ],
@@ -191095,7 +190824,7 @@
                   "parameters": [
                     "stats_arma[Arma.ObjectName()].atual.recarga",
                     "=",
-                    "Arma.recarga_base * pow(pato.upg_recarga, GlobalVariable(upgrades.recarga))"
+                    "Arma.recarga_base * pow(pato.upg_recarga, GlobalVariable(upgrades.cadencia))"
                   ]
                 },
                 {
@@ -191155,7 +190884,7 @@
                   "parameters": [
                     "stats_arma[Arma.ObjectName()].novo.recarga",
                     "=",
-                    "Arma.recarga_base * pow(pato.upg_recarga, GlobalVariable(stats_nivel.recarga))"
+                    "Arma.recarga_base * pow(pato.upg_recarga, GlobalVariable(stats_nivel.cadencia))"
                   ]
                 },
                 {
@@ -191557,7 +191286,7 @@
                   "parameters": [
                     "ui_card.lpato.linhas",
                     "=",
-                    "7"
+                    "5"
                   ]
                 },
                 {
@@ -191888,6 +191617,63 @@
                     "ui_lin.rodape.l0.acao_cor",
                     "=",
                     "GlobalVariableString(ui_cor_ouro)"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "BooleanVariable"
+                  },
+                  "parameters": [
+                    "loja_aberta",
+                    "True",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "BuiltinCommonInstructions::CompareStrings"
+                  },
+                  "parameters": [
+                    "loja_sel_trava",
+                    "!=",
+                    "\"\""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetStringVariable"
+                  },
+                  "parameters": [
+                    "ui_lin.rodape.l0.desc",
+                    "=",
+                    "\"TERMINE O \" + GlobalVariableString(placar_niveis[loja_sel_trava].nome) + \" PARA O NIVEL \" + ToString(loja_sel_nivel + 1)"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetStringVariable"
+                  },
+                  "parameters": [
+                    "ui_lin.rodape.l0.desc_cor",
+                    "=",
+                    "GlobalVariableString(ui_cor_vermelho)"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetStringVariable"
+                  },
+                  "parameters": [
+                    "ui_lin.rodape.l0.acao_cor",
+                    "=",
+                    "GlobalVariableString(ui_cor_dim)"
                   ]
                 }
               ]
@@ -194988,7 +194774,7 @@
                   "parameters": [
                     "ui_lin.lpato.l2.a",
                     "=",
-                    "round(GlobalVariable(stats_pato.atual.pulos))"
+                    "round(GlobalVariable(stats_pato.atual.ricochete))"
                   ]
                 },
                 {
@@ -194998,7 +194784,7 @@
                   "parameters": [
                     "ui_lin.lpato.l2.b",
                     "=",
-                    "round(GlobalVariable(stats_pato.novo.pulos))"
+                    "round(GlobalVariable(stats_pato.novo.ricochete))"
                   ]
                 },
                 {
@@ -195008,7 +194794,7 @@
                   "parameters": [
                     "ui_lin.lpato.l2.rot",
                     "=",
-                    "\"PULOS NO AR\""
+                    "\"RICOCHETE\""
                   ]
                 },
                 {
@@ -195108,9 +194894,9 @@
                         "value": "BuiltinCommonInstructions::CompareNumbers"
                       },
                       "parameters": [
-                        "GlobalVariable(upgrades.pulo)",
+                        "GlobalVariable(upgrades.ricochete)",
                         ">=",
-                        "GlobalVariable(ui_upg_max.pulo)"
+                        "GlobalVariable(ui_upg_max.ricochete)"
                       ]
                     }
                   ],
@@ -195197,7 +194983,7 @@
                   "parameters": [
                     "ui_lin.lpato.l3.a",
                     "=",
-                    "round(GlobalVariable(stats_pato.atual.ricochete))"
+                    "round(GlobalVariable(stats_pato.atual.perfuracao))"
                   ]
                 },
                 {
@@ -195207,7 +194993,7 @@
                   "parameters": [
                     "ui_lin.lpato.l3.b",
                     "=",
-                    "round(GlobalVariable(stats_pato.novo.ricochete))"
+                    "round(GlobalVariable(stats_pato.novo.perfuracao))"
                   ]
                 },
                 {
@@ -195217,7 +195003,7 @@
                   "parameters": [
                     "ui_lin.lpato.l3.rot",
                     "=",
-                    "\"RICOCHETE\""
+                    "\"PERFURACAO\""
                   ]
                 },
                 {
@@ -195317,9 +195103,9 @@
                         "value": "BuiltinCommonInstructions::CompareNumbers"
                       },
                       "parameters": [
-                        "GlobalVariable(upgrades.ricochete)",
+                        "GlobalVariable(upgrades.perfuracao)",
                         ">=",
-                        "GlobalVariable(ui_upg_max.ricochete)"
+                        "GlobalVariable(ui_upg_max.perfuracao)"
                       ]
                     }
                   ],
@@ -195406,7 +195192,7 @@
                   "parameters": [
                     "ui_lin.lpato.l4.a",
                     "=",
-                    "round(GlobalVariable(stats_pato.atual.perfuracao))"
+                    "round(GlobalVariable(stats_pato.atual.eletricidade))"
                   ]
                 },
                 {
@@ -195416,7 +195202,7 @@
                   "parameters": [
                     "ui_lin.lpato.l4.b",
                     "=",
-                    "round(GlobalVariable(stats_pato.novo.perfuracao))"
+                    "round(GlobalVariable(stats_pato.novo.eletricidade))"
                   ]
                 },
                 {
@@ -195426,7 +195212,7 @@
                   "parameters": [
                     "ui_lin.lpato.l4.rot",
                     "=",
-                    "\"PERFURACAO\""
+                    "\"ELETRICIDADE\""
                   ]
                 },
                 {
@@ -195526,9 +195312,9 @@
                         "value": "BuiltinCommonInstructions::CompareNumbers"
                       },
                       "parameters": [
-                        "GlobalVariable(upgrades.perfuracao)",
+                        "GlobalVariable(upgrades.eletricidade)",
                         ">=",
-                        "GlobalVariable(ui_upg_max.perfuracao)"
+                        "GlobalVariable(ui_upg_max.eletricidade)"
                       ]
                     }
                   ],
@@ -195596,434 +195382,6 @@
                       },
                       "parameters": [
                         "ui_lin.lpato.l4.delta_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_verde)"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [],
-              "actions": [
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l5.a",
-                    "=",
-                    "round(GlobalVariable(stats_pato.atual.eletricidade))"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l5.b",
-                    "=",
-                    "round(GlobalVariable(stats_pato.novo.eletricidade))"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l5.rot",
-                    "=",
-                    "\"ELETRICIDADE\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l5.rot_cor",
-                    "=",
-                    "GlobalVariableString(ui_cor_rotulo)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l5.val",
-                    "=",
-                    "ToString(GlobalVariable(ui_lin.lpato.l5.b))"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l5.val_cor",
-                    "=",
-                    "GlobalVariableString(ui_cor_texto)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l5.delta",
-                    "=",
-                    "\"\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l5.delta_cor",
-                    "=",
-                    "GlobalVariableString(ui_cor_ouro)"
-                  ]
-                }
-              ],
-              "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::CompareNumbers"
-                      },
-                      "parameters": [
-                        "GlobalVariable(ui_lin.lpato.l5.b)",
-                        "<=",
-                        "0"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l5.rot_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_dim)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l5.val_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_dim)"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::CompareNumbers"
-                      },
-                      "parameters": [
-                        "GlobalVariable(upgrades.eletricidade)",
-                        ">=",
-                        "GlobalVariable(ui_upg_max.eletricidade)"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l5.delta",
-                        "=",
-                        "\"MAX\""
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::CompareNumbers"
-                      },
-                      "parameters": [
-                        "GlobalVariable(ui_lin.lpato.l5.b)",
-                        ">",
-                        "GlobalVariable(ui_lin.lpato.l5.a)"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l5.val_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_verde)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l5.rot_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_texto)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l5.delta",
-                        "=",
-                        "\"+\" + ToString(GlobalVariable(ui_lin.lpato.l5.b) - GlobalVariable(ui_lin.lpato.l5.a))"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l5.delta_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_verde)"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [],
-              "actions": [
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l6.a",
-                    "=",
-                    "round(GlobalVariable(stats_pato.atual.laser))"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l6.b",
-                    "=",
-                    "round(GlobalVariable(stats_pato.novo.laser))"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l6.rot",
-                    "=",
-                    "\"LASER\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l6.rot_cor",
-                    "=",
-                    "GlobalVariableString(ui_cor_rotulo)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l6.val",
-                    "=",
-                    "\"SIM\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l6.val_cor",
-                    "=",
-                    "GlobalVariableString(ui_cor_texto)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l6.delta",
-                    "=",
-                    "\"\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ui_lin.lpato.l6.delta_cor",
-                    "=",
-                    "GlobalVariableString(ui_cor_ouro)"
-                  ]
-                }
-              ],
-              "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::CompareNumbers"
-                      },
-                      "parameters": [
-                        "GlobalVariable(ui_lin.lpato.l6.b)",
-                        "<=",
-                        "0"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l6.rot_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_dim)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l6.val_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_dim)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l6.val",
-                        "=",
-                        "\"--\""
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::CompareNumbers"
-                      },
-                      "parameters": [
-                        "GlobalVariable(upgrades.laser)",
-                        ">=",
-                        "GlobalVariable(ui_upg_max.laser)"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l6.delta",
-                        "=",
-                        "\"MAX\""
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::CompareNumbers"
-                      },
-                      "parameters": [
-                        "GlobalVariable(ui_lin.lpato.l6.b)",
-                        ">",
-                        "GlobalVariable(ui_lin.lpato.l6.a)"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l6.val_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_verde)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l6.rot_cor",
-                        "=",
-                        "GlobalVariableString(ui_cor_texto)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l6.delta",
-                        "=",
-                        "\"\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetStringVariable"
-                      },
-                      "parameters": [
-                        "ui_lin.lpato.l6.delta_cor",
                         "=",
                         "GlobalVariableString(ui_cor_verde)"
                       ]
