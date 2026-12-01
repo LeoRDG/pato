@@ -104550,6 +104550,12 @@
           "persistentUuid": "49498d62-51b5-43be-8544-9aed3d0374f2",
           "type": "number",
           "value": 80
+        },
+        {
+          "name": "vento_fluxo",
+          "persistentUuid": "f2ec1441-4d8f-555c-b763-2964be95dbe0",
+          "type": "number",
+          "value": 60
         }
       ],
       "instances": [
@@ -108789,6 +108795,44 @@
                     "CameraCenterX(\"\", 0)",
                     "=",
                     "CameraCenterY(\"\", 0)"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "BooleanVariable"
+                  },
+                  "parameters": [
+                    "luta",
+                    "True",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SceneInstancesCount"
+                  },
+                  "parameters": [
+                    "",
+                    "bg_espaco",
+                    ">",
+                    "0"
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "ParticleSystem::SetFlow"
+                  },
+                  "parameters": [
+                    "vento_subida",
+                    "=",
+                    "vento_fluxo * (1 - bg_espaco.Opacity() / bg_espaco.opacidade_max)"
                   ]
                 }
               ]
