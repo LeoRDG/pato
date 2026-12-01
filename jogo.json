@@ -75949,6 +75949,48 @@
           "persistentUuid": "a3edf410-156e-5594-893d-25b20f970e88",
           "type": "number",
           "value": 0.6
+        },
+        {
+          "name": "juizo_buraco_viagem",
+          "persistentUuid": "d858bcd1-5033-59ab-a4f3-81d4c9cf69ff",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "juizo_buraco_tam_ini",
+          "persistentUuid": "1fb4c56c-cac5-5107-a89b-b38c205ef65f",
+          "type": "number",
+          "value": 0.15
+        },
+        {
+          "name": "juizo_buraco_viagem_vis",
+          "persistentUuid": "4cfabd49-4239-5ee5-af54-96c377029aae",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "juizo_negro_t",
+          "persistentUuid": "bc9ef546-4d28-5a2c-aeb4-70aa741787e5",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "juizo_negro_e",
+          "persistentUuid": "2f829e12-d0ea-5f51-a441-0cf0db1269a7",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "juizo_negro_ox",
+          "persistentUuid": "c4228a3d-3005-5fd6-a005-ee78cb396695",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "juizo_negro_oy",
+          "persistentUuid": "c2c6aa7e-8b8e-5292-80cf-de1a1223ae79",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -167069,6 +167111,28 @@
                         "deus.som_volume",
                         "RandomFloatInRange(1 - deus.som_variacao, 1 + deus.som_variacao)"
                       ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "deus",
+                        "juizo_negro_t",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "deus",
+                        "juizo_negro_e",
+                        "=",
+                        "0"
+                      ]
                     }
                   ]
                 },
@@ -167983,6 +168047,79 @@
                       },
                       "parameters": [
                         "deus",
+                        "juizo_negro_t",
+                        "=",
+                        "min(1, deus.juizo_negro_t + TimeDelta() / deus.juizo_buraco_viagem)"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "deus",
+                        "juizo_negro_e",
+                        "=",
+                        "deus.juizo_negro_t * deus.juizo_negro_t * (3 - 2 * deus.juizo_negro_t)"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "deus",
+                        "juizo_negro_ox",
+                        "=",
+                        "(deus.cx - CameraCenterX(\"\", 0)) + (deus.juizo_negro_dx - (deus.cx - CameraCenterX(\"\", 0))) * deus.juizo_negro_e"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "deus",
+                        "juizo_negro_oy",
+                        "=",
+                        "(deus.cy - CameraCenterY(\"\", 0)) + (deus.juizo_negro_dy - (deus.cy - CameraCenterY(\"\", 0))) * deus.juizo_negro_e"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BooleanObjectVariable"
+                      },
+                      "parameters": [
+                        "deus",
+                        "juizo_ativo",
+                        "True",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "BooleanObjectVariable"
+                      },
+                      "parameters": [
+                        "deus",
+                        "morto",
+                        "False",
+                        ""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "deus",
                         "juizo_flare",
                         "=",
                         "0"
@@ -168047,6 +168184,23 @@
                       "actions": [
                         {
                           "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "juizo_negro_k",
+                            "=",
+                            "max(deus.juizo_negro_k, (1 - deus.juizo_negro_e) * deus.juizo_buraco_viagem_vis)"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [],
+                      "actions": [
+                        {
+                          "type": {
                             "value": "PrimitiveDrawing::FillColor"
                           },
                           "parameters": [
@@ -168099,9 +168253,9 @@
                           },
                           "parameters": [
                             "juizo_negro",
-                            "CameraCenterX(\"\", 0) + deus.juizo_negro_dx",
-                            "CameraCenterY(\"\", 0) + deus.juizo_negro_dy",
-                            "deus.juizo_buraco_raio"
+                            "CameraCenterX(\"\", 0) + deus.juizo_negro_ox",
+                            "CameraCenterY(\"\", 0) + deus.juizo_negro_oy",
+                            "deus.juizo_buraco_raio * (deus.juizo_buraco_tam_ini + (1 - deus.juizo_buraco_tam_ini) * deus.juizo_negro_e)"
                           ]
                         },
                         {
@@ -168113,7 +168267,7 @@
                             "\"Fundo\"",
                             "\"Lente negra\"",
                             "\"centerX\"",
-                            "(CameraWidth(\"\", 0) / 2 + deus.juizo_negro_dx) / CameraWidth(\"\", 0)"
+                            "(CameraWidth(\"\", 0) / 2 + deus.juizo_negro_ox) / CameraWidth(\"\", 0)"
                           ]
                         },
                         {
@@ -168125,7 +168279,7 @@
                             "\"Estrelas\"",
                             "\"Lente negra\"",
                             "\"centerX\"",
-                            "(CameraWidth(\"\", 0) / 2 + deus.juizo_negro_dx) / CameraWidth(\"\", 0)"
+                            "(CameraWidth(\"\", 0) / 2 + deus.juizo_negro_ox) / CameraWidth(\"\", 0)"
                           ]
                         },
                         {
@@ -168137,7 +168291,7 @@
                             "\"Fundo\"",
                             "\"Lente negra\"",
                             "\"centerY\"",
-                            "(CameraHeight(\"\", 0) / 2 + deus.juizo_negro_dy) / CameraHeight(\"\", 0)"
+                            "(CameraHeight(\"\", 0) / 2 + deus.juizo_negro_oy) / CameraHeight(\"\", 0)"
                           ]
                         },
                         {
@@ -168149,7 +168303,7 @@
                             "\"Estrelas\"",
                             "\"Lente negra\"",
                             "\"centerY\"",
-                            "(CameraHeight(\"\", 0) / 2 + deus.juizo_negro_dy) / CameraHeight(\"\", 0)"
+                            "(CameraHeight(\"\", 0) / 2 + deus.juizo_negro_oy) / CameraHeight(\"\", 0)"
                           ]
                         },
                         {
@@ -168161,7 +168315,7 @@
                             "\"Fundo\"",
                             "\"Lente negra\"",
                             "\"radius\"",
-                            "deus.juizo_lente_raio"
+                            "deus.juizo_lente_raio * (deus.juizo_buraco_tam_ini + (1 - deus.juizo_buraco_tam_ini) * deus.juizo_negro_e)"
                           ]
                         },
                         {
@@ -168173,7 +168327,7 @@
                             "\"Estrelas\"",
                             "\"Lente negra\"",
                             "\"radius\"",
-                            "deus.juizo_lente_raio"
+                            "deus.juizo_lente_raio * (deus.juizo_buraco_tam_ini + (1 - deus.juizo_buraco_tam_ini) * deus.juizo_negro_e)"
                           ]
                         },
                         {
@@ -168185,7 +168339,7 @@
                             "\"Fundo\"",
                             "\"Lente negra\"",
                             "\"strength\"",
-                            "deus.juizo_lente_negra"
+                            "deus.juizo_lente_negra * deus.juizo_negro_e"
                           ]
                         },
                         {
@@ -168208,7 +168362,7 @@
                             "\"Estrelas\"",
                             "\"Lente negra\"",
                             "\"strength\"",
-                            "deus.juizo_lente_negra"
+                            "deus.juizo_lente_negra * deus.juizo_negro_e"
                           ]
                         },
                         {

@@ -149,9 +149,9 @@ class JuizoFeixe(unittest.TestCase):
                 self.assertEqual(ef[nome]['doubleParameters']['strength'], 0, 'desligada fora do Juízo')
         t = tx(self.j)
         for camada in ('\\"Fundo\\"',):
-            for nome, forca in (('Lente negra', 'deus.juizo_lente_negra'),):
+            for nome, forca in (('Lente negra', 'deus.juizo_lente_negra * deus.juizo_negro_e'),):  # cresce com o buraco desde a t256
                 self.assertIn(f'"SetLayerEffectParameter"}}, "parameters": ["", "{camada}", "\\"{nome}\\"", "\\"strength\\"", "{forca}"', t)
-        self.assertIn('(CameraWidth(\\"\\", 0) / 2 + deus.juizo_negro_dx) / CameraWidth(\\"\\", 0)', t)
+        self.assertIn('(CameraWidth(\\"\\", 0) / 2 + deus.juizo_negro_ox) / CameraWidth(\\"\\", 0)', t)
         self.assertGreater(self.v['juizo_lente_negra'], 0)
         # o branco é luz: Glow e bloom, como o feixe
         self.assertEqual({e['effectType'] for e in self.o['juizo_buracos']['effects']}, {'Glow', 'AdvancedBloom'})
