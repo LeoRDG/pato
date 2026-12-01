@@ -1,0 +1,59 @@
+"""Buraco branco com miolo liso e brilho largo, surgindo no lugar com um estouro e acendendo a cena
+(tools/t257_buraco_branco_brilho.py, tools/t258_buraco_branco_luz.py)."""
+import json, os, sys, unittest
+import numpy as np
+from PIL import Image
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(RAIZ, 'tools'))
+import gd_mig as m
+
+
+def tx(e):
+    return json.dumps(e, ensure_ascii=False)
+
+
+class BuracoBrancoBrilho(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.d = json.load(open(os.path.join(RAIZ, 'jogo.json'), encoding='utf-8'))
+        cls.deus = m.acha(m.folha(cls.d, 'InimigosParaiso')['events'], 'Deus')['events']
+        cls.j = m.acha(cls.deus, 'Juízo: o feixe')
+        cls.v = {x['name']: x['value'] for x in m.objeto(cls.d, 'deus')['variables']}
+
+    def test_arte(self):
+        a = np.array(Image.open(os.path.join(RAIZ, 'assets/paraiso/deus/buraco_branco.png')).convert('RGBA'))[:, :, 3].astype(int)
+        c, r = a.shape[0] // 2, self.v['juizo_branco_luz_miolo']
+        self.assertEqual(a[c, c], 255)
+        self.assertEqual(a[c, c + r - 3], 255, 'miolo liso')
+        self.assertTrue(20 < a[c, c + int(r * 1.4)] < 200, 'brilho em volta')
+        self.assertEqual(a[c, 1], 0, 'some na borda')
+        self.assertGreater(len(np.unique(a)), 50, 'degradê liso')
+
+    def test_objeto_e_ciclo(self):
+        self.assertIsNotNone(m.objeto(self.d, 'juizo_branco_luz'))
+        t = tx(self.deus)
+        self.assertEqual(t.count('"Delete"}, "parameters": ["juizo_branco_luz"'),
+                         t.count('"Delete"}, "parameters": ["juizo_buracos"'))
+        self.assertIn('"Create"}, "parameters": ["", "juizo_branco_luz"', tx(self.j))
+
+    def test_surge_com_estouro_no_lugar(self):
+        t = tx(self.j)
+        self.assertIn('deus.juizo_branco_u + sin(ToRad(180 * deus.juizo_branco_u)) * deus.juizo_branco_surge_k', t)
+        self.assertIn('deus.juizo_buraco_raio * (1 + deus.juizo_flare) * deus.juizo_branco_s', t)
+        self.assertIn('CameraCenterX(\\"\\", 0) + deus.juizo_branco_dx - juizo_branco_luz.Width() / 2', t)
+        self.assertNotIn('juizo_branco_ox', t, 'o branco não é puxado')
+
+
+    def test_luz_acende_o_branco(self):
+        """a camada Luz deixava o branco lilás; uma luz no centro do buraco o acende (t258)."""
+        self.assertEqual(m.objeto(self.d, 'luz_buraco_branco')['type'], 'Lighting::LightObject')
+        t = tx(self.j)
+        self.assertIn('"Create"}, "parameters": ["", "luz_buraco_branco", "CameraCenterX(\\"\\", 0) + deus.juizo_branco_dx"', t)
+        self.assertIn('deus.juizo_buraco_raio * deus.juizo_branco_s * deus.juizo_branco_luz_raio_k', t)
+        d = tx(self.deus)
+        self.assertEqual(d.count('"Delete"}, "parameters": ["luz_buraco_branco"'),
+                         d.count('"Delete"}, "parameters": ["juizo_branco_luz"'))
+
+if __name__ == '__main__':
+    unittest.main()

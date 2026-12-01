@@ -12098,6 +12098,14 @@
         "name": "frogger_death_07.png",
         "smoothed": false,
         "userAdded": true
+      },
+      {
+        "file": "assets/paraiso/deus/buraco_branco.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/paraiso/deus/buraco_branco.png",
+        "smoothed": false,
+        "userAdded": true
       }
     ]
   },
@@ -75991,6 +75999,66 @@
           "persistentUuid": "c2c6aa7e-8b8e-5292-80cf-de1a1223ae79",
           "type": "number",
           "value": 0
+        },
+        {
+          "name": "juizo_branco_surge_t",
+          "persistentUuid": "a61d0234-b1a0-5121-98bc-1c7492575401",
+          "type": "number",
+          "value": 0.35
+        },
+        {
+          "name": "juizo_branco_surge_k",
+          "persistentUuid": "b83b611c-fd7b-5667-99c4-e95d82a222f9",
+          "type": "number",
+          "value": 0.45
+        },
+        {
+          "name": "juizo_branco_u",
+          "persistentUuid": "bd118dcb-f807-5eed-bd93-5a7b9db0d24a",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "juizo_branco_s",
+          "persistentUuid": "761d3e2b-38b1-5c8f-ae2e-46733f4a087c",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "juizo_branco_halo_op",
+          "persistentUuid": "6adaf831-2da5-5675-b5d2-44a1682c0a13",
+          "type": "number",
+          "value": 235
+        },
+        {
+          "name": "juizo_branco_halo_escala",
+          "persistentUuid": "a04f9a43-b9b6-596f-8cb6-7b6b95a335d5",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "juizo_branco_luz_miolo",
+          "persistentUuid": "a6304512-38cd-5945-843a-2452243fa26e",
+          "type": "number",
+          "value": 64
+        },
+        {
+          "name": "juizo_branco_luz_dz",
+          "persistentUuid": "8ddc0f48-9334-5928-adba-58ce1cfe0628",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "juizo_branco_luz_raio_k",
+          "persistentUuid": "e514bb9f-5bff-5ce4-a76e-9174d458f46f",
+          "type": "number",
+          "value": 3.5
+        },
+        {
+          "name": "juizo_branco_luz_cor",
+          "persistentUuid": "c0fba38e-9f1f-5552-9258-7e2fb5de87ca",
+          "type": "string",
+          "value": "255;255;255"
         }
       ],
       "effects": [
@@ -84577,6 +84645,63 @@
         "lineHeight": 0,
         "color": "255;255;255"
       }
+    },
+    {
+      "adaptCollisionMaskAutomatically": false,
+      "assetStoreId": "",
+      "name": "juizo_branco_luz",
+      "persistentUuid": "787d5c30-0c1b-5d11-abb3-ae055969d5f0",
+      "type": "Sprite",
+      "updateIfNotVisible": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "animations": [
+        {
+          "name": "luz",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 1,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/paraiso/deus/buraco_branco.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "assetStoreId": "",
+      "name": "luz_buraco_branco",
+      "persistentUuid": "dcee321f-d7cb-51e5-9963-59a0675195e1",
+      "type": "Lighting::LightObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "radius": 0,
+        "color": "255;255;255",
+        "texture": "",
+        "debugMode": false
+      }
     }
   ],
   "objectsFolderStructure": {
@@ -84901,6 +85026,12 @@
               },
               {
                 "objectName": "deus_feridas"
+              },
+              {
+                "objectName": "juizo_branco_luz"
+              },
+              {
+                "objectName": "luz_buraco_branco"
               }
             ]
           }
@@ -161539,6 +161670,24 @@
                         "value": "Delete"
                       },
                       "parameters": [
+                        "juizo_branco_luz",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Delete"
+                      },
+                      "parameters": [
+                        "luz_buraco_branco",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Delete"
+                      },
+                      "parameters": [
                         "juizo_negro",
                         ""
                       ]
@@ -167133,6 +167282,82 @@
                         "=",
                         "0"
                       ]
+                    },
+                    {
+                      "type": {
+                        "value": "Create"
+                      },
+                      "parameters": [
+                        "",
+                        "juizo_branco_luz",
+                        "0",
+                        "0",
+                        "\"\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ChangePlan"
+                      },
+                      "parameters": [
+                        "juizo_branco_luz",
+                        "=",
+                        "deus.feixe_z - deus.juizo_branco_luz_dz"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "OpacityCapability::OpacityBehavior::SetValue"
+                      },
+                      "parameters": [
+                        "juizo_branco_luz",
+                        "Opacity",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "deus",
+                        "juizo_branco_u",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "deus",
+                        "juizo_branco_s",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Create"
+                      },
+                      "parameters": [
+                        "",
+                        "luz_buraco_branco",
+                        "CameraCenterX(\"\", 0) + deus.juizo_branco_dx",
+                        "CameraCenterY(\"\", 0) + deus.juizo_branco_dy",
+                        "\"Luz\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Lighting::SetRadius"
+                      },
+                      "parameters": [
+                        "luz_buraco_branco",
+                        "0"
+                      ]
                     }
                   ]
                 },
@@ -168396,6 +168621,28 @@
                       "actions": [
                         {
                           "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "juizo_branco_u",
+                            "=",
+                            "min(1, deus.juizo_branco_u + TimeDelta() / deus.juizo_branco_surge_t)"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "juizo_branco_s",
+                            "=",
+                            "deus.juizo_branco_u + sin(ToRad(180 * deus.juizo_branco_u)) * deus.juizo_branco_surge_k"
+                          ]
+                        },
+                        {
+                          "type": {
                             "value": "PrimitiveDrawing::FillColor"
                           },
                           "parameters": [
@@ -168450,7 +168697,109 @@
                             "juizo_buracos",
                             "CameraCenterX(\"\", 0) + deus.juizo_branco_dx",
                             "CameraCenterY(\"\", 0) + deus.juizo_branco_dy",
-                            "deus.juizo_buraco_raio * (1 + deus.juizo_flare)"
+                            "deus.juizo_buraco_raio * (1 + deus.juizo_flare) * deus.juizo_branco_s"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "ScalableCapability::ScalableBehavior::SetValue"
+                          },
+                          "parameters": [
+                            "juizo_branco_luz",
+                            "Scale",
+                            "=",
+                            "deus.juizo_buraco_raio * (1 + deus.juizo_flare) * deus.juizo_branco_s * deus.juizo_branco_halo_escala / deus.juizo_branco_luz_miolo"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetXY"
+                          },
+                          "parameters": [
+                            "juizo_branco_luz",
+                            "=",
+                            "CameraCenterX(\"\", 0) + deus.juizo_branco_dx - juizo_branco_luz.Width() / 2",
+                            "=",
+                            "CameraCenterY(\"\", 0) + deus.juizo_branco_dy - juizo_branco_luz.Height() / 2"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "OpacityCapability::OpacityBehavior::SetValue"
+                          },
+                          "parameters": [
+                            "juizo_branco_luz",
+                            "Opacity",
+                            "=",
+                            "deus.juizo_branco_halo_op"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetXY"
+                          },
+                          "parameters": [
+                            "luz_buraco_branco",
+                            "=",
+                            "CameraCenterX(\"\", 0) + deus.juizo_branco_dx",
+                            "=",
+                            "CameraCenterY(\"\", 0) + deus.juizo_branco_dy"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "Lighting::SetRadius"
+                          },
+                          "parameters": [
+                            "luz_buraco_branco",
+                            "deus.juizo_buraco_raio * deus.juizo_branco_s * deus.juizo_branco_luz_raio_k"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "Lighting::SetColor"
+                          },
+                          "parameters": [
+                            "luz_buraco_branco",
+                            "deus.juizo_branco_luz_cor"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "BooleanObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "juizo_branco_ativo",
+                            "False",
+                            ""
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "OpacityCapability::OpacityBehavior::SetValue"
+                          },
+                          "parameters": [
+                            "juizo_branco_luz",
+                            "Opacity",
+                            "=",
+                            "0"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "Lighting::SetRadius"
+                          },
+                          "parameters": [
+                            "luz_buraco_branco",
+                            "0"
                           ]
                         }
                       ]
@@ -168662,6 +169011,24 @@
                       },
                       "parameters": [
                         "juizo_buracos",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Delete"
+                      },
+                      "parameters": [
+                        "juizo_branco_luz",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Delete"
+                      },
+                      "parameters": [
+                        "luz_buraco_branco",
                         ""
                       ]
                     },
@@ -172031,6 +172398,24 @@
                       },
                       "parameters": [
                         "juizo_buracos",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Delete"
+                      },
+                      "parameters": [
+                        "juizo_branco_luz",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Delete"
+                      },
+                      "parameters": [
+                        "luz_buraco_branco",
                         ""
                       ]
                     },
