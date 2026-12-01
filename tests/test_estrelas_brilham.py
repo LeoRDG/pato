@@ -1,5 +1,5 @@
-"""Estrelas brilhando: ponto redondo com brilho suave em volta (degradê liso, sem pontilhado e sem cruz), numa camada
-só delas (Estrelas, acima do Fundo) com bloom e a lente do buraco negro (tools/arte_estrelas.py,
+"""Estrelas: quadrado de pixel cheio como as partículas da apresentação (antes: ponto redondo com brilho), numa camada
+só delas (Estrelas, acima do Fundo) com bloom e a lente do buraco negro (tools/arte_estrelas_quadradas.py,
 tools/t167_estrelas_brilham.py)."""
 import json, os, sys, unittest
 import numpy as np
@@ -11,17 +11,13 @@ import gd_mig as m
 
 
 class EstrelasBrilham(unittest.TestCase):
-    def test_imagens_redondas_e_suaves(self):
-        for n in ('estrela_p', 'estrela_g'):
-            a = np.array(Image.open(os.path.join(RAIZ, f'assets/paraiso/deus/{n}.png')).convert('RGBA'))[:, :, 3].astype(int)
-            h, w = a.shape
-            self.assertGreaterEqual(w, 12, n)
-            self.assertGreater(len(np.unique(a)), 8, n + ': degradê liso')
-            # redonda: na diagonal o brilho cai igual à reta (uma cruz teria a diagonal bem mais fraca)
-            c, r = w // 2, w // 4
-            reta, diag = a[c, c + r], a[c + int(r / 1.414), c + int(r / 1.414)]
-            self.assertLess(abs(reta - diag), 40, n)
-            self.assertEqual(a[0, 0], 0)
+    def test_imagens_quadradas_como_na_apresentacao(self):
+        """desde tools/arte_estrelas_quadradas.py: quadrado de pixel cheio, borda dura, como as partículas dos slides."""
+        for n, lado in (('estrela_p', 4), ('estrela_g', 6)):
+            a = np.array(Image.open(os.path.join(RAIZ, f'assets/paraiso/deus/{n}.png')).convert('RGBA'))
+            self.assertEqual(a.shape[:2], (lado, lado), n)
+            self.assertTrue((a[:, :, 3] == 255).all(), n + ': cheio, sem degradê')
+            self.assertTrue((a[:, :, :3] == 255).all(), n + ': branco (a cor vem do jogo)')
 
     def test_camada_das_estrelas(self):
         d = json.load(open(os.path.join(RAIZ, 'jogo.json'), encoding='utf-8'))
