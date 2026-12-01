@@ -168843,7 +168843,7 @@
                           "parameters": [
                             "juizo_buracos",
                             "=",
-                            "deus.juizo_buraco_op * deus.juizo_flare"
+                            "0"
                           ]
                         },
                         {
@@ -168853,7 +168853,7 @@
                           "parameters": [
                             "juizo_buracos",
                             "=",
-                            "deus.juizo_horizonte_esp * (1 + deus.juizo_flare)"
+                            "0"
                           ]
                         },
                         {
@@ -168864,7 +168864,7 @@
                             "juizo_buracos",
                             "CameraCenterX(\"\", 0) + deus.juizo_branco_ox",
                             "CameraCenterY(\"\", 0) + deus.juizo_branco_oy",
-                            "deus.juizo_buraco_raio * (1 + deus.juizo_flare) * deus.juizo_branco_s"
+                            "deus.juizo_buraco_raio * deus.juizo_branco_s"
                           ]
                         },
                         {
@@ -168875,7 +168875,7 @@
                             "juizo_branco_luz",
                             "Scale",
                             "=",
-                            "deus.juizo_buraco_raio * (1 + deus.juizo_flare) * deus.juizo_branco_s * deus.juizo_branco_halo_escala / deus.juizo_branco_luz_miolo"
+                            "deus.juizo_buraco_raio * deus.juizo_branco_s * deus.juizo_branco_halo_escala / deus.juizo_branco_luz_miolo"
                           ]
                         },
                         {

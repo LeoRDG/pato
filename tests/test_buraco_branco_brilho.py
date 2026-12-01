@@ -42,7 +42,7 @@ class BuracoBrancoBrilho(unittest.TestCase):
         t = tx(self.j)
         self.assertNotIn('sin(ToRad(180 * deus.juizo_branco_u))', t)
         self.assertIn('"juizo_branco_s", "=", "deus.juizo_buraco_tam_ini + (1 - deus.juizo_buraco_tam_ini) * deus.juizo_branco_e"', t)
-        self.assertIn('deus.juizo_buraco_raio * (1 + deus.juizo_flare) * deus.juizo_branco_s', t)
+        self.assertIn('deus.juizo_buraco_raio * deus.juizo_branco_s', t)
         self.assertIn('CameraCenterX(\\"\\", 0) + deus.juizo_branco_ox - juizo_branco_luz.Width() / 2', t)
         self.assertNotIn('deus.juizo_branco_dx - juizo_branco_luz', t)
 
@@ -59,6 +59,11 @@ class BuracoBrancoBrilho(unittest.TestCase):
         d = tx(self.deus)
         self.assertEqual(d.count('"Delete"}, "parameters": ["luz_buraco_branco"'),
                          d.count('"Delete"}, "parameters": ["juizo_branco_luz"'))
+
+    def test_branco_nao_pulsa_com_o_clarao(self):
+        """t261: o clarão do horizonte (juizo_flare) fica só no negro; o branco não muda de tamanho nem ganha anel."""
+        (e,) = [e for e in m.todos(self.j['events']) if '"SetXY"}, "parameters": ["juizo_branco_luz"' in tx(e.get('actions', []))]
+        self.assertNotIn('juizo_flare', tx(e['actions']))
 
 if __name__ == '__main__':
     unittest.main()
