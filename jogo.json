@@ -76059,6 +76059,36 @@
           "persistentUuid": "c0fba38e-9f1f-5552-9258-7e2fb5de87ca",
           "type": "string",
           "value": "255;255;255"
+        },
+        {
+          "name": "juizo_buraco_entra_margem",
+          "persistentUuid": "007d2b05-65e5-5d5d-8869-870db4ca3a6c",
+          "type": "number",
+          "value": 200
+        },
+        {
+          "name": "juizo_branco_t",
+          "persistentUuid": "03745fe6-5dc3-5ba8-b317-a00ae7b27d0d",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "juizo_branco_e",
+          "persistentUuid": "90cf14af-511c-5fce-abf1-ce4dbf4817d9",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "juizo_branco_ox",
+          "persistentUuid": "91232d07-18a4-5cee-bd6f-2163fa1cef97",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "juizo_branco_oy",
+          "persistentUuid": "348ad1ba-57d8-5c62-9fbc-09645af01698",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -167358,6 +167388,28 @@
                         "luz_buraco_branco",
                         "0"
                       ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "deus",
+                        "juizo_branco_t",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "deus",
+                        "juizo_branco_e",
+                        "=",
+                        "0"
+                      ]
                     }
                   ]
                 },
@@ -167742,6 +167794,17 @@
                         "sqrt(pow(pato.CenterX() - (CameraCenterX(\"\", 0) + deus.juizo_branco_dx), 2) + pow(pato.CenterY() - (CameraCenterY(\"\", 0) + deus.juizo_branco_dy), 2))",
                         "<",
                         "deus.juizo_buraco_raio"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "NumberObjectVariable"
+                      },
+                      "parameters": [
+                        "deus",
+                        "juizo_branco_t",
+                        ">=",
+                        "1"
                       ]
                     }
                   ],
@@ -168265,49 +168328,118 @@
                       ]
                     }
                   ],
-                  "actions": [
+                  "actions": [],
+                  "events": [
                     {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "deus",
-                        "juizo_negro_t",
-                        "=",
-                        "min(1, deus.juizo_negro_t + TimeDelta() / deus.juizo_buraco_viagem)"
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "BooleanObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "juizo_branco_ativo",
+                            "True",
+                            ""
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "juizo_negro_t",
+                            "=",
+                            "min(1, deus.juizo_negro_t + TimeDelta() / deus.juizo_buraco_viagem)"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "juizo_branco_t",
+                            "=",
+                            "min(1, deus.juizo_branco_t + TimeDelta() / deus.juizo_buraco_viagem)"
+                          ]
+                        }
                       ]
                     },
                     {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "deus",
-                        "juizo_negro_e",
-                        "=",
-                        "deus.juizo_negro_t * deus.juizo_negro_t * (3 - 2 * deus.juizo_negro_t)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "deus",
-                        "juizo_negro_ox",
-                        "=",
-                        "(deus.cx - CameraCenterX(\"\", 0)) + (deus.juizo_negro_dx - (deus.cx - CameraCenterX(\"\", 0))) * deus.juizo_negro_e"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "deus",
-                        "juizo_negro_oy",
-                        "=",
-                        "(deus.cy - CameraCenterY(\"\", 0)) + (deus.juizo_negro_dy - (deus.cy - CameraCenterY(\"\", 0))) * deus.juizo_negro_e"
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "juizo_negro_e",
+                            "=",
+                            "deus.juizo_negro_t * deus.juizo_negro_t * (3 - 2 * deus.juizo_negro_t)"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "juizo_negro_ox",
+                            "=",
+                            "sign(deus.juizo_negro_dx) * (CameraWidth(\"\", 0) / 2 + deus.juizo_buraco_entra_margem) + (deus.juizo_negro_dx - sign(deus.juizo_negro_dx) * (CameraWidth(\"\", 0) / 2 + deus.juizo_buraco_entra_margem)) * deus.juizo_negro_e"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "juizo_negro_oy",
+                            "=",
+                            "deus.juizo_negro_dy"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "juizo_branco_e",
+                            "=",
+                            "deus.juizo_branco_t * deus.juizo_branco_t * (3 - 2 * deus.juizo_branco_t)"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "juizo_branco_ox",
+                            "=",
+                            "sign(deus.juizo_branco_dx) * (CameraWidth(\"\", 0) / 2 + deus.juizo_buraco_entra_margem) + (deus.juizo_branco_dx - sign(deus.juizo_branco_dx) * (CameraWidth(\"\", 0) / 2 + deus.juizo_buraco_entra_margem)) * deus.juizo_branco_e"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "juizo_branco_oy",
+                            "=",
+                            "deus.juizo_branco_dy"
+                          ]
+                        }
                       ]
                     }
                   ]
@@ -168625,20 +168757,9 @@
                           },
                           "parameters": [
                             "deus",
-                            "juizo_branco_u",
-                            "=",
-                            "min(1, deus.juizo_branco_u + TimeDelta() / deus.juizo_branco_surge_t)"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "SetNumberObjectVariable"
-                          },
-                          "parameters": [
-                            "deus",
                             "juizo_branco_s",
                             "=",
-                            "deus.juizo_branco_u + sin(ToRad(180 * deus.juizo_branco_u)) * deus.juizo_branco_surge_k"
+                            "deus.juizo_buraco_tam_ini + (1 - deus.juizo_buraco_tam_ini) * deus.juizo_branco_e"
                           ]
                         },
                         {
@@ -168695,8 +168816,8 @@
                           },
                           "parameters": [
                             "juizo_buracos",
-                            "CameraCenterX(\"\", 0) + deus.juizo_branco_dx",
-                            "CameraCenterY(\"\", 0) + deus.juizo_branco_dy",
+                            "CameraCenterX(\"\", 0) + deus.juizo_branco_ox",
+                            "CameraCenterY(\"\", 0) + deus.juizo_branco_oy",
                             "deus.juizo_buraco_raio * (1 + deus.juizo_flare) * deus.juizo_branco_s"
                           ]
                         },
@@ -168718,9 +168839,9 @@
                           "parameters": [
                             "juizo_branco_luz",
                             "=",
-                            "CameraCenterX(\"\", 0) + deus.juizo_branco_dx - juizo_branco_luz.Width() / 2",
+                            "CameraCenterX(\"\", 0) + deus.juizo_branco_ox - juizo_branco_luz.Width() / 2",
                             "=",
-                            "CameraCenterY(\"\", 0) + deus.juizo_branco_dy - juizo_branco_luz.Height() / 2"
+                            "CameraCenterY(\"\", 0) + deus.juizo_branco_oy - juizo_branco_luz.Height() / 2"
                           ]
                         },
                         {
@@ -168741,9 +168862,9 @@
                           "parameters": [
                             "luz_buraco_branco",
                             "=",
-                            "CameraCenterX(\"\", 0) + deus.juizo_branco_dx",
+                            "CameraCenterX(\"\", 0) + deus.juizo_branco_ox",
                             "=",
-                            "CameraCenterY(\"\", 0) + deus.juizo_branco_dy"
+                            "CameraCenterY(\"\", 0) + deus.juizo_branco_oy"
                           ]
                         },
                         {

@@ -37,13 +37,18 @@ class BuracoBrancoBrilho(unittest.TestCase):
                          t.count('"Delete"}, "parameters": ["juizo_buracos"'))
         self.assertIn('"Create"}, "parameters": ["", "juizo_branco_luz"', tx(self.j))
 
-    def test_surge_com_estouro_no_lugar(self):
+    def test_puxado_sem_estouro(self):
+        """o estouro da t257 saiu na t259: o branco é puxado como o negro e cresce no caminho."""
         t = tx(self.j)
-        self.assertIn('deus.juizo_branco_u + sin(ToRad(180 * deus.juizo_branco_u)) * deus.juizo_branco_surge_k', t)
+        self.assertNotIn('sin(ToRad(180 * deus.juizo_branco_u))', t)
+        self.assertIn('"juizo_branco_s", "=", "deus.juizo_buraco_tam_ini + (1 - deus.juizo_buraco_tam_ini) * deus.juizo_branco_e"', t)
         self.assertIn('deus.juizo_buraco_raio * (1 + deus.juizo_flare) * deus.juizo_branco_s', t)
-        self.assertIn('CameraCenterX(\\"\\", 0) + deus.juizo_branco_dx - juizo_branco_luz.Width() / 2', t)
-        self.assertNotIn('juizo_branco_ox', t, 'o branco não é puxado')
+        self.assertIn('CameraCenterX(\\"\\", 0) + deus.juizo_branco_ox - juizo_branco_luz.Width() / 2', t)
+        self.assertNotIn('deus.juizo_branco_dx - juizo_branco_luz', t)
 
+    def test_so_teleporta_depois_de_chegar(self):
+        (tele,) = [e for e in m.todos(self.j['events']) if '"SetXY"}, "parameters": ["pato"' in tx(e.get('actions', []))]
+        self.assertIn('"deus", "juizo_branco_t", ">=", "1"', tx(tele['conditions']))
 
     def test_luz_acende_o_branco(self):
         """a camada Luz deixava o branco lilás; uma luz no centro do buraco o acende (t258)."""

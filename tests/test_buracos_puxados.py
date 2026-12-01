@@ -1,4 +1,4 @@
-"""Juízo: o buraco negro sai de Deus e é puxado até o lugar, crescendo (tools/t256_buracos_puxados.py)."""
+"""Juízo: os buracos são puxados de fora da tela até o lugar junto com as estrelas, crescendo (tools/t256_buracos_puxados.py, tools/t259_buracos_entram_com_as_estrelas.py)."""
 import json, os, sys, unittest
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,10 +28,21 @@ class BuracosPuxados(unittest.TestCase):
                         'o negro chega antes do feixe')
 
     def test_puxa_antes_de_desenhar(self):
-        (puxa,) = self.acha('"deus", "juizo_negro_ox"')
+        (puxa,) = [e for e in self.j['events'] if '"deus", "juizo_negro_ox"' in tx(e)
+                   and '"PrimitiveDrawing::Circle"' not in tx(e)]
         (desenho,) = [e for e in self.j['events'] if '"PrimitiveDrawing::Circle"}, "parameters": ["juizo_negro"' in tx(e)]
         self.assertLess(self.j['events'].index(puxa), self.j['events'].index(desenho))
-        self.assertIn('(deus.cx - CameraCenterX(\\"\\", 0))', tx(puxa['actions']), 'sai de Deus')
+
+    def test_entram_de_fora_com_as_estrelas(self):
+        """desde a t259: os dois saem de fora da tela, do lado deles, e só andam depois que a sucção começa."""
+        (puxa,) = [e for e in self.j['events'] if '"deus", "juizo_negro_ox"' in tx(e)
+                   and '"PrimitiveDrawing::Circle"' not in tx(e)]
+        (anda, pos) = puxa['events']
+        self.assertIn('"deus", "juizo_branco_ativo", "True"', tx(anda['conditions']))
+        self.assertIn('"juizo_negro_t"', tx(anda['actions']))
+        self.assertIn('"juizo_branco_t"', tx(anda['actions']))
+        for q in ('negro', 'branco'):
+            self.assertIn(f'sign(deus.juizo_{q}_dx) * (CameraWidth(\\"\\", 0) / 2 + deus.juizo_buraco_entra_margem)', tx(pos['actions']))
 
     def test_desenho_usa_posicao_puxada(self):
         t = tx(self.evs)
