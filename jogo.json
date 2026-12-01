@@ -76095,6 +76095,48 @@
           "persistentUuid": "348ad1ba-57d8-5c62-9fbc-09645af01698",
           "type": "number",
           "value": 0
+        },
+        {
+          "name": "juizo_lente_einstein",
+          "persistentUuid": "a9a71ba4-d96d-5dfe-92f6-29f6ecd3aa7a",
+          "type": "number",
+          "value": 1.8
+        },
+        {
+          "name": "juizo_lente_sombra",
+          "persistentUuid": "e6039a24-642a-5acb-bb3d-52e7a36bb2ae",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "juizo_anel_forca",
+          "persistentUuid": "79ad3a37-9482-5c27-9dfb-73f99ecc4fa8",
+          "type": "number",
+          "value": 0.9
+        },
+        {
+          "name": "juizo_anel_pos",
+          "persistentUuid": "3985e2a9-6354-5ce6-a787-9cd7cf938762",
+          "type": "number",
+          "value": 1.1
+        },
+        {
+          "name": "juizo_anel_larg",
+          "persistentUuid": "95d37a6f-a3a8-578f-96b0-61ab93f6f8cd",
+          "type": "number",
+          "value": 0.07
+        },
+        {
+          "name": "juizo_anel_cor",
+          "persistentUuid": "f423e773-50e3-534a-9433-8200784b6812",
+          "type": "string",
+          "value": "255;220;170"
+        },
+        {
+          "name": "juizo_branco_lente",
+          "persistentUuid": "72c90182-1a26-5018-bf03-5a5cb0a11fa8",
+          "type": "number",
+          "value": 1.4
         }
       ],
       "effects": [
@@ -168753,7 +168795,7 @@
                             "",
                             "\"Fundo\"",
                             "\"Lente negra\"",
-                            "yes"
+                            "no"
                           ]
                         },
                         {
@@ -168776,7 +168818,7 @@
                             "",
                             "\"Estrelas\"",
                             "\"Lente negra\"",
-                            "yes"
+                            "no"
                           ]
                         }
                       ]
@@ -169275,6 +169317,57 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::JsCode",
+                  "inlineCode": [
+                    "// Lente gravitacional dos buracos do Juízo (t262): shader nas camadas Fundo e Estrelas. Números nas variáveis do Deus (juizo_lente_einstein, juizo_lente_sombra, juizo_anel_forca/pos/larg/cor, juizo_branco_lente).",
+                    "const deus = runtimeScene.getObjects(\"deus\")[0];",
+                    "const cache = runtimeScene.__lenteBuracos || (runtimeScene.__lenteBuracos = {});",
+                    "if (!cache.filtros) {",
+                    "  const frag = \"\\n#ifdef GL_FRAGMENT_PRECISION_HIGH\\nprecision highp float;\\n#else\\nprecision mediump float;\\n#endif\\nvarying vec2 vTextureCoord;\\nuniform sampler2D uSampler;\\nuniform vec4 inputSize;\\nuniform vec4 outputFrame;\\nuniform vec2 negro;\\nuniform float negroR;\\nuniform float negroK;\\nuniform vec2 branco;\\nuniform float brancoR;\\nuniform float brancoK;\\nuniform float einstein;\\nuniform float brancoLente;\\nuniform float sombra;\\nuniform float anelForca;\\nuniform float anelPos;\\nuniform float anelLarg;\\nuniform vec3 anelCor;\\nuniform float fundo;\\n\\nvec4 amostra(vec2 s) {\\n  vec2 uv = (s - outputFrame.xy) * inputSize.zw;\\n  vec2 lim = outputFrame.zw * inputSize.zw;\\n  uv = clamp(uv, vec2(0.0), lim - inputSize.zw);\\n  return texture2D(uSampler, uv);\\n}\\n\\nvoid main() {\\n  vec2 s = vTextureCoord * inputSize.xy + outputFrame.xy;\\n  vec2 d = s - negro;\\n  float r2 = max(dot(d, d), 1.0);\\n  float re = negroR * einstein;\\n  vec2 db = s - branco;\\n  float rb2 = max(dot(db, db), 1.0);\\n  float rb = brancoR * brancoLente;\\n  vec2 fonte = s - d * (re * re * negroK / r2) + db * (rb * rb * brancoK / rb2);\\n  vec4 c = amostra(fonte);\\n  float r = sqrt(r2);\\n  float R = max(negroR, 1.0);\\n  float dentro = (1.0 - smoothstep(R * 0.97, R * 1.03, r)) * sombra * negroK;\\n  c = mix(c, vec4(0.0, 0.0, 0.0, fundo), clamp(dentro, 0.0, 1.0));\\n  float x = (r / R - anelPos) / anelLarg;\\n  float anel = clamp(anelForca * negroK * exp(-x * x) * (1.0 - fundo), 0.0, 1.0);\\n  c.rgb = min(c.rgb + anelCor * anel, vec3(1.0));\\n  c.a = max(c.a, anel);\\n  gl_FragColor = c;\\n}\\n\";",
+                    "  cache.filtros = [\"Fundo\", \"Estrelas\"].map((nome, i) => {",
+                    "    const f = new PIXI.Filter(undefined, frag, {",
+                    "      negro: [0, 0], negroR: 0, negroK: 0, branco: [0, 0], brancoR: 0, brancoK: 0, einstein: 1, brancoLente: 1,",
+                    "      sombra: 1, anelForca: 0, anelPos: 1, anelLarg: 1, anelCor: [1, 1, 1], fundo: i === 0 ? 1 : 0,",
+                    "    });",
+                    "    f.padding = 0;",
+                    "    f.enabled = false;",
+                    "    const c = runtimeScene.getLayer(nome).getRenderer().getRendererObject();",
+                    "    c.filters = (c.filters || []).concat(f);",
+                    "    return f;",
+                    "  });",
+                    "}",
+                    "const v = deus ? deus.getVariables() : null;",
+                    "const ativo = !!v && v.get(\"juizo_ativo\").getAsBoolean() && !v.get(\"morto\").getAsBoolean();",
+                    "for (const f of cache.filtros) f.enabled = ativo;",
+                    "if (!ativo) return;",
+                    "const n = k => v.get(k).getAsNumber();",
+                    "const tela = runtimeScene.getGame().getRenderer().getPIXIRenderer().screen;",
+                    "const z = runtimeScene.getLayer(\"\").getCameraZoom();",
+                    "const cor = v.get(\"juizo_anel_cor\").getAsString().split(\";\").map(x => Number(x) / 255);",
+                    "const tamNegro = n(\"juizo_buraco_tam_ini\") + (1 - n(\"juizo_buraco_tam_ini\")) * n(\"juizo_negro_e\");",
+                    "const brancoAtivo = v.get(\"juizo_branco_ativo\").getAsBoolean();",
+                    "for (const f of cache.filtros) {",
+                    "  const u = f.uniforms;",
+                    "  u.negro = [tela.width / 2 + n(\"juizo_negro_ox\") * z, tela.height / 2 + n(\"juizo_negro_oy\") * z];",
+                    "  u.negroR = n(\"juizo_buraco_raio\") * tamNegro * z;",
+                    "  u.negroK = n(\"juizo_negro_e\");",
+                    "  u.branco = [tela.width / 2 + n(\"juizo_branco_ox\") * z, tela.height / 2 + n(\"juizo_branco_oy\") * z];",
+                    "  u.brancoR = n(\"juizo_buraco_raio\") * n(\"juizo_branco_s\") * z;",
+                    "  u.brancoK = brancoAtivo ? n(\"juizo_branco_e\") : 0;",
+                    "  u.einstein = n(\"juizo_lente_einstein\");",
+                    "  u.brancoLente = n(\"juizo_branco_lente\");",
+                    "  u.sombra = n(\"juizo_lente_sombra\");",
+                    "  u.anelForca = n(\"juizo_anel_forca\");",
+                    "  u.anelPos = n(\"juizo_anel_pos\");",
+                    "  u.anelLarg = Math.max(0.001, n(\"juizo_anel_larg\"));",
+                    "  u.anelCor = cor;",
+                    "}"
+                  ],
+                  "parameterObjects": "",
+                  "useStrict": true,
+                  "eventsSheetExpanded": false
                 }
               ],
               "parameters": []
