@@ -12320,7 +12320,7 @@
           "name": "coice_decai",
           "persistentUuid": "ab927ebb-dfcd-45fc-b70b-2316a0671fbc",
           "type": "number",
-          "value": 0.000001
+          "value": 1e-06
         },
         {
           "name": "recuo_max",
@@ -69230,6 +69230,12 @@
           "persistentUuid": "d57ecad7-282b-51b3-9963-42b9a6267adb",
           "type": "number",
           "value": 0.4
+        },
+        {
+          "name": "escurece",
+          "persistentUuid": "25396e2c-1b9f-5cbc-abcd-6d853ac9b2e2",
+          "type": "number",
+          "value": 0.35
         }
       ],
       "effects": [],
@@ -108822,6 +108828,46 @@
                     "Opacity",
                     "=",
                     "clamp((clamp((luta_y0 - CameraCenterY(\"\", 0)) / altura_espaco, 0, 1) - bg_espaco.desde) / (1 - bg_espaco.desde), 0, 1) * bg_espaco.opacidade_max"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "BooleanVariable"
+                  },
+                  "parameters": [
+                    "luta",
+                    "True",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SceneInstancesCount"
+                  },
+                  "parameters": [
+                    "",
+                    "bg_espaco",
+                    ">",
+                    "0"
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetLayerEffectParameter"
+                  },
+                  "parameters": [
+                    "",
+                    "\"Fundo\"",
+                    "\"Menos vibrante\"",
+                    "\"brightness\"",
+                    "1 - (1 - bg_espaco.escurece) * bg_espaco.Opacity() / bg_espaco.opacidade_max"
                   ]
                 }
               ]
