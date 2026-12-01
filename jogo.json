@@ -89365,6 +89365,18 @@
           "persistentUuid": "f2fb651c-73d3-5c97-97a0-72cf68dd0d69",
           "type": "number",
           "value": 230
+        },
+        {
+          "name": "pais_tam",
+          "persistentUuid": "f3d2ea92-1260-5806-9f54-767e96822df4",
+          "type": "number",
+          "value": 18
+        },
+        {
+          "name": "pais_gap",
+          "persistentUuid": "9fa9e833-b9be-57cd-b081-b9856b86f574",
+          "type": "number",
+          "value": 10
         }
       ]
     },
@@ -89563,6 +89575,18 @@
         {
           "name": "top_n",
           "persistentUuid": "a98b1325-1c16-5595-811e-2e3ec2a34cee",
+          "type": "number",
+          "value": 8
+        },
+        {
+          "name": "pais_tam",
+          "persistentUuid": "6d7d0fbf-341f-5773-aa10-d1ca563b7af1",
+          "type": "number",
+          "value": 16
+        },
+        {
+          "name": "pais_gap",
+          "persistentUuid": "a7cb9d03-3b91-5e55-861a-947da20f2120",
           "type": "number",
           "value": 8
         }
@@ -111654,9 +111678,11 @@
                 "    const cw = W * n(\"col_w\");",
                 "    txt(id + \"_t\", titulo, x0, yy, n(\"tam_rotulo\"), cor(\"ui_cor_ouro\"));",
                 "    yy += n(\"tam_rotulo\") + n(\"gap_rotulo\") + n(\"gap_tabela\");",
-                "    const linha = (k, a, b, c, corLinha, corPos) => {",
+                "    const linha = (k, a, b, c, corLinha, corPos, pais) => {",
                 "      txt(id + \"_p\" + k, a, x0, yy, n(\"tam_linha\"), corPos || corLinha);",
-                "      txt(id + \"_n\" + k, b, x0 + n(\"col_nome_x\"), yy, n(\"tam_linha\"), corLinha);",
+                "      const on = txt(id + \"_n\" + k, b, x0 + n(\"col_nome_x\"), yy, n(\"tam_linha\"), corLinha);",
+                "      // país (t253): código de 2 letras depois do nome, alinhado pela base",
+                "      if (pais) txt(id + \"_c\" + k, pais, on.getX() + on.getWidth() + n(\"pais_gap\"), yy + n(\"tam_linha\") - n(\"pais_tam\"), n(\"pais_tam\"), cor(\"ui_cor_dim\"));",
                 "      txt(id + \"_v\" + k, c, x0 + cw, yy, n(\"tam_linha\"), corLinha, \"dir\");",
                 "      yy += n(\"lin_h\");",
                 "    };",
@@ -111668,7 +111694,7 @@
                 "    if (!linhas.length) txt(id + \"_m\", \"NINGUEM AINDA\", x0, yy, n(\"tam_linha\"), cor(\"ui_cor_dim\"));",
                 "    linhas.slice(0, n(\"top_n\")).forEach((l, i) => {",
                 "      const eu = l.nome === nome;",
-                "      linha(i, \"#\" + l.posicao, l.nome, valor(l), eu ? cor(\"ui_cor_ouro\") : cor(\"ui_cor_texto\"), eu ? cor(\"ui_cor_ouro\") : cor(\"ui_cor_dim\"));",
+                "      linha(i, \"#\" + l.posicao, l.nome, valor(l), eu ? cor(\"ui_cor_ouro\") : cor(\"ui_cor_texto\"), eu ? cor(\"ui_cor_ouro\") : cor(\"ui_cor_dim\"), l.pais);",
                 "    });",
                 "    if (minhaPos > 0) {",
                 "      yy += n(\"gap_tabela\");",
@@ -199261,9 +199287,11 @@
                 "      let yy = y0 + pad;",
                 "      txt(id + \"_t\", titulo, bx + pad, yy, n(\"tam_titulo\"), cor(\"ui_cor_ouro\"));",
                 "      yy += n(\"tam_titulo\") + lh * 0.5;",
-                "      const linha = (k, a, b, v, c1, c2) => {",
+                "      const linha = (k, a, b, v, c1, c2, pais) => {",
                 "        txt(id + \"_p\" + k, a, bx + pad, yy, n(\"tam_linha\"), c2 || c1);",
-                "        txt(id + \"_n\" + k, b, bx + pad + n(\"col_nome_x\"), yy, n(\"tam_linha\"), c1);",
+                "        const on = txt(id + \"_n\" + k, b, bx + pad + n(\"col_nome_x\"), yy, n(\"tam_linha\"), c1);",
+                "        // país (t253): código de 2 letras depois do nome, alinhado pela base",
+                "        if (pais) txt(id + \"_c\" + k, pais, on.getX() + on.getWidth() + n(\"pais_gap\"), yy + n(\"tam_linha\") - n(\"pais_tam\"), n(\"pais_tam\"), cor(\"ui_cor_dim\"));",
                 "        txt(id + \"_v\" + k, v, bx + cw - pad, yy, n(\"tam_linha\"), c1, \"dir\");",
                 "        yy += lh;",
                 "      };",
@@ -199273,7 +199301,7 @@
                 "      else if (!lista.length) txt(id + \"_m\", \"NINGUEM AINDA\", bx + pad, yy, n(\"tam_linha\"), cor(\"ui_cor_dim\"));",
                 "      else lista.slice(0, linhas).forEach((l, i) => {",
                 "        const eu = nome && l.nome === nome;",
-                "        linha(i, \"#\" + l.posicao, l.nome, valor(l), eu ? cor(\"ui_cor_ouro\") : cor(\"ui_cor_texto\"), eu ? cor(\"ui_cor_ouro\") : cor(\"ui_cor_dim\"));",
+                "        linha(i, \"#\" + l.posicao, l.nome, valor(l), eu ? cor(\"ui_cor_ouro\") : cor(\"ui_cor_texto\"), eu ? cor(\"ui_cor_ouro\") : cor(\"ui_cor_dim\"), l.pais);",
                 "      });",
                 "      // o recorde local na última linha da caixa",
                 "      yy = y0 + ch - pad - lh + (lh - n(\"tam_linha\")) / 2;",

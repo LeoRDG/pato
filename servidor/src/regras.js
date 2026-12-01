@@ -2,6 +2,7 @@
 // plausibilidade por fase. O servidor recalcula os pontos com estes números e guarda o valor dele, não o que o jogo mandou;
 // se mudar a fórmula no GDevelop, mude aqui também.
 export const REGRAS = {
+  pts_abate: 50,
   pts_conclusao: 1000,
   pts_segundo: 10,
   pts_dano: 20,
@@ -10,14 +11,25 @@ export const REGRAS = {
   niveis: {
     // tempo_ref: igual ao jogo. tempo_min / abates_max / pts_abates_max: limites folgados (uma corrida limpa no Inferno
     // dá ~35 abates e ~6000 pontos de abate; invocados não contam, t229); aperte com os dados reais.
-    Inferno: { tempo_ref: 900, tempo_min: 60, abates_max: 200, pts_abates_max: 20000 },
-    Purgatorio: { tempo_ref: 900, tempo_min: 60, abates_max: 200, pts_abates_max: 20000 },
-    Paraiso: { tempo_ref: 600, tempo_min: 45, abates_max: 150, pts_abates_max: 20000 },
+    // pts_chefe_max: teto folgado dos pontos do chefe da fase (pts_abate + vida * pts_vida_inimigo; hoje ~2550 no
+    // Inferno, ~2900 no Purgatório, ~8000 no Paraíso). Se der mais vida a um chefe, suba aqui.
+    Inferno: { tempo_ref: 900, tempo_min: 60, abates_max: 200, pts_abates_max: 20000, pts_chefe_max: 4000 },
+    Purgatorio: { tempo_ref: 900, tempo_min: 60, abates_max: 200, pts_abates_max: 20000, pts_chefe_max: 5000 },
+    Paraiso: { tempo_ref: 600, tempo_min: 45, abates_max: 150, pts_abates_max: 20000, pts_chefe_max: 12000 },
   },
+  // Coerência da corrida (sem tempo mínimo alto: um jogador muito rápido continua entrando). Corridas reais (dez/2026):
+  // até 0,19 abate/s e ~31 pontos de abate/s fora o chefe; os tetos abaixo são ~4-5x isso.
+  pts_chefe_min: 1000,          // a fase só termina com o chefe morto, então os pontos de abate incluem pelo menos isso
+  pts_por_segundo_max: 120,     // pontos de abate fora o chefe, por segundo de corrida
+  abates_por_segundo_max: 1,
+  upgrade_max: 3,               // nível máximo de um upgrade na loja
   nome_max: 16,
   token_validade_ms: 7 * 24 * 3600 * 1000,   // longo: a sessão de uma fase pode ficar pausada no hub
   folga_relogio_ms: 3000,     // o tempo do jogo não pode passar do tempo real desde o token (menos esta folga)
-  envios_por_minuto: 6,       // por IP
+  // Limites de envio de todos juntos (segura uma enxurrada). Os por IP ficam no wrangler.toml (LIMITE_ENVIOS e
+  // LIMITE_TOKENS), porque nenhum IP é guardado.
+  envios_globais_por_minuto: 120,
+  envios_globais_por_hora: 2000,
 };
 
 export function pontos(c, R = REGRAS) {
@@ -47,11 +59,17 @@ export function confere(corpo, R = REGRAS) {
   if (c.tempo < n.tempo_min) return { erro: 'tempo abaixo do mínimo da fase' };
   if (c.abates > n.abates_max) return { erro: 'abates demais' };
   if (c.pts_abates > n.pts_abates_max) return { erro: 'pontos de abate demais' };
+  if (c.abates < 1 || c.pts_abates < R.pts_chefe_min) return { erro: 'fase sem o chefe morto' };
+  if (c.pts_abates < c.abates * R.pts_abate) return { erro: 'pontos de abate menores que os abates' };
+  if (c.abates > c.tempo * R.abates_por_segundo_max) return { erro: 'abates demais para o tempo' };
+  if (c.pts_abates > n.pts_chefe_max + c.tempo * R.pts_por_segundo_max) return { erro: 'pontos de abate demais para o tempo' };
   const up = corpo.upgrades && typeof corpo.upgrades === 'object' ? corpo.upgrades : {};
   c.upgrades = {};
   for (const [k, v] of Object.entries(up).slice(0, 40)) {
     const x = Number(v);
-    if (/^[a-z_]{1,24}$/.test(k) && Number.isFinite(x) && x >= 0 && x <= 10) c.upgrades[k] = Math.round(x);
+    if (!/^[a-z_]{1,24}$/.test(k) || !Number.isFinite(x)) continue;
+    if (x < 0 || x > R.upgrade_max) return { erro: 'upgrade acima do máximo' };
+    c.upgrades[k] = Math.round(x);
   }
   c.pontos = pontos(c, R);
   return { corrida: c };

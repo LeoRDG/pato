@@ -34,9 +34,10 @@ class PlacarToken(unittest.TestCase):
     def test_formula_do_servidor_igual_a_do_jogo(self):
         placar = {c['name']: c['value'] for v in self.d['variables'] if v['name'] == 'placar' for c in v['children']}
         regras = open(os.path.join(RAIZ, 'servidor', 'src', 'regras.js'), encoding='utf-8').read()
-        for k in ('pts_conclusao', 'pts_segundo', 'pts_dano', 'pts_morte', 'pts_ida_hub'):
+        for k in ('pts_abate', 'pts_conclusao', 'pts_segundo', 'pts_dano', 'pts_morte', 'pts_ida_hub'):
             self.assertIn(f'{k}: {placar[k]:g},', regras, k)
-        niveis = {c['name']: c['children'][0]['value'] for v in self.d['variables'] if v['name'] == 'placar_niveis' for c in v['children']}
+        niveis = {c['name']: next(x['value'] for x in c['children'] if x['name'] == 'tempo_ref')
+                  for v in self.d['variables'] if v['name'] == 'placar_niveis' for c in v['children']}
         for n, t in niveis.items():
             self.assertIn(f'{n}: {{ tempo_ref: {t:g},', regras, n)
 

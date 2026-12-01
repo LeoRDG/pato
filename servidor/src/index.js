@@ -2,6 +2,9 @@
 //   POST <base>/comecar   {nivel}            -> {token}         (no começo da corrida)
 //   POST <base>           {corrida_fim, nome, upgrades, token}  -> {ok, pontos, posicao_tempo, posicao_pontos}
 //   GET  <base>?nivel=Inferno&tipo=tempo|pontos&n=20           -> {nivel, tipo, linhas: [...]} (melhor de cada nome)
+// Cada linha traz pais: o código ISO de 2 letras do país de onde a corrida foi enviada (request.cf.country), '' se não souber.
+// Corridas ocultas (moderação ou nome banido: admin.mjs) não aparecem no placar nem contam nas posições.
+// Nenhum IP é guardado: os limites por IP ficam nos contadores de rate limiting da Cloudflare (bindings LIMITE_*).
 // <base> é a rota do worker (ex.: https://seu-dominio/api/placar).
 import { REGRAS, confere, criaToken, confereToken } from './regras.js';
 
@@ -21,17 +24,47 @@ function cabecalhosCors(req, env) {
     'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin' };
 }
 
-async function hashIp(ip, segredo) {
+// chave dos contadores de rate limiting: hash do IP com o segredo (o IP nem vai em claro para o contador)
+async function chaveIp(req, segredo) {
+  const ip = req.headers.get('CF-Connecting-IP') || 'local';
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${segredo}|${ip}`));
   return [...new Uint8Array(d)].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+// binding de rate limiting da Cloudflare (contador em memória, nada é guardado); sem o binding (testes, dev) não limita
+async function passa(limitador, chave) {
+  return !limitador || (await limitador.limit({ key: chave })).success;
+}
+
 async function posicao(db, nivel, tipo, valor) {
   const sql = tipo === 'tempo'
-    ? 'SELECT COUNT(*) AS n FROM (SELECT MIN(tempo) AS v FROM corridas WHERE nivel = ? GROUP BY nome) WHERE v < ?'
-    : 'SELECT COUNT(*) AS n FROM (SELECT MAX(pontos) AS v FROM corridas WHERE nivel = ? GROUP BY nome) WHERE v > ?';
+    ? 'SELECT COUNT(*) AS n FROM (SELECT MIN(tempo) AS v FROM corridas WHERE nivel = ? AND oculto = 0 GROUP BY nome) WHERE v < ?'
+    : 'SELECT COUNT(*) AS n FROM (SELECT MAX(pontos) AS v FROM corridas WHERE nivel = ? AND oculto = 0 GROUP BY nome) WHERE v > ?';
   const r = await db.prepare(sql).bind(nivel, valor).first();
   return (r?.n ?? 0) + 1;
+}
+
+async function conta(db, sql, ...args) {
+  return (await db.prepare(sql).bind(...args).first())?.n ?? 0;
+}
+
+// Limite de todos juntos (por minuto e por hora), contado nas próprias corridas; o por IP fica no binding LIMITE_ENVIOS.
+async function limiteGlobal(db, agora) {
+  const desde = 'SELECT COUNT(*) AS n FROM corridas WHERE criado > ?';
+  if (await conta(db, desde, agora - 60_000) >= REGRAS.envios_globais_por_minuto) return 'placar ocupado, tente daqui a pouco';
+  if (await conta(db, desde, agora - 3600_000) >= REGRAS.envios_globais_por_hora) return 'placar ocupado, tente mais tarde';
+  return null;
+}
+
+// país do IP, do próprio Cloudflare; XX (desconhecido) e T1 (Tor) viram ''
+function paisDe(req) {
+  const p = String(req.cf?.country ?? '').toUpperCase();
+  return /^[A-Z]{2}$/.test(p) && p !== 'XX' && p !== 'T1' ? p : '';
+}
+
+function recusa(motivo, extra, status, cors) {
+  console.log(JSON.stringify({ recusa: motivo, ...extra }));   // aparece no npx wrangler tail
+  return json({ erro: motivo }, status, cors);
 }
 
 export async function trata(req, env, agora = Date.now()) {
@@ -48,8 +81,8 @@ export async function trata(req, env, agora = Date.now()) {
     if (!REGRAS.niveis[nivel]) return json({ erro: 'fase desconhecida' }, 400, cors);
     // SQLite: com um único MIN/MAX, as outras colunas vêm da linha do melhor resultado de cada nome
     const sql = tipo === 'tempo'
-      ? 'SELECT nome, MIN(tempo) AS tempo, pontos, abates, dano, mortes, idas_hub, upgrades, criado FROM corridas WHERE nivel = ? GROUP BY nome ORDER BY tempo ASC, criado ASC LIMIT ?'
-      : 'SELECT nome, MAX(pontos) AS pontos, tempo, abates, dano, mortes, idas_hub, upgrades, criado FROM corridas WHERE nivel = ? GROUP BY nome ORDER BY pontos DESC, criado ASC LIMIT ?';
+      ? 'SELECT nome, pais, MIN(tempo) AS tempo, pontos, abates, dano, mortes, idas_hub, upgrades, criado FROM corridas WHERE nivel = ? AND oculto = 0 GROUP BY nome ORDER BY tempo ASC, criado ASC LIMIT ?'
+      : 'SELECT nome, pais, MAX(pontos) AS pontos, tempo, abates, dano, mortes, idas_hub, upgrades, criado FROM corridas WHERE nivel = ? AND oculto = 0 GROUP BY nome ORDER BY pontos DESC, criado ASC LIMIT ?';
     const { results } = await env.DB.prepare(sql).bind(nivel, n).all();
     const linhas = results.map((r, i) => ({ ...r, posicao: i + 1, upgrades: JSON.parse(r.upgrades || '{}') }));
     return new Response(JSON.stringify({ nivel, tipo, linhas }), {
@@ -58,28 +91,36 @@ export async function trata(req, env, agora = Date.now()) {
   }
 
   if (req.method !== 'POST') return json({ erro: 'método não permitido' }, 405, cors);
+  // o navegador sempre manda Origin num POST de outro domínio; sem ele é um script chamando direto
+  if (!req.headers.get('Origin')) return json({ erro: 'origem não permitida' }, 403, cors);
+  const chave = await chaveIp(req, env.PLACAR_SEGREDO);
   let corpo;
   try { corpo = await req.json(); } catch { return json({ erro: 'json inválido' }, 400, cors); }
 
   if (url.pathname.endsWith('/comecar')) {
     if (!REGRAS.niveis[corpo?.nivel]) return json({ erro: 'fase desconhecida' }, 400, cors);
+    // limite de tokens por IP: binding LIMITE_TOKENS do wrangler.toml (rate limiting da Cloudflare)
+    if (!(await passa(env.LIMITE_TOKENS, chave))) return recusa('tokens demais, espere um pouco', {}, 429, cors);
     return json({ token: await criaToken(env.PLACAR_SEGREDO, corpo.nivel, agora) }, 200, cors);
   }
 
   const { erro, corrida: c } = confere(corpo);
-  if (erro) return json({ erro }, 400, cors);
+  const dados = { nivel: corpo?.nivel, nome: corpo?.nome, tempo: corpo?.tempo, abates: corpo?.abates, pts_abates: corpo?.pts_abates };
+  if (erro) return recusa(erro, dados, 400, cors);
   const tk = await confereToken(env.PLACAR_SEGREDO, corpo.token, c, agora);
-  if (tk.erro) return json({ erro: tk.erro }, 400, cors);
+  if (tk.erro) return recusa(tk.erro, dados, 400, cors);
 
-  const ip = await hashIp(req.headers.get('CF-Connecting-IP') || 'local', env.PLACAR_SEGREDO);
-  const recentes = await env.DB.prepare('SELECT COUNT(*) AS n FROM corridas WHERE ip = ? AND criado > ?').bind(ip, agora - 60000).first();
-  if ((recentes?.n ?? 0) >= REGRAS.envios_por_minuto) return json({ erro: 'envios demais, espere um pouco' }, 429, cors);
+  if (!(await passa(env.LIMITE_ENVIOS, chave))) return recusa('envios demais, espere um pouco', dados, 429, cors);
+  const limite = await limiteGlobal(env.DB, agora);
+  if (limite) return recusa(limite, dados, 429, cors);
 
+  // nome banido: a corrida entra oculta e a resposta é a mesma (quem foi banido não percebe)
+  const banido = await conta(env.DB, "SELECT COUNT(*) AS n FROM banidos WHERE tipo = 'nome' AND valor = ?", c.nome.toLowerCase());
   try {
     await env.DB.prepare(
-      'INSERT INTO corridas (token_id, nivel, nome, tempo, pontos, abates, pts_abates, dano, mortes, idas_hub, upgrades, ip, criado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      'INSERT INTO corridas (token_id, nivel, nome, tempo, pontos, abates, pts_abates, dano, mortes, idas_hub, upgrades, criado, oculto, pais) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
     ).bind(tk.id, c.nivel, c.nome, c.tempo, c.pontos, c.abates, c.pts_abates, c.dano, c.mortes, c.idas_hub,
-      JSON.stringify(c.upgrades), ip, agora).run();
+      JSON.stringify(c.upgrades), agora, banido ? 1 : 0, paisDe(req)).run();
   } catch (e) {
     if (String(e).includes('UNIQUE')) return json({ erro: 'token já usado' }, 409, cors);
     throw e;

@@ -94,6 +94,7 @@ img, canvas.spr { image-rendering: pixelated; }
 .reveal .ranking li { display: flex; gap: 16px; padding: 8px 16px; background: rgba(255,255,255,.05); margin-bottom: 6px; border-radius: 4px; }
 .ranking li .pos { color: var(--ouro); width: 34px; }
 .ranking li .nome { flex: 1; }
+.ranking li .pais { color: var(--rotulo); font-size: .75em; margin-left: .5em; }
 .ranking li .val { color: var(--creme); }
 .reveal .ranking li.vazio { color: var(--rotulo); justify-content: center; }
 .reveal a { color: var(--ouro); }
@@ -437,6 +438,10 @@ function rkLista(id, linhas, tipo) {
         li.innerHTML = '<span class="pos"></span><span class="nome"></span><span class="val"></span>';
         li.querySelector('.pos').textContent = i + 1;
         li.querySelector('.nome').textContent = String(l.nome || '???').toUpperCase();
+        if (/^[A-Z]{2}$/.test(l.pais || '')) {   // país de onde a corrida foi enviada
+            const p = document.createElement('span'); p.className = 'pais'; p.textContent = l.pais;
+            li.querySelector('.nome').appendChild(p);
+        }
         li.querySelector('.val').textContent = val;
         ol.appendChild(li);
     });

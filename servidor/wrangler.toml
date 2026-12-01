@@ -15,3 +15,15 @@ database_id = "3f5ee2b5-d4a8-4f4e-a081-157eeb7a5125"
 # origens que podem chamar o placar, separadas por vírgula (para testar o export local, acrescente http://localhost:8765)
 ORIGENS = "https://pato.leorods.org"
 # o segredo dos tokens NÃO fica aqui: npx wrangler secret put PLACAR_SEGREDO
+
+# Limites por IP com o rate limiting da Cloudflare: contadores em memória, nenhum IP fica guardado. Folgados: num
+# playtest muita gente sai pelo mesmo IP. period só aceita 10 ou 60 (segundos); namespace_id é um número único na conta.
+[[ratelimits]]
+name = "LIMITE_TOKENS"      # POST /comecar
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }
+
+[[ratelimits]]
+name = "LIMITE_ENVIOS"      # POST de corrida terminada
+namespace_id = "1002"
+simple = { limit = 10, period = 60 }

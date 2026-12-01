@@ -12,9 +12,19 @@ CREATE TABLE IF NOT EXISTS corridas (
   mortes     INTEGER NOT NULL,
   idas_hub   INTEGER NOT NULL,
   upgrades   TEXT    NOT NULL,          -- JSON com os níveis de upgrade (a build)
-  ip         TEXT    NOT NULL,          -- hash do IP (só para limitar envios)
-  criado     INTEGER NOT NULL           -- ms desde 1970
+  criado     INTEGER NOT NULL,          -- ms desde 1970
+  oculto     INTEGER NOT NULL DEFAULT 0, -- 1: não aparece no placar (moderação ou nome/IP banido)
+  pais       TEXT    NOT NULL DEFAULT '' -- código ISO de 2 letras do país do IP (Cloudflare), '' se desconhecido
+);
+-- nenhum IP é guardado. Quem está banido continua enviando, mas as corridas entram ocultas (não percebe)
+CREATE TABLE IF NOT EXISTS banidos (
+  tipo   TEXT    NOT NULL,   -- 'nome' (o nome em minúsculas)
+  valor  TEXT    NOT NULL,
+  motivo TEXT    NOT NULL DEFAULT '',
+  criado INTEGER NOT NULL,
+  PRIMARY KEY (tipo, valor)
 );
 CREATE INDEX IF NOT EXISTS corridas_tempo  ON corridas (nivel, tempo);
 CREATE INDEX IF NOT EXISTS corridas_pontos ON corridas (nivel, pontos);
-CREATE INDEX IF NOT EXISTS corridas_ip     ON corridas (ip, criado);
+CREATE INDEX IF NOT EXISTS corridas_criado ON corridas (criado);
+-- banco criado antes da moderação: aplique migrations/0002_moderacao.sql
