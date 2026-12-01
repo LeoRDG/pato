@@ -49,5 +49,10 @@ class LenteGravitacional(unittest.TestCase):
         t = json.dumps(self.j, ensure_ascii=False)
         self.assertIn('"PrimitiveDrawing::FillOpacity"}, "parameters": ["juizo_negro", "=", "0"]', t)
 
+    def test_negro_nao_acende_ao_ser_revelado(self):
+        """t264: o contorno do disco desenhado do negro não aparece (acendia quando o feixe passava)."""
+        t = json.dumps(self.j, ensure_ascii=False)
+        self.assertIn('"PrimitiveDrawing::OutlineOpacity"}, "parameters": ["juizo_negro", "=", "0"]', t)
+
 if __name__ == '__main__':
     unittest.main()
