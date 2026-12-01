@@ -76112,7 +76112,7 @@
           "name": "juizo_anel_forca",
           "persistentUuid": "79ad3a37-9482-5c27-9dfb-73f99ecc4fa8",
           "type": "number",
-          "value": 0.9
+          "value": 0.5
         },
         {
           "name": "juizo_anel_pos",
@@ -76137,6 +76137,90 @@
           "persistentUuid": "72c90182-1a26-5018-bf03-5a5cb0a11fa8",
           "type": "number",
           "value": 1.4
+        },
+        {
+          "name": "juizo_disco_forca",
+          "persistentUuid": "f93375f0-4988-51be-b514-bac9e64f8382",
+          "type": "number",
+          "value": 0.3
+        },
+        {
+          "name": "juizo_disco_inc",
+          "persistentUuid": "8acd45b8-818b-5a46-969b-20ff1d23dd85",
+          "type": "number",
+          "value": 0.22
+        },
+        {
+          "name": "juizo_disco_dentro",
+          "persistentUuid": "5e269a7c-b2d6-5d8a-bc0a-46f3fa8486f5",
+          "type": "number",
+          "value": 1.5
+        },
+        {
+          "name": "juizo_disco_fora",
+          "persistentUuid": "b58c93d3-6244-5fd5-bc96-e7fa1059f737",
+          "type": "number",
+          "value": 3
+        },
+        {
+          "name": "juizo_disco_giro",
+          "persistentUuid": "5048c4a4-1984-572d-937b-6072a891a0e4",
+          "type": "number",
+          "value": 1.2
+        },
+        {
+          "name": "juizo_disco_doppler",
+          "persistentUuid": "1fb5cfd0-1236-509e-a6c1-75a89bf46ff7",
+          "type": "number",
+          "value": 0.6
+        },
+        {
+          "name": "juizo_disco_halo",
+          "persistentUuid": "99f54c88-218e-59e2-a563-a8cca296950d",
+          "type": "number",
+          "value": 0.25
+        },
+        {
+          "name": "juizo_disco_quente",
+          "persistentUuid": "21b120fd-eb3d-5019-95f4-467a393b575e",
+          "type": "string",
+          "value": "255;240;210"
+        },
+        {
+          "name": "juizo_disco_frio",
+          "persistentUuid": "ecef08bc-166e-549c-9bd3-f98839e9c806",
+          "type": "string",
+          "value": "255;110;30"
+        },
+        {
+          "name": "juizo_jato_forca",
+          "persistentUuid": "661a31b8-7351-5eae-8180-182170578bb8",
+          "type": "number",
+          "value": 0.2
+        },
+        {
+          "name": "juizo_jato_vel",
+          "persistentUuid": "4211198e-2fcd-5a03-9088-2816b1bef2a6",
+          "type": "number",
+          "value": 0.8
+        },
+        {
+          "name": "juizo_jato_raios",
+          "persistentUuid": "6e7fbc56-f00d-5ab4-8b8d-a5cd4499bd4e",
+          "type": "number",
+          "value": 24
+        },
+        {
+          "name": "juizo_jato_alcance",
+          "persistentUuid": "49f9d3a9-5679-5d32-a296-d3099de0fc6a",
+          "type": "number",
+          "value": 1.6
+        },
+        {
+          "name": "juizo_jato_cor",
+          "persistentUuid": "27e5582f-7ef0-597a-8d7b-9f81a48318b2",
+          "type": "string",
+          "value": "200;230;255"
         }
       ],
       "effects": [
@@ -168660,7 +168744,7 @@
                           "parameters": [
                             "juizo_negro",
                             "=",
-                            "deus.juizo_buraco_op * deus.juizo_negro_k"
+                            "0"
                           ]
                         },
                         {
@@ -169322,14 +169406,18 @@
                   "type": "BuiltinCommonInstructions::JsCode",
                   "inlineCode": [
                     "// Lente gravitacional dos buracos do Juízo (t262): shader nas camadas Fundo e Estrelas. Números nas variáveis do Deus (juizo_lente_einstein, juizo_lente_sombra, juizo_anel_forca/pos/larg/cor, juizo_branco_lente).",
+                    "// t263: disco de acreção no negro e jatos de luz no branco (juizo_disco_*, juizo_jato_*), só na camada Estrelas.",
                     "const deus = runtimeScene.getObjects(\"deus\")[0];",
                     "const cache = runtimeScene.__lenteBuracos || (runtimeScene.__lenteBuracos = {});",
                     "if (!cache.filtros) {",
-                    "  const frag = \"\\n#ifdef GL_FRAGMENT_PRECISION_HIGH\\nprecision highp float;\\n#else\\nprecision mediump float;\\n#endif\\nvarying vec2 vTextureCoord;\\nuniform sampler2D uSampler;\\nuniform vec4 inputSize;\\nuniform vec4 outputFrame;\\nuniform vec2 negro;\\nuniform float negroR;\\nuniform float negroK;\\nuniform vec2 branco;\\nuniform float brancoR;\\nuniform float brancoK;\\nuniform float einstein;\\nuniform float brancoLente;\\nuniform float sombra;\\nuniform float anelForca;\\nuniform float anelPos;\\nuniform float anelLarg;\\nuniform vec3 anelCor;\\nuniform float fundo;\\n\\nvec4 amostra(vec2 s) {\\n  vec2 uv = (s - outputFrame.xy) * inputSize.zw;\\n  vec2 lim = outputFrame.zw * inputSize.zw;\\n  uv = clamp(uv, vec2(0.0), lim - inputSize.zw);\\n  return texture2D(uSampler, uv);\\n}\\n\\nvoid main() {\\n  vec2 s = vTextureCoord * inputSize.xy + outputFrame.xy;\\n  vec2 d = s - negro;\\n  float r2 = max(dot(d, d), 1.0);\\n  float re = negroR * einstein;\\n  vec2 db = s - branco;\\n  float rb2 = max(dot(db, db), 1.0);\\n  float rb = brancoR * brancoLente;\\n  vec2 fonte = s - d * (re * re * negroK / r2) + db * (rb * rb * brancoK / rb2);\\n  vec4 c = amostra(fonte);\\n  float r = sqrt(r2);\\n  float R = max(negroR, 1.0);\\n  float dentro = (1.0 - smoothstep(R * 0.97, R * 1.03, r)) * sombra * negroK;\\n  c = mix(c, vec4(0.0, 0.0, 0.0, fundo), clamp(dentro, 0.0, 1.0));\\n  float x = (r / R - anelPos) / anelLarg;\\n  float anel = clamp(anelForca * negroK * exp(-x * x) * (1.0 - fundo), 0.0, 1.0);\\n  c.rgb = min(c.rgb + anelCor * anel, vec3(1.0));\\n  c.a = max(c.a, anel);\\n  gl_FragColor = c;\\n}\\n\";",
+                    "  const frag = \"\\n#ifdef GL_FRAGMENT_PRECISION_HIGH\\nprecision highp float;\\n#else\\nprecision mediump float;\\n#endif\\nvarying vec2 vTextureCoord;\\nuniform sampler2D uSampler;\\nuniform vec4 inputSize;\\nuniform vec4 outputFrame;\\nuniform vec2 negro;\\nuniform float negroR;\\nuniform float negroK;\\nuniform vec2 branco;\\nuniform float brancoR;\\nuniform float brancoK;\\nuniform float einstein;\\nuniform float brancoLente;\\nuniform float sombra;\\nuniform float anelForca;\\nuniform float anelPos;\\nuniform float anelLarg;\\nuniform vec3 anelCor;\\nuniform float fundo;\\nuniform float tempo;\\nuniform float discoForca;\\nuniform float discoInc;\\nuniform float discoDentro;\\nuniform float discoFora;\\nuniform float discoGiro;\\nuniform float discoDoppler;\\nuniform float discoHalo;\\nuniform vec3 discoQuente;\\nuniform vec3 discoFrio;\\nuniform float jatoForca;\\nuniform float jatoVel;\\nuniform float jatoRaios;\\nuniform float jatoAlcance;\\nuniform vec3 jatoCor;\\n\\nconst float PI = 3.14159265;\\n\\nvec4 amostra(vec2 s) {\\n  vec2 uv = (s - outputFrame.xy) * inputSize.zw;\\n  vec2 lim = outputFrame.zw * inputSize.zw;\\n  uv = clamp(uv, vec2(0.0), lim - inputSize.zw);\\n  return texture2D(uSampler, uv);\\n}\\n\\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\\n\\n// ru\\u00eddo peri\\u00f3dico em x (per\\u00edodo P c\\u00e9lulas), para dar a volta no \\u00e2ngulo sem emenda\\nfloat ruidoP(vec2 p, float P) {\\n  vec2 i = floor(p);\\n  vec2 f = fract(p);\\n  f = f * f * (3.0 - 2.0 * f);\\n  float x0 = mod(i.x, P);\\n  float x1 = mod(i.x + 1.0, P);\\n  float a = hash(vec2(x0, i.y));\\n  float b = hash(vec2(x1, i.y));\\n  float c = hash(vec2(x0, i.y + 1.0));\\n  float d = hash(vec2(x1, i.y + 1.0));\\n  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);\\n}\\n\\nfloat fbmP(vec2 p, float P) {\\n  float v = 0.0;\\n  float a = 0.5;\\n  for (int i = 0; i < 4; i++) {\\n    v += a * ruidoP(p, P);\\n    p *= 2.0;\\n    P *= 2.0;\\n    a *= 0.5;\\n  }\\n  return v;\\n}\\n\\n// textura girando em volta (ang em radianos, rr em raios), sem emenda\\nfloat redemoinho(float ang, float rr, float giro, float celulas) {\\n  float x = (ang / (2.0 * PI) + 0.5) * celulas + giro * celulas;\\n  return fbmP(vec2(x, rr * 3.0), celulas);\\n}\\n\\nvoid main() {\\n  vec2 s = vTextureCoord * inputSize.xy + outputFrame.xy;\\n  vec2 d = s - negro;\\n  float r2 = max(dot(d, d), 1.0);\\n  float re = negroR * einstein;\\n  vec2 db = s - branco;\\n  float rb2 = max(dot(db, db), 1.0);\\n  float rb = brancoR * brancoLente;\\n  vec2 fonte = s - d * (re * re * negroK / r2) + db * (rb * rb * brancoK / rb2);\\n  vec4 c = amostra(fonte);\\n  float r = sqrt(r2);\\n  float R = max(negroR, 1.0);\\n  float dentro = (1.0 - smoothstep(R * 0.97, R * 1.03, r)) * sombra * negroK;\\n  c = mix(c, vec4(0.0, 0.0, 0.0, fundo), clamp(dentro, 0.0, 1.0));\\n\\n  if (fundo < 0.5) {\\n    vec3 luz = vec3(0.0);\\n    // ---- buraco negro: anel de f\\u00f3tons, disco de acre\\u00e7\\u00e3o e halo\\n    vec2 q = d / R;\\n    float rq = r / R;\\n    float x = (rq - anelPos) / anelLarg;\\n    luz += anelCor * anelForca * exp(-x * x);\\n    if (negroK > 0.0) {\\n      // disco no plano inclinado: y achatado por discoInc\\n      vec2 pl = vec2(q.x, q.y / discoInc);\\n      float rr = length(pl);\\n      float ang = atan(pl.y, pl.x);\\n      float giro = tempo * discoGiro / pow(max(rr, 0.5), 1.5);\\n      float faixa = smoothstep(discoDentro * 0.85, discoDentro, rr) * (1.0 - smoothstep(discoFora * 0.65, discoFora, rr));\\n      float tex = redemoinho(ang, rr, giro / (2.0 * PI), 16.0);\\n      float doppler = max(0.0, 1.0 + discoDoppler * (pl.x / max(rr, 0.001)));\\n      float I = faixa * (0.25 + 1.1 * tex * tex) * pow(discoDentro / max(rr, discoDentro), 1.4) * doppler;\\n      // a metade de tr\\u00e1s (acima, q.y < 0) some atr\\u00e1s da sombra\\n      float visivel = q.y > 0.0 ? 1.0 : smoothstep(0.97, 1.05, rq);\\n      // halo: a luz da metade de tr\\u00e1s curvada em volta da sombra\\n      float angT = atan(q.y, q.x);\\n      float halo = smoothstep(1.0, 1.08, rq) * (1.0 - smoothstep(1.2, 1.75, rq))\\n        * (0.35 + 0.9 * redemoinho(angT, rq, tempo * discoGiro / (2.0 * PI), 16.0))\\n        * max(0.0, 1.0 + discoDoppler * q.x / max(rq, 0.001)) * discoHalo;\\n      float E = (I * visivel + halo) * discoForca;\\n      luz += mix(discoFrio, discoQuente, clamp(E * 0.8, 0.0, 1.0)) * E;\\n    }\\n    luz *= negroK;\\n    // ---- buraco branco: raios de luz correndo para fora\\n    if (brancoK > 0.0) {\\n      vec2 qb = db / max(brancoR, 1.0);\\n      float rqb = length(qb);\\n      float angB = atan(qb.y, qb.x);\\n      float raio = fbmP(vec2((angB / (2.0 * PI) + 0.5) * jatoRaios, rqb * 1.2 - tempo * jatoVel), jatoRaios);\\n      float cai = smoothstep(0.9, 1.1, rqb) * exp(-(rqb - 1.0) / max(jatoAlcance, 0.01));\\n      luz += jatoCor * jatoForca * brancoK * cai * (0.25 + 1.6 * pow(raio, 3.0));\\n    }\\n    float a = clamp(max(max(luz.r, luz.g), luz.b), 0.0, 1.0);\\n    c.rgb = min(c.rgb + luz, vec3(1.0));\\n    c.a = max(c.a, a);\\n  }\\n  gl_FragColor = c;\\n}\\n\";",
                     "  cache.filtros = [\"Fundo\", \"Estrelas\"].map((nome, i) => {",
                     "    const f = new PIXI.Filter(undefined, frag, {",
                     "      negro: [0, 0], negroR: 0, negroK: 0, branco: [0, 0], brancoR: 0, brancoK: 0, einstein: 1, brancoLente: 1,",
-                    "      sombra: 1, anelForca: 0, anelPos: 1, anelLarg: 1, anelCor: [1, 1, 1], fundo: i === 0 ? 1 : 0,",
+                    "      sombra: 1, anelForca: 0, anelPos: 1, anelLarg: 1, anelCor: [1, 1, 1], fundo: i === 0 ? 1 : 0, tempo: 0,",
+                    "      discoForca: 0, discoInc: 1, discoDentro: 1, discoFora: 2, discoGiro: 0, discoDoppler: 0, discoHalo: 0,",
+                    "      discoQuente: [1, 1, 1], discoFrio: [1, 1, 1], jatoForca: 0, jatoVel: 0, jatoRaios: 1, jatoAlcance: 1,",
+                    "      jatoCor: [1, 1, 1],",
                     "    });",
                     "    f.padding = 0;",
                     "    f.enabled = false;",
@@ -169345,9 +169433,9 @@
                     "const n = k => v.get(k).getAsNumber();",
                     "const tela = runtimeScene.getGame().getRenderer().getPIXIRenderer().screen;",
                     "const z = runtimeScene.getLayer(\"\").getCameraZoom();",
-                    "const cor = v.get(\"juizo_anel_cor\").getAsString().split(\";\").map(x => Number(x) / 255);",
                     "const tamNegro = n(\"juizo_buraco_tam_ini\") + (1 - n(\"juizo_buraco_tam_ini\")) * n(\"juizo_negro_e\");",
                     "const brancoAtivo = v.get(\"juizo_branco_ativo\").getAsBoolean();",
+                    "const tempo = runtimeScene.getTimeManager().getTimeFromStart() / 1000;",
                     "for (const f of cache.filtros) {",
                     "  const u = f.uniforms;",
                     "  u.negro = [tela.width / 2 + n(\"juizo_negro_ox\") * z, tela.height / 2 + n(\"juizo_negro_oy\") * z];",
@@ -169362,7 +169450,22 @@
                     "  u.anelForca = n(\"juizo_anel_forca\");",
                     "  u.anelPos = n(\"juizo_anel_pos\");",
                     "  u.anelLarg = Math.max(0.001, n(\"juizo_anel_larg\"));",
-                    "  u.anelCor = cor;",
+                    "  u.anelCor = v.get(\"juizo_anel_cor\").getAsString().split(\";\").map(x => Number(x) / 255);",
+                    "  u.tempo = tempo;",
+                    "  u.discoForca = n(\"juizo_disco_forca\");",
+                    "  u.discoInc = Math.max(0.01, n(\"juizo_disco_inc\"));",
+                    "  u.discoDentro = n(\"juizo_disco_dentro\");",
+                    "  u.discoFora = n(\"juizo_disco_fora\");",
+                    "  u.discoGiro = n(\"juizo_disco_giro\");",
+                    "  u.discoDoppler = n(\"juizo_disco_doppler\");",
+                    "  u.discoHalo = n(\"juizo_disco_halo\");",
+                    "  u.discoQuente = v.get(\"juizo_disco_quente\").getAsString().split(\";\").map(x => Number(x) / 255);",
+                    "  u.discoFrio = v.get(\"juizo_disco_frio\").getAsString().split(\";\").map(x => Number(x) / 255);",
+                    "  u.jatoForca = n(\"juizo_jato_forca\");",
+                    "  u.jatoVel = n(\"juizo_jato_vel\");",
+                    "  u.jatoRaios = Math.max(1, Math.round(n(\"juizo_jato_raios\")));",
+                    "  u.jatoAlcance = n(\"juizo_jato_alcance\");",
+                    "  u.jatoCor = v.get(\"juizo_jato_cor\").getAsString().split(\";\").map(x => Number(x) / 255);",
                     "}"
                   ],
                   "parameterObjects": "",

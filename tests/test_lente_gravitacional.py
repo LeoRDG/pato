@@ -1,5 +1,5 @@
 """Lente gravitacional dos buracos do Juízo: shader nas camadas Fundo e Estrelas, a antiga BulgePinch desligada
-(tools/t262_lente_gravitacional.py)."""
+(tools/t262_lente_gravitacional.py, tools/t263_disco_de_acrecao.py)."""
 import json, os, sys, unittest
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,6 +34,20 @@ class LenteGravitacional(unittest.TestCase):
         t = json.dumps(self.j, ensure_ascii=False)
         self.assertNotIn('"\\"Lente negra\\"", "yes"', t)
 
+
+    def test_disco_e_jatos(self):
+        """t263: disco de acreção no negro e raios no branco, só na camada Estrelas (fundo < 0.5)."""
+        for n in ('juizo_disco_forca', 'juizo_disco_inc', 'juizo_disco_dentro', 'juizo_disco_fora', 'juizo_disco_giro',
+                  'juizo_disco_doppler', 'juizo_disco_halo', 'juizo_disco_quente', 'juizo_disco_frio', 'juizo_jato_forca',
+                  'juizo_jato_vel', 'juizo_jato_raios', 'juizo_jato_alcance', 'juizo_jato_cor'):
+            self.assertIn(n, self.v, n)
+            self.assertIn(f'"{n}"', self.code, n)
+        self.assertIn('if (fundo < 0.5)', self.code)
+        self.assertIn('getTimeFromStart()', self.code)
+
+    def test_disco_preto_nao_cobre_o_disco(self):
+        t = json.dumps(self.j, ensure_ascii=False)
+        self.assertIn('"PrimitiveDrawing::FillOpacity"}, "parameters": ["juizo_negro", "=", "0"]', t)
 
 if __name__ == '__main__':
     unittest.main()
