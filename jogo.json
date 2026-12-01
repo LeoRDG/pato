@@ -75931,6 +75931,24 @@
           "persistentUuid": "decd58ad-150e-5d52-833d-e621697a8105",
           "type": "number",
           "value": 0.85
+        },
+        {
+          "name": "estrela_suga_ordem",
+          "persistentUuid": "0a822718-198d-510f-b6b4-7ca00d202ccf",
+          "type": "number",
+          "value": 0.8
+        },
+        {
+          "name": "estrela_suga_acel_k",
+          "persistentUuid": "0f2cc13c-f34e-5505-8fd4-796d6019083b",
+          "type": "number",
+          "value": 0.55
+        },
+        {
+          "name": "estrela_suga_acel_longe",
+          "persistentUuid": "a3edf410-156e-5594-893d-25b20f970e88",
+          "type": "number",
+          "value": 0.6
         }
       ],
       "effects": [
@@ -167153,7 +167171,7 @@
                         "estrela",
                         "atraso",
                         "=",
-                        "RandomFloatInRange(0, deus.juizo_sugar_espalha)"
+                        "deus.juizo_sugar_espalha * ((1 - estrela.prof) * deus.estrela_suga_ordem + RandomFloat(1 - deus.estrela_suga_ordem))"
                       ]
                     },
                     {
@@ -169079,7 +169097,7 @@
                         "estrela",
                         "v",
                         "+",
-                        "deus.juizo_sugar_acel * TimeDelta()"
+                        "deus.juizo_sugar_acel * deus.estrela_suga_acel_k * (deus.estrela_suga_acel_longe + (1 - deus.estrela_suga_acel_longe) * estrela.prof) * TimeDelta()"
                       ]
                     },
                     {
