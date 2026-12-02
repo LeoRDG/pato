@@ -1,6 +1,7 @@
 // Placar global do pato: Cloudflare Worker + D1.
 //   POST <base>/comecar   {nivel}            -> {token}         (no começo da corrida)
 //   POST <base>           {corrida_fim, nome, upgrades, token}  -> {ok, pontos, posicao_tempo, posicao_pontos}
+//   GET  <base>/pais                                           -> {pais} (país de quem pede; nada é guardado: o jogo escolhe o idioma)
 //   GET  <base>?nivel=Inferno&tipo=tempo|pontos&n=20           -> {nivel, tipo, linhas: [...]} (melhor de cada nome)
 // Cada linha traz pais: o código ISO de 2 letras do país de onde a corrida foi enviada (request.cf.country), '' se não souber.
 // Corridas ocultas (moderação ou nome banido: admin.mjs) não aparecem no placar nem contam nas posições.
@@ -73,6 +74,12 @@ export async function trata(req, env, agora = Date.now()) {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
   if (!env.PLACAR_SEGREDO) return json({ erro: 'servidor sem PLACAR_SEGREDO' }, 500, cors);
   const url = new URL(req.url);
+
+  if (req.method === 'GET' && url.pathname.endsWith('/pais')) {
+    return new Response(JSON.stringify({ pais: paisDe(req) }), {
+      status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, no-store', ...cors },
+    });
+  }
 
   if (req.method === 'GET') {
     const nivel = url.searchParams.get('nivel');

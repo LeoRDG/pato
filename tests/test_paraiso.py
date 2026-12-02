@@ -38,7 +38,7 @@ class Paraiso(unittest.TestCase):
     def test_cena_depois_do_purgatorio_com_os_eventos_comuns(self):
         nomes = [l['name'] for l in self.d['layouts']]
         self.assertEqual(nomes.index('Paraiso'), nomes.index('Purgatorio') + 1)
-        links = [e['target'] for e in self.cena['events'] if e['type'] == 'BuiltinCommonInstructions::Link']
+        links = [e['target'] for e in self.cena['events'] if e['type'] == 'BuiltinCommonInstructions::Link' and e['target'] != 'Idioma']  # Idioma: t254
         self.assertEqual(links, ['Jogador', 'Inimigos', 'InimigosParaiso', 'Combate', 'HUD', 'Portais', 'Musica'])  # Musica: t209
         # (t138) a camada de luz da luta com o chefe final fica escondida até a luta
         self.assertEqual([c['name'] for c in self.cena['layers']], ['Fundo', 'Estrelas', '', 'Luz', 'HUD'])  # Estrelas: t167

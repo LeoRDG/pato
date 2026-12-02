@@ -63,7 +63,7 @@ class Purgatorio(unittest.TestCase):
     def test_cena_logo_depois_do_inferno_com_os_eventos_comuns(self):
         nomes = [l['name'] for l in self.d['layouts']]
         self.assertEqual(nomes.index('Purgatorio'), nomes.index('Inferno') + 1)
-        links = [e['target'] for e in self.cena['events'] if e['type'] == 'BuiltinCommonInstructions::Link']
+        links = [e['target'] for e in self.cena['events'] if e['type'] == 'BuiltinCommonInstructions::Link' and e['target'] != 'Idioma']  # Idioma: t254
         self.assertEqual(links, ['Jogador', 'Inimigos', 'InimigosPurgatorio', 'Combate', 'HUD', 'CenarioPurgatorio', 'Portais', 'Musica'])  # Musica: t209
         self.assertEqual([c['name'] for c in self.cena['layers']], ['Fundo', '', 'HUD'])
         presentes = {i['name'] for i in self.cena['instances']}

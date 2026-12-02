@@ -14,8 +14,8 @@ class TelaDeResultado(unittest.TestCase):
         cls.r = m.cena(cls.d, 'Resultado')
 
     def test_cena_liga_so_o_grupo_do_placar(self):
-        link = self.r['events'][0]
-        self.assertEqual(link['type'], 'BuiltinCommonInstructions::Link')
+        links = [e for e in self.r['events'] if e['type'] == 'BuiltinCommonInstructions::Link' and e['target'] != 'Idioma']
+        link = links[0]   # o Idioma (t254) é ligado em toda cena
         self.assertEqual(link['target'], 'Jogador')
         self.assertEqual(link['include'], {'includeConfig': 1, 'eventsGroup': 'Corrida (placar)'})
 

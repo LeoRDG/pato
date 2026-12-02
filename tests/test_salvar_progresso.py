@@ -17,7 +17,7 @@ class SalvarProgresso(unittest.TestCase):
     def test_menu_carrega_antes_de_ir_para_o_ultimo_hub(self):
         menu = m.cena(self.d, 'Menu')['events']
         carrega = m.acha(menu, 'Carregar progresso')
-        self.assertIs(menu[0], carrega)
+        self.assertIs([e for e in menu if e.get('target') != 'Idioma'][0], carrega)   # Idioma (t254) vem antes
         codigo = '\n'.join(carrega['events'][0]['inlineCode'])
         for k in CHAVES:
             self.assertIn(f'"{k}"', codigo)

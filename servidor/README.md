@@ -6,6 +6,7 @@ This serves the game's per-level leaderboards: fastest clear and highest score. 
 |---|---|
 | `POST <base>/comecar {nivel}` | Returns a signed run token. The game asks for it when a run starts. |
 | `POST <base>` | Submits a finished run. The server checks it, recomputes the score and stores it. Returns `{ok, pontos, posicao_tempo, posicao_pontos}`. |
+| `GET <base>/pais` | Returns the visitor's country (`{pais}`), so the game picks its language (Portuguese in Brazil, English elsewhere). Nothing is stored. |
 | `GET <base>?nivel=Inferno&tipo=tempo\|pontos&n=20` | Returns the top `n` runs, showing each name's best (with country, deaths, hub trips and upgrades). Hidden runs are left out. |
 
 Each run stores the country it was sent from (`pais`, the 2-letter code Cloudflare gives in `request.cf.country`; empty when unknown or Tor). The game shows it after the name.

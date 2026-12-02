@@ -57,6 +57,18 @@ test('corrida com token entra, com pontos do servidor, e aparece no placar', asy
   assert.equal(top.linhas[0].pais, '');   // sem request.cf (fora da Cloudflare)
 });
 
+test('GET /pais devolve o país de quem pede, sem guardar nada', async () => {
+  const e = env();
+  const r = new Request(`${BASE}/pais`, { headers: { Origin: 'http://localhost:8765' } });
+  Object.defineProperty(r, 'cf', { value: { country: 'US' } });
+  const res = await trata(r, e);
+  assert.deepEqual(await res.json(), { pais: 'US' });
+  assert.equal(res.headers.get('Cache-Control'), 'private, no-store');
+  assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'http://localhost:8765');
+  assert.deepEqual(await (await trata(new Request(`${BASE}/pais`), e)).json(), { pais: '' });
+  assert.equal((await e.DB.prepare('SELECT COUNT(*) AS n FROM corridas').first()).n, 0);
+});
+
 test('guarda o país de onde a corrida veio', async () => {
   const e = env();
   const tk = await token(e);
