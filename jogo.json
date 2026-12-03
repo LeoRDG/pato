@@ -12320,7 +12320,7 @@
           "name": "coice_decai",
           "persistentUuid": "ab927ebb-dfcd-45fc-b70b-2316a0671fbc",
           "type": "number",
-          "value": 0.000001
+          "value": 1e-06
         },
         {
           "name": "recuo_max",
@@ -128978,6 +128978,28 @@
                         "repulsao",
                         "=",
                         "Arma.repulsao"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetXY"
+                      },
+                      "parameters": [
+                        "projetil",
+                        "=",
+                        "bocal_x - mira_lado * cos(mira_a) * max(0, (bocal_x - pato.CenterX()) * mira_lado * cos(mira_a) + (bocal_y - (pato.Y() + pato.Height() * pato.tiro_ombro_frac)) * sin(mira_a)) + mira_lado * cos(mira_a) * projetil.Width() / 2 - projetil.Width() / 2",
+                        "=",
+                        "bocal_y - sin(mira_a) * max(0, (bocal_x - pato.CenterX()) * mira_lado * cos(mira_a) + (bocal_y - (pato.Y() + pato.Height() * pato.tiro_ombro_frac)) * sin(mira_a)) + sin(mira_a) * projetil.Width() / 2 - projetil.Height() / 2"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetZOrder"
+                      },
+                      "parameters": [
+                        "projetil",
+                        "=",
+                        "Arma.ZOrder() - 1"
                       ]
                     },
                     {
