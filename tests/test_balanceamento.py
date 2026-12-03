@@ -20,7 +20,8 @@ class Balanceamento(unittest.TestCase):
         self.assertNotIn('vida', {x['name'] for x in ch['initialVariables']})
 
     def test_invocados_nao_pontuam(self):
-        conta = m.folha(self.d, 'Combate')['events'][6]['events'][0]['events'][2]
+        conta = next(e for e in m.todos(m.folha(self.d, 'Combate')['events'])
+                     if any(a['parameters'][:1] == ['corrida.abates'] for a in e.get('actions', [])))
         self.assertEqual(conta['actions'][0]['parameters'][:3], ['corrida.abates', '+', '1'])
         self.assertIn(['Inimigo', 'invocada', 'False', ''], [c['parameters'] for c in conta['conditions']])
         grupo = next(g for g in self.d['objectsGroups'] if g['name'] == 'Inimigo')

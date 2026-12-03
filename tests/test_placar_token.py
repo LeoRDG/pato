@@ -23,7 +23,7 @@ class PlacarToken(unittest.TestCase):
         # todo evento JS do placar fica dentro de try/catch e as requisições têm limite de tempo
         g = m.acha(m.folha(self.d, 'Jogador')['events'], 'Corrida (placar)')
         js = [e['inlineCode'] for e in m.todos(g['events']) if e['type'].endswith('JsCode')]
-        self.assertEqual(len(js), 4)
+        self.assertEqual(len(js), 5)   # + o zera de corrida.abatidos (t266)
         for linhas in js:
             self.assertEqual(linhas[0], 'try {')
             self.assertTrue(linhas[-1].startswith('} catch (e)'))
