@@ -93045,6 +93045,23 @@
               "value": "SERVIDOR SEM PLACAR_SEGREDO"
             }
           ]
+        },
+        {
+          "type": "structure",
+          "children": [
+            {
+              "name": "en",
+              "persistentUuid": "a1666e16-025b-5fd4-ba86-9f21a4b99860",
+              "type": "string",
+              "value": "TAP TO CONTINUE"
+            },
+            {
+              "name": "pt",
+              "persistentUuid": "6ab7d2d5-d21f-5625-ac12-5b0eb0714a5b",
+              "type": "string",
+              "value": "TOQUE PARA CONTINUAR"
+            }
+          ]
         }
       ]
     },
@@ -114347,7 +114364,9 @@
                 "    F.global_pos_pontos, local.pontos > 0 ? pts(local.pontos) : \"-\");",
                 "",
                 "  if (st.t >= n(\"espera\")) {",
-                "    txt(\"dica\", \"ESPACO, ENTER OU CLIQUE PARA CONTINUAR\", W / 2, H - n(\"y_dica_base\"), n(\"tam_dica\"), cor(\"ui_cor_dim\"), \"meio\");",
+                "    // no celular (controles de toque ligados) a dica é o toque (t271)",
+                "    const dica = V.get(\"toque\").getChild(\"ativo\").getAsBoolean() ? \"TOQUE PARA CONTINUAR\" : \"ESPACO, ENTER OU CLIQUE PARA CONTINUAR\";",
+                "    txt(\"dica\", dica, W / 2, H - n(\"y_dica_base\"), n(\"tam_dica\"), cor(\"ui_cor_dim\"), \"meio\");",
                 "  }",
                 "  for (const id in st.textos) if (!usados.has(id)) st.textos[id].hide(true);",
                 "} catch (e) { /* a tela falhou: a volta para o hub continua funcionando (evento seguinte) */ }"
@@ -114421,6 +114440,14 @@
                       "parameters": [
                         "",
                         "\"Left\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "HasAnyTouchOrMouseStarted"
+                      },
+                      "parameters": [
+                        ""
                       ]
                     }
                   ]
@@ -128443,6 +128470,25 @@
                 "const D = jogo.getVariables().get(\"desempenho\");",
                 "const num = k => D.getChild(k).getAsNumber(), bol = k => D.getChild(k).getAsBoolean();",
                 "const cel = gdjs.evtTools.common.isMobile() || bol(\"forcar_celular\");",
+                "try {",
+                "  // Escala das cenas no celular (t271): a escala de toda cena vem da largura lógica da tela, não da do buffer, então a",
+                "  // resolução menor do celular não encolhe as cenas que não têm este bloco (Resultado, Menu, Vitoria). Uma vez só.",
+                "  if (!gdjs.__escalaLogica && gdjs.RuntimeScenePixiRenderer) {",
+                "    gdjs.__escalaLogica = true;",
+                "    const P = gdjs.RuntimeScenePixiRenderer.prototype;",
+                "    const original = P.onGameResolutionResized;",
+                "    P.onGameResolutionResized = function (...a) {",
+                "      const r = original.apply(this, a);",
+                "      const pr = this._runtimeGameRenderer && this._runtimeGameRenderer.getPIXIRenderer();",
+                "      if (pr && pr.screen && this._pixiContainer) {",
+                "        const g = this._runtimeScene.getGame();",
+                "        this._pixiContainer.scale.set(pr.screen.width / g.getGameResolutionWidth(), pr.screen.height / g.getGameResolutionHeight());",
+                "      }",
+                "      return r;",
+                "    };",
+                "    for (const c of jogo.getSceneStack()._stack || []) if (c.getRenderer) c.getRenderer().onGameResolutionResized();",
+                "  }",
+                "} catch (e) { /* fica a correção por quadro do bloco abaixo */ }",
                 "if (cel) {",
                 "  // resolução do desenho: o PIXI desenha num buffer menor e estica na tela (posições, câmera e toque iguais)",
                 "  const r = jogo.getRenderer().getPIXIRenderer();",
