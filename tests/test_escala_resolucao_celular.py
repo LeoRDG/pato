@@ -22,7 +22,7 @@ class EscalaResolucaoCelular(unittest.TestCase):
         j = c.index('  const cena = runtimeScene.getRenderer().getPIXIContainer();')
         k = c.index('  if (r && res > 0 && (cena.scale.x !== 1 || cena.scale.y !== 1)) cena.scale.set(1, 1);')
         self.assertTrue(i < j < k, 'a correção fica dentro do bloco do celular, depois de mudar a resolução')
-        self.assertLess(k, next(n for n, l in enumerate(c) if 'setMaximumFps' in l))
+        self.assertLess(k, next(n for n, l in enumerate(c) if '_minFPS' in l))   # o limite de quadros saiu daqui (t272)
 
 
 if __name__ == '__main__':

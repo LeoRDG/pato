@@ -23,9 +23,10 @@ def acoes(nome):
 def test_variaveis():
     d = next(v for v in JOGO['variables'] if v['name'] == 'desempenho')
     val = {c['name']: c.get('value') for c in d['children']}
-    assert {'forcar_celular', 'resolucao_celular', 'fps_max_celular', 'fps_min_celular', 'sem_filtros_celular',
+    assert {'forcar_celular', 'resolucao_celular', 'fps_min_celular', 'sem_filtros_celular',
             'fundo_corte', 'lava_margem', 'bolha_vida_max'} <= set(val)
-    assert 0 < val['resolucao_celular'] <= 1 and val['fps_min_celular'] <= val['fps_max_celular']
+    assert 0 < val['resolucao_celular'] <= 1 and 0 < val['fps_min_celular'] <= 60
+    assert 'fps_max_celular' not in val   # o celular usa o limite da tela, como o PC (t272)
     # no computador o fps continua o das propriedades do projeto
     assert JOGO['properties']['maxFPS'] == 60
 
@@ -33,7 +34,7 @@ def test_variaveis():
 def test_script_do_celular_em_todas_as_cenas_de_jogo():
     g = next(e for e in folha('Combate')['events'] if e.get('name') == 'Desempenho (celular)')
     codigo = '\n'.join(next(e for e in todos(g['events']) if e['type'].endswith('JsCode'))['inlineCode'])
-    for trecho in ('isMobile()', 'forcar_celular', 'r.resolution = res', 'setMaximumFps', '_minFPS',
+    for trecho in ('isMobile()', 'forcar_celular', 'r.resolution = res', 'fps_min_celular', '_minFPS',
                    '"Lente negra"', '"Brilho das estrelas"', '"Menos vibrante"', '"Brilho"', '"moeda"'):
         assert trecho in codigo, trecho
     for cena in JOGO['layouts']:
