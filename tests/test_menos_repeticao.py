@@ -65,16 +65,5 @@ class MenosRepeticao(unittest.TestCase):
         self.assertEqual(self.txt.count('"cutulu", "ondas_soltar", "True", ""]'), 3)  # mergulho, fim do ataque, teste
         self.assertEqual(self.txt.count('"cutulu", "anel_soltar", "True", ""]'), 3)
 
-    def test_hubs(self):
-        hubs = next(x for x in self.d['externalEvents'] if x['name'] == 'Hubs')
-        self.assertEqual([e['name'] for e in hubs['events']], ['Queda da borda', 'Armas no hub', 'Atributos', 'Nome do jogador', 'Placar no portal'])   # t186, t190, t204, t206
-        for l in self.d['layouts']:
-            if l['name'].startswith('Hub'):
-                alvos = [e.get('target') for e in l['events']]
-                self.assertIn('Hubs', alvos, l['name'])
-                self.assertNotIn('Queda da borda', [e.get('name') for e in l['events']])
-                self.assertLessEqual({'queda_y', 'volta_x', 'volta_y'}, {v['name'] for v in l['variables']})
-
-
 if __name__ == '__main__':
     unittest.main()

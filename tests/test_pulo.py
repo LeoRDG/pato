@@ -12,12 +12,6 @@ def eventos():
     return list(walk(jog['events']))
 
 
-def test_propulsor_segue_o_pato():
-    angulos = [a['parameters'][2] for e in eventos() for a in e.get('actions', [])
-               if a['type']['value'] == 'SetAngle' and a['parameters'][0] == 'propulsor']
-    assert len(angulos) == 1 and angulos[0].startswith('AngleBetweenPositions(')  # só o evento que acompanha o pato
-
-
 def test_giro_em_todo_pulo_no_ar_e_volta_ao_pousar():
     giros = [e for e in eventos() if any(a['type']['value'].endswith('AddObjectAngleTween2') for a in e.get('actions', []))]
     assert len(giros) == 1

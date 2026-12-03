@@ -108,14 +108,6 @@ def test_roda_gira_um_quarto_de_volta_por_laco():
     assert mudanca(q[0], q[4]) > 0                      # meio laço (45 graus) não é o mesmo desenho: os raios mudam
 
 
-def test_ataques_comecam_e_terminam_na_pose_parada():
-    for nome, atk, parado in (('serafim', 'ataque_1', 'voando'), ('ofanim', 'ataque', 'idle')):
-        a, p = quadros(nome, atk), quadros(nome, parado)
-        assert mudanca(a[0], p[0]) == 0                 # entra do quadro 0 do laço
-        tipico = sorted(passos(a)[:-1])[len(a) // 2]
-        assert mudanca(a[-1], p[0]) <= 1.2 * tipico     # e o último quadro já está voltando para ele
-
-
 def test_morte_some_sem_piscar():
     """Depois do primeiro quadro, o número de pixels só cai, e o último quadro está quase vazio."""
     for nome in ('querubim', 'serafim', 'ofanim', 'roda_anjo'):

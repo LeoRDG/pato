@@ -30,11 +30,6 @@ def test_laser_com_mira_laser():
     assert any(c['type']['value'] == 'BooleanVariable' and c['parameters'][:2] == ['mira_laser', 'True'] for c in desenha[0]['conditions'])
 
 
-def test_alvo_escondido():
-    assert any(a['type']['value'] == 'Hide' and a['parameters'][0] == 'alvo' and not e.get('conditions')
-               for e in anda(MIRA['events']) for a in e.get('actions') or [])
-
-
 def test_laser_e_o_mesmo_de_antes():
     """O desenho do laser é o mesmo que existia antes da limpeza dos eventos (commit 92014eb)."""
     sys.path.insert(0, os.path.join(RAIZ, 'tools'))

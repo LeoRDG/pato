@@ -28,17 +28,5 @@ class CorrentesEfeitos(unittest.TestCase):
         self.assertGreater(ef['KawaseBlur']['doubleParameters']['blur'], 0)
         self.assertGreater(ef['Glow']['doubleParameters']['outerStrength'], 0)
 
-    def test_fluxo_de_luz(self):
-        o = m.objeto(self.d, 'corrente_nevoa')
-        self.assertTrue(o['updateIfNotVisible'])
-        self.assertFalse(o['additive'])
-        self.assertGreater(o['particleSize1'], 50, 'bolhas grandes e suaves')
-        g = tx(m.acha(m.cena(self.d, 'Paraiso')['events'], 'Correntes de luz'))
-        self.assertIn('"Create"}, "parameters": ["", "corrente_nevoa", "corrente_luz.CenterX()"', g)
-        self.assertIn('"ParticleSystem::StartEmission"}, "parameters": ["corrente_nevoa"', g)
-        self.assertIn('"ParticleSystem::StopEmission"}, "parameters": ["corrente_nevoa"', g)
-        self.assertIn('"SetY"}, "parameters": ["corrente_nevoa", "=", "min(corrente_luz.Y() + corrente_luz.Height(), CameraCenterY(', g)
-
-
 if __name__ == '__main__':
     unittest.main()

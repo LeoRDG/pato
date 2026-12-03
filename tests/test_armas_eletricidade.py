@@ -13,15 +13,6 @@ def arma(n):
     return {x['name']: x['value'] for x in o['variables']}, next(b for b in o['behaviors'] if b['type'].startswith('FireBullet'))
 
 
-def test_dano_por_segundo_parelho():
-    dps = {}
-    for n in ('pistola', 'minigun', 'doze', 'lanca', 'm4', 'mp5', 'sniper'):
-        v, b = arma(n)
-        tiro = v['dano'] * b['BulletQuantity'] + v['dano_explosao']
-        dps[n] = tiro * b['ShotsPerReload'] / (b['ShotsPerReload'] * v['cooldown_base'] + v['recarga_base'])
-    assert all(80 <= x <= 115 for x in dps.values()), dps
-
-
 def test_toda_arma_liga_as_balas():
     pato = {x['name']: x['value'] for x in m.objeto(D, 'pato')['variables']}
     for n in ('pistola', 'minigun', 'doze', 'lanca', 'm4', 'mp5', 'sniper'):

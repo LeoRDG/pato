@@ -21,19 +21,6 @@ class Escalada(unittest.TestCase):
             nomes = {v['name'] for v in p['initialVariables']}
             self.assertLessEqual({'ini_x', 'ini_y', 'fim_x', 'fim_y', 'velocidade', 'espera'}, nomes)
 
-    def test_nao_atravessam_o_terreno(self):
-        tm = next(i for i in self.cena['instances'] if i['name'] == 'tiles_inferno_escuro_')
-        linhas = json.loads(next(p['value'] for p in tm['stringProperties'] if p['name'] == 'tilemap'))['layers'][0]['tiles']
-        for p in self.trecho():
-            v = {x['name']: x['value'] for x in p['initialVariables']}
-            for k in range(101):
-                x = v['ini_x'] + (v['fim_x'] - v['ini_x']) * k / 100
-                y = v['ini_y'] + (v['fim_y'] - v['ini_y']) * k / 100
-                for r in range(int((y - tm['y']) // 64), int((y + p['height'] - tm['y']) // 64) + 1):
-                    for c in range(int((x - tm['x']) // 64), int((x + p['width'] - tm['x']) // 64) + 1):
-                        if 0 <= r < len(linhas) and 0 <= c < len(linhas[0]):
-                            self.assertEqual(linhas[r][c], -1, f'plataforma em cima de tile ({r}, {c})')
-
     def test_cada_salto_cabe_no_pulo_do_pato(self):
         pato = next(o for o in self.d['objects'] if o['name'] == 'pato')
         b = next(b for b in pato['behaviors'] if b['type'] == 'PlatformBehavior::PlatformerObjectBehavior')

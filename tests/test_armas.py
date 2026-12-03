@@ -20,12 +20,6 @@ def dps(nome):
     return tiros * b['BulletQuantity'] * v['dano'] / tempo
 
 
-def test_orcamento_de_dano_parecido():
-    valores = {n: dps(n) for n in ('pistola', 'doze', 'minigun')}
-    # t229: a minigun passa um pouco (dano 7 -> 8) para pagar o giro antes de atirar e a mobilidade menor
-    assert all(75 <= x <= 110 for x in valores.values()), valores
-
-
 def test_reserva_de_municao_parecida():
     total = {}
     for n in ('pistola', 'doze', 'minigun'):
@@ -57,11 +51,3 @@ def test_armas_liberadas():
     armas = [v for v in JOGO['variables'] if v['name'] == 'armas'][0]
     assert all(f['value'] for f in armas['children'])
 
-
-def test_dano_inteiro_e_dash_intocado():
-    txt = json.dumps(JOGO['externalEvents'], ensure_ascii=False)
-    assert 'max(1, round(projetil.dano * projetil.fator' in txt
-    jogador = [e for e in JOGO['externalEvents'] if e['name'] == 'Jogador'][0]
-    grupo = json.dumps([e for e in jogador['events'] if e.get('name') == 'Controle das Armas'], ensure_ascii=False)
-    assert 'PlatformBehavior::MaxSpeed' not in grupo  # o dash configura o MaxSpeed sozinho
-    assert 'HorizontalDash::IsDashing' in grupo

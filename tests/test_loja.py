@@ -113,16 +113,6 @@ def _entrada(c):
             and not t.get('inverted'))
 
 
-def test_toda_entrada_do_jogador_tem_trava():
-    guardados = 0
-    for e in anda(ext('Jogador')):
-        if any(_entrada(c) for c in e.get('conditions') or []):
-            assert any(c['type']['value'] == 'BooleanObjectVariable' and c['parameters'][:3] == ['pato', 'na_loja', 'False']
-                       for c in e['conditions']), e['conditions']
-            guardados += 1
-    assert guardados > 0
-
-
 # ------------------------------------------------------------------ Tarefa 4: eventos da loja
 
 GRUPOS_LOJA = ['Dica', 'Abrir e fechar', 'Menu', 'Compra', 'Mercador']

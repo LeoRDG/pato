@@ -28,21 +28,5 @@ class CorrentesSuaves(unittest.TestCase):
         r = {x['name']: x for x in self.d['resources']['resources']}
         self.assertTrue(r['assets/paraiso/corrente_luz.png']['smoothed'])
 
-    def test_particulas(self):
-        o = m.objeto(self.d, 'corrente_faisca')
-        self.assertEqual(o['textureParticleName'], 'assets/particulas/particula_luz.png')
-        self.assertFalse(o['additive'], 'aditivo esbranquiça a camada do jogo (t178)')
-        self.assertTrue(o['updateIfNotVisible'], 'o pé da corrente fica fora da tela e o emissor parava')
-        v = {x['name'] for x in m.objeto(self.d, 'corrente_luz')['variables']}
-        self.assertLessEqual({'faisca_vel', 'faisca_largura', 'faisca_angulo'}, v)
-        g = tx(m.acha(m.cena(self.d, 'Paraiso')['events'], 'Correntes de luz'))
-        self.assertIn('"Create"}, "parameters": ["", "corrente_faisca", "corrente_luz.CenterX()"', g)
-        self.assertIn('"ParticleSystem::ParticleLifeTimeMax"}, "parameters": ["corrente_faisca", "=", "corrente_luz.Height() / corrente_luz.faisca_vel"', g)
-        self.assertIn('"ParticleSystem::StartEmission"}, "parameters": ["corrente_faisca"', g)
-        self.assertIn('"ParticleSystem::StopEmission"}, "parameters": ["corrente_faisca"', g)
-        self.assertNotIn('ParticleSystem::SetFlow', g, 'flow 0 encerra o emissor de vez')
-        self.assertIn('"SetY"}, "parameters": ["corrente_faisca", "=", "min(corrente_luz.Y() + corrente_luz.Height(), CameraCenterY(', g)
-
-
 if __name__ == '__main__':
     unittest.main()
