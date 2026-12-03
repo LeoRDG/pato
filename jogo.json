@@ -90569,6 +90569,48 @@
           "persistentUuid": "d0710707-8eb0-55e8-a1f5-b54042a60741",
           "type": "boolean",
           "value": true
+        },
+        {
+          "name": "fps_auto",
+          "persistentUuid": "aa973452-0303-5e68-b2fb-9cf192a685fd",
+          "type": "boolean",
+          "value": true
+        },
+        {
+          "name": "fps_alvo",
+          "persistentUuid": "00645d30-37b1-5efd-a4a4-8a3cf286c5d4",
+          "type": "number",
+          "value": 60
+        },
+        {
+          "name": "fps_min_piso",
+          "persistentUuid": "82948b04-a657-534a-acfd-8c189543557d",
+          "type": "number",
+          "value": 30
+        },
+        {
+          "name": "fps_janela",
+          "persistentUuid": "8134c974-9b5b-5afc-be7c-c134dfa250de",
+          "type": "number",
+          "value": 2
+        },
+        {
+          "name": "fps_folga",
+          "persistentUuid": "c3773e96-08e4-511e-a77f-ae2b999f8d28",
+          "type": "number",
+          "value": 0.9
+        },
+        {
+          "name": "fps_monitor",
+          "persistentUuid": "5f5bab7f-55d2-5766-b472-892215287cf4",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "fps_medido",
+          "persistentUuid": "9b7dbc8e-062e-530e-a078-e932e737656f",
+          "type": "number",
+          "value": 0
         }
       ]
     },
@@ -128420,6 +128462,68 @@
                 "// o \"Brilho\" dos inimigos só liga quando piscam (eventos dos inimigos)",
                 "desliga([\"condenado_em_chamas\", \"voador\", \"pigman\", \"cutulu\", \"sapo\", \"condenado_azul\", \"condenado_inchado\", \"arvore_condenada\", \"caveira_azul\", \"moscas\", \"olho_demoniaco\", \"mina_demoniaca\", \"cabeca_voadora\", \"diabinho\", \"caveira_gigante\", \"querubim\", \"serafim\", \"ofanim\", \"roda_anjo\", \"demonio_chefe\", \"moscas2\"], \"Brilho\", \"_brilhoIni\");",
                 "if (semFiltros) desliga([\"moeda\", \"projetil\", \"projetil_inimigo\"], \"Effect\", \"_efeitoIni\");"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "try {",
+                "  // Taxa de quadros (t267): limite de quadros num divisor exato do monitor e minFPS que acompanha o que o PC consegue.",
+                "  // Números em desempenho.fps_*. O celular fica com o bloco de cima (fps_max_celular / fps_min_celular).",
+                "  const jogo = runtimeScene.getGame();",
+                "  const D = jogo.getVariables().get(\"desempenho\");",
+                "  const num = (k) => D.getChild(k).getAsNumber(), bol = (k) => D.getChild(k).getAsBoolean();",
+                "  const P = jogo.getGameData().properties;",
+                "  const F = jogo.__fps || (jogo.__fps = { cena: null, hz: 0, medindo: false, ultimo: 0, soma: 0, n: 0 });",
+                "  const cel = gdjs.evtTools.common.isMobile() || bol(\"forcar_celular\");",
+                "  if (cel) {",
+                "    // nada a fazer: o bloco do celular já define os dois limites",
+                "  } else if (!bol(\"fps_auto\")) {",
+                "    jogo.setMaximumFps(P.maxFPS);",
+                "    jogo._minFPS = P.minFPS;",
+                "  } else {",
+                "    // taxa do monitor: mediana dos intervalos do requestAnimationFrame, medida de novo a cada cena",
+                "    if (F.cena !== runtimeScene && !F.medindo) {",
+                "      F.cena = runtimeScene;",
+                "      F.medindo = true;",
+                "      const d = [];",
+                "      let ant = 0;",
+                "      const passo = (t) => {",
+                "        if (ant) d.push(t - ant);",
+                "        ant = t;",
+                "        if (d.length < 90) { requestAnimationFrame(passo); return; }",
+                "        d.sort((a, b) => a - b);",
+                "        const med = d[d.length >> 1];",
+                "        if (med > 0) F.hz = 1000 / med;",
+                "        F.medindo = false;",
+                "        D.getChild(\"fps_monitor\").setNumber(Math.round(F.hz));",
+                "      };",
+                "      requestAnimationFrame(passo);",
+                "    }",
+                "    // limite de quadros: hz / n, o maior que ainda fica em pelo menos fps_alvo (folga para monitor de 59,94 / 119,8 Hz)",
+                "    if (F.hz > 0) {",
+                "      const n = Math.max(1, Math.floor(F.hz / Math.max(1, num(\"fps_alvo\")) + 0.05));",
+                "      jogo.setMaximumFps(F.hz / n);",
+                "    }",
+                "    // minFPS: a taxa que o jogo de fato desenhou (quadros parados por carregamento ou aba escondida ficam de fora)",
+                "    const agora = performance.now();",
+                "    if (F.ultimo) {",
+                "      const dt = agora - F.ultimo;",
+                "      if (dt < 250) { F.soma += dt; F.n++; }",
+                "    }",
+                "    F.ultimo = agora;",
+                "    if (F.n > 0 && F.soma >= num(\"fps_janela\") * 1000) {",
+                "      const fps = (1000 * F.n) / F.soma;",
+                "      F.soma = 0;",
+                "      F.n = 0;",
+                "      D.getChild(\"fps_medido\").setNumber(Math.round(fps));",
+                "      jogo._minFPS = Math.max(num(\"fps_min_piso\"), Math.min(P.minFPS, Math.floor(fps * num(\"fps_folga\"))));",
+                "    }",
+                "  }",
+                "} catch (e) { /* sem medida: ficam os limites do projeto */ }"
               ],
               "parameterObjects": "",
               "useStrict": true,
