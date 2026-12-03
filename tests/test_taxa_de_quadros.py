@@ -12,14 +12,16 @@ class TaxaDeQuadros(unittest.TestCase):
     def setUpClass(cls):
         cls.d = json.load(open(os.path.join(RAIZ, 'jogo.json'), encoding='utf-8'))
 
-    def test_projeto_continua_60(self):
-        self.assertEqual(self.d['properties']['minFPS'], 60)
+    def test_projeto(self):
+        self.assertEqual(self.d['properties']['minFPS'], 30)   # fixo desde a t269
         self.assertEqual(self.d['properties']['maxFPS'], 60)
 
     def test_variaveis(self):
         dv = {c['name']: c['value'] for c in next(v for v in self.d['variables'] if v['name'] == 'desempenho')['children']}
-        for k, _ in t.VARS:
+        for k in ('fps_auto', 'fps_alvo', 'fps_monitor'):
             self.assertIn(k, dv)
+        for k in ('fps_min_piso', 'fps_janela', 'fps_folga', 'fps_medido'):   # saíram na t269
+            self.assertNotIn(k, dv)
 
     def test_script_depois_do_celular(self):
         evs = t.bloco(self.d)['events']
