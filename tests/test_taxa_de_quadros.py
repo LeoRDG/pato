@@ -45,6 +45,13 @@ class TaxaDeQuadros(unittest.TestCase):
                 acc += T
             self.assertLessEqual(acc, 1000 / 60 * 1.01, hz)
 
+    def test_trava_para_teste(self):
+        import t270_fps_travar as t270
+        dv = {c['name']: c['value'] for c in next(v for v in self.d['variables'] if v['name'] == 'desempenho')['children']}
+        self.assertIn('fps_travar', dv)
+        L = t270.script(self.d)['inlineCode']
+        self.assertEqual(L[-3:-1], t270.LINHAS)   # por último: passa por cima do monitor e do celular
+
 
 if __name__ == '__main__':
     unittest.main()

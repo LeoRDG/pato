@@ -90587,6 +90587,12 @@
           "persistentUuid": "5f5bab7f-55d2-5766-b472-892215287cf4",
           "type": "number",
           "value": 0
+        },
+        {
+          "name": "fps_travar",
+          "persistentUuid": "1e5e4a7e-4812-5123-8033-f9e8a717f6b6",
+          "type": "number",
+          "value": 0
         }
       ]
     },
@@ -128536,6 +128542,8 @@
                 "    // minFPS: fica o do projeto (minFPS fixo no projeto (t269)); só o limite de quadros acompanha o monitor",
                 "    jogo._minFPS = P.minFPS;",
                 "  }",
+                "  // Trava para teste (t270): desempenho.fps_travar > 0 fixa o limite de quadros nesse valor, em qualquer aparelho.",
+                "  if (num(\"fps_travar\") > 0) jogo.setMaximumFps(num(\"fps_travar\"));",
                 "} catch (e) { /* sem medida: ficam os limites do projeto */ }"
               ],
               "parameterObjects": "",
