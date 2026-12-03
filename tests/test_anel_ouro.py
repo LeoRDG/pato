@@ -79,7 +79,9 @@ class AnelOuro(unittest.TestCase):
         self.assertIn('Glow', [e['effectType'] for e in a['effects']])
         self.assertTrue(a['clearBetweenFrames'])
         self.assertTrue(a['absoluteCoordinates'])
-        self.assertIn('"PrimitiveDrawing::Circle"}, "parameters": ["pulso_anel", "deus.pulso_x", "deus.pulso_y", "deus.pulso_r"', tx(self.ouro))
+        # desde a t277 o anel é desenhado em pedaços (retas curtas), para as pedras poderem cortá-lo
+        self.assertIn('"PrimitiveDrawing::LineV2"}, "parameters": ["pulso_anel"', tx(self.ouro))
+        self.assertIn('* (deus.pulso_r)", ', tx(self.ouro))
 
     def test_carga_longa_e_pulso_que_ilumina(self):
         self.assertGreaterEqual(self.v('deus')['pulso_carga'], 6, 'tempo para as pedras descerem')

@@ -75869,6 +75869,54 @@
           "persistentUuid": "27e5582f-7ef0-597a-8d7b-9f81a48318b2",
           "type": "string",
           "value": "200;230;255"
+        },
+        {
+          "name": "pulso_segmentos",
+          "persistentUuid": "b808083f-0363-5aee-81de-58d19d0bad2b",
+          "type": "number",
+          "value": 180
+        },
+        {
+          "name": "pulso_sombra_escala",
+          "persistentUuid": "c56a244a-6c0c-5764-9217-21364229dfc5",
+          "type": "number",
+          "value": 0.9
+        },
+        {
+          "name": "pulso_i",
+          "persistentUuid": "c5e199d0-bcde-5917-bdab-46f72d757f45",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "pulso_j",
+          "persistentUuid": "52f4dd79-45aa-5db0-b22d-a6027e46a463",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "pulso_ini",
+          "persistentUuid": "ecf48985-01e2-5e1a-8841-e25476b04560",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "pulso_n",
+          "persistentUuid": "43f88eac-5194-5d76-b6fe-68afada6dff3",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "pulso_ang",
+          "persistentUuid": "a653a037-cc87-5778-9f59-ce30a43ea42f",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "pulso_meia",
+          "persistentUuid": "944c80f2-798c-5834-b5e9-03f65332a902",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [
@@ -166044,6 +166092,52 @@
                           ]
                         }
                       ]
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "pulso_i",
+                            "=",
+                            "0"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Repeat",
+                      "conditions": [],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "pulso_bloq[deus.pulso_i]",
+                            "=",
+                            "0"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "pulso_i",
+                            "+",
+                            "1"
+                          ]
+                        }
+                      ],
+                      "repeatExpression": "deus.pulso_segmentos"
                     }
                   ]
                 },
@@ -166169,28 +166263,6 @@
                     },
                     {
                       "type": {
-                        "value": "PrimitiveDrawing::Circle"
-                      },
-                      "parameters": [
-                        "pulso_anel",
-                        "deus.pulso_x",
-                        "deus.pulso_y",
-                        "max(1, deus.pulso_r - deus.pulso_rastro_passo * 2)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "PrimitiveDrawing::Circle"
-                      },
-                      "parameters": [
-                        "pulso_anel",
-                        "deus.pulso_x",
-                        "deus.pulso_y",
-                        "max(1, deus.pulso_r - deus.pulso_rastro_passo)"
-                      ]
-                    },
-                    {
-                      "type": {
                         "value": "PrimitiveDrawing::OutlineColor"
                       },
                       "parameters": [
@@ -166206,17 +166278,6 @@
                         "pulso_anel",
                         "=",
                         "deus.pulso_espessura"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "PrimitiveDrawing::Circle"
-                      },
-                      "parameters": [
-                        "pulso_anel",
-                        "deus.pulso_x",
-                        "deus.pulso_y",
-                        "deus.pulso_r"
                       ]
                     }
                   ],
@@ -166237,6 +166298,61 @@
                         }
                       ],
                       "actions": [
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "pulso_ang",
+                            "=",
+                            "ToDeg(atan2(fragmento.CenterY() - deus.pulso_y, fragmento.CenterX() - deus.pulso_x))"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "pulso_meia",
+                            "=",
+                            "ToDeg(asin(min(1, deus.pulso_sombra_escala * fragmento.Width() / 2 / max(1, sqrt(pow(fragmento.CenterX() - deus.pulso_x, 2) + pow(fragmento.CenterY() - deus.pulso_y, 2))))))"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "pulso_ini",
+                            "=",
+                            "floor((deus.pulso_ang - deus.pulso_meia) / (360 / deus.pulso_segmentos))"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "pulso_n",
+                            "=",
+                            "ceil(2 * deus.pulso_meia / (360 / deus.pulso_segmentos)) + 1"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "pulso_j",
+                            "=",
+                            "0"
+                          ]
+                        },
                         {
                           "type": {
                             "value": "Create"
@@ -166268,7 +166384,155 @@
                             ""
                           ]
                         }
+                      ],
+                      "events": [
+                        {
+                          "type": "BuiltinCommonInstructions::Repeat",
+                          "conditions": [],
+                          "actions": [
+                            {
+                              "type": {
+                                "value": "SetNumberObjectVariable"
+                              },
+                              "parameters": [
+                                "deus",
+                                "pulso_bloq[mod(deus.pulso_ini + deus.pulso_segmentos * 2 + deus.pulso_j, deus.pulso_segmentos)]",
+                                "=",
+                                "1"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetNumberObjectVariable"
+                              },
+                              "parameters": [
+                                "deus",
+                                "pulso_j",
+                                "+",
+                                "1"
+                              ]
+                            }
+                          ],
+                          "repeatExpression": "deus.pulso_n"
+                        }
                       ]
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "pulso_i",
+                            "=",
+                            "0"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Repeat",
+                      "conditions": [],
+                      "actions": [],
+                      "events": [
+                        {
+                          "type": "BuiltinCommonInstructions::Standard",
+                          "conditions": [
+                            {
+                              "type": {
+                                "value": "NumberObjectVariable"
+                              },
+                              "parameters": [
+                                "deus",
+                                "pulso_bloq[deus.pulso_i]",
+                                "=",
+                                "0"
+                              ]
+                            }
+                          ],
+                          "actions": [
+                            {
+                              "type": {
+                                "value": "PrimitiveDrawing::OutlineColor"
+                              },
+                              "parameters": [
+                                "pulso_anel",
+                                "deus.pulso_rastro_cor"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "PrimitiveDrawing::LineV2"
+                              },
+                              "parameters": [
+                                "pulso_anel",
+                                "deus.pulso_x + cos(ToRad(deus.pulso_i * (360 / deus.pulso_segmentos))) * (max(1, deus.pulso_r - deus.pulso_rastro_passo * 2))",
+                                "deus.pulso_y + sin(ToRad(deus.pulso_i * (360 / deus.pulso_segmentos))) * (max(1, deus.pulso_r - deus.pulso_rastro_passo * 2))",
+                                "deus.pulso_x + cos(ToRad((deus.pulso_i + 1) * (360 / deus.pulso_segmentos))) * (max(1, deus.pulso_r - deus.pulso_rastro_passo * 2))",
+                                "deus.pulso_y + sin(ToRad((deus.pulso_i + 1) * (360 / deus.pulso_segmentos))) * (max(1, deus.pulso_r - deus.pulso_rastro_passo * 2))",
+                                "deus.pulso_rastro_espessura"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "PrimitiveDrawing::LineV2"
+                              },
+                              "parameters": [
+                                "pulso_anel",
+                                "deus.pulso_x + cos(ToRad(deus.pulso_i * (360 / deus.pulso_segmentos))) * (max(1, deus.pulso_r - deus.pulso_rastro_passo))",
+                                "deus.pulso_y + sin(ToRad(deus.pulso_i * (360 / deus.pulso_segmentos))) * (max(1, deus.pulso_r - deus.pulso_rastro_passo))",
+                                "deus.pulso_x + cos(ToRad((deus.pulso_i + 1) * (360 / deus.pulso_segmentos))) * (max(1, deus.pulso_r - deus.pulso_rastro_passo))",
+                                "deus.pulso_y + sin(ToRad((deus.pulso_i + 1) * (360 / deus.pulso_segmentos))) * (max(1, deus.pulso_r - deus.pulso_rastro_passo))",
+                                "deus.pulso_rastro_espessura"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "PrimitiveDrawing::OutlineColor"
+                              },
+                              "parameters": [
+                                "pulso_anel",
+                                "deus.pulso_cor"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "PrimitiveDrawing::LineV2"
+                              },
+                              "parameters": [
+                                "pulso_anel",
+                                "deus.pulso_x + cos(ToRad(deus.pulso_i * (360 / deus.pulso_segmentos))) * (deus.pulso_r)",
+                                "deus.pulso_y + sin(ToRad(deus.pulso_i * (360 / deus.pulso_segmentos))) * (deus.pulso_r)",
+                                "deus.pulso_x + cos(ToRad((deus.pulso_i + 1) * (360 / deus.pulso_segmentos))) * (deus.pulso_r)",
+                                "deus.pulso_y + sin(ToRad((deus.pulso_i + 1) * (360 / deus.pulso_segmentos))) * (deus.pulso_r)",
+                                "deus.pulso_espessura"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "BuiltinCommonInstructions::Standard",
+                          "conditions": [],
+                          "actions": [
+                            {
+                              "type": {
+                                "value": "SetNumberObjectVariable"
+                              },
+                              "parameters": [
+                                "deus",
+                                "pulso_i",
+                                "+",
+                                "1"
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "repeatExpression": "deus.pulso_segmentos"
                     },
                     {
                       "type": "BuiltinCommonInstructions::Standard",
@@ -166343,6 +166607,17 @@
                                 "morto",
                                 "False",
                                 ""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "NumberObjectVariable"
+                              },
+                              "parameters": [
+                                "deus",
+                                "pulso_bloq[mod(floor(ToDeg(atan2(pato.CenterY() - deus.pulso_y, pato.CenterX() - deus.pulso_x)) / (360 / deus.pulso_segmentos)) + deus.pulso_segmentos * 2, deus.pulso_segmentos)]",
+                                "=",
+                                "0"
                               ]
                             }
                           ],
