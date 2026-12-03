@@ -24,9 +24,9 @@ class TaxaDeQuadros(unittest.TestCase):
     def test_script_depois_do_celular(self):
         evs = t.bloco(self.d)['events']
         js = [e for e in evs if e['type'].endswith('JsCode')]
-        self.assertEqual(len(js), 2)
-        self.assertIn(t.MARCA, js[1]['inlineCode'][1])
-        self.assertEqual(js[1]['inlineCode'][0], 'try {')
+        (meu,) = [e for e in js if t.MARCA in e['inlineCode'][1]]
+        self.assertGreater(js.index(meu), 0)   # depois do script do celular, que define os limites dele
+        self.assertEqual(meu['inlineCode'][0], 'try {')
 
     def test_limite_no_divisor_do_monitor(self):
         """mesma conta do script: hz / n, o maior que fica em pelo menos 60, e cada quadro cai num quadro do monitor."""

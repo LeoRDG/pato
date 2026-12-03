@@ -93071,6 +93071,55 @@
       "persistentUuid": "e8dcbb74-d6ac-5e88-ae8f-f3f9eb830d80",
       "type": "string",
       "value": "demonio_chefe;cutulu;roda_anjo;deus"
+    },
+    {
+      "name": "fps_contador",
+      "persistentUuid": "eb7ac24f-a2a4-5675-a8f1-079ca557efcb",
+      "type": "structure",
+      "children": [
+        {
+          "name": "ativo",
+          "persistentUuid": "3765f14d-3f69-56aa-aac7-e858646c2b4e",
+          "type": "boolean",
+          "value": true
+        },
+        {
+          "name": "tamanho",
+          "persistentUuid": "5b7e4c72-576b-5a97-ab64-694b11f385c6",
+          "type": "number",
+          "value": 11
+        },
+        {
+          "name": "cor",
+          "persistentUuid": "63ced8dd-586f-53c0-8254-91a5445e5727",
+          "type": "string",
+          "value": "255;255;255"
+        },
+        {
+          "name": "opacidade",
+          "persistentUuid": "677513bb-e0b4-5f25-a06b-80b4114e5533",
+          "type": "number",
+          "value": 0.45
+        },
+        {
+          "name": "margem",
+          "persistentUuid": "c244bf33-7599-535b-aa03-a6f6aa4a2cff",
+          "type": "number",
+          "value": 6
+        },
+        {
+          "name": "intervalo",
+          "persistentUuid": "abc0d893-4b45-5e82-8c9d-565868a02c04",
+          "type": "number",
+          "value": 0.5
+        },
+        {
+          "name": "fonte",
+          "persistentUuid": "161ebbce-2d81-5bfb-a095-d0b2a9aa63c9",
+          "type": "string",
+          "value": "monospace"
+        }
+      ]
     }
   ],
   "layouts": [
@@ -128524,6 +128573,55 @@
                 "    }",
                 "  }",
                 "} catch (e) { /* sem medida: ficam os limites do projeto */ }"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "try {",
+                "  // Contador de fps (t268): quadros desenhados por segundo, num texto pequeno no canto de baixo à esquerda (fps_contador.*).",
+                "  const jogo = runtimeScene.getGame();",
+                "  const K = jogo.getVariables().get(\"fps_contador\");",
+                "  const num = (k) => K.getChild(k).getAsNumber(), txt = (k) => K.getChild(k).getAsString();",
+                "  const C = jogo.__fpsContador || (jogo.__fpsContador = { el: null, ini: performance.now(), n: 0, cena: null });",
+                "  if (!C.el && typeof document !== \"undefined\") {",
+                "    C.el = document.createElement(\"div\");",
+                "    C.el.style.cssText = \"position:fixed;left:0;bottom:0;pointer-events:none;user-select:none;z-index:2147483647;white-space:pre\";",
+                "    document.body.appendChild(C.el);",
+                "  }",
+                "  if (C.el) {",
+                "    // nas cenas sem o contador (menu, vitória) ele some; volta na primeira cena que roda isto",
+                "    if (C.cena !== runtimeScene) {",
+                "      C.cena = runtimeScene;",
+                "      const cena = runtimeScene;",
+                "      const some = () => { if (jogo.getSceneStack().getCurrentScene() !== cena && C.cena === cena) C.el.style.display = \"none\"; else if (C.cena === cena) requestAnimationFrame(some); };",
+                "      requestAnimationFrame(some);",
+                "    }",
+                "    const ativo = K.getChild(\"ativo\").getAsBoolean();",
+                "    C.el.style.display = ativo ? \"block\" : \"none\";",
+                "    const agora = performance.now();",
+                "    C.n++;",
+                "    const t = agora - C.ini;",
+                "    if (ativo && t >= Math.max(0.1, num(\"intervalo\")) * 1000) {",
+                "      const c = txt(\"cor\").split(\";\").map(Number);",
+                "      const s = C.el.style;",
+                "      s.font = num(\"tamanho\") + \"px \" + txt(\"fonte\");",
+                "      s.color = \"rgb(\" + (c[0] | 0) + \",\" + (c[1] | 0) + \",\" + (c[2] | 0) + \")\";",
+                "      s.opacity = String(num(\"opacidade\"));",
+                "      s.left = num(\"margem\") + \"px\";",
+                "      s.bottom = num(\"margem\") + \"px\";",
+                "      C.el.textContent = Math.round((1000 * C.n) / t) + \" fps\";",
+                "      C.ini = agora;",
+                "      C.n = 0;",
+                "    } else if (t > 2000) {",
+                "      C.ini = agora;",
+                "      C.n = 0;",
+                "    }",
+                "  }",
+                "} catch (e) { /* sem contador: o jogo continua */ }"
               ],
               "parameterObjects": "",
               "useStrict": true,
