@@ -25,8 +25,8 @@ class LenteGravitacional(unittest.TestCase):
     def test_shader_nas_duas_camadas(self):
         self.assertIn('["Fundo", "Estrelas"]', self.code)
         self.assertIn('new PIXI.Filter(', self.code)
-        # t314 (inverte o visual): o negro aproxima a imagem do centro (s + ...), o branco a afasta (s - ...); amostra presa na borda
-        self.assertIn('s + d * (re * re * negroK / r2) - db * (rb * rb * brancoK / rb2)', self.code)
+        # negro converge (r - Re²/r), branco diverge (r + Rb²/r), amostra presa na borda
+        self.assertIn('s - d * (re * re * negroK / r2) + db * (rb * rb * brancoK / rb2)', self.code)
         self.assertIn('clamp(uv, vec2(0.0), lim - inputSize.zw)', self.code)
         self.assertIn('f.enabled = juizo || fundo', self.code)
 
