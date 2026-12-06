@@ -173200,6 +173200,7 @@
                     "// t288: fora do Juízo o mesmo shader desenha os buracos de fundo (buraco_*), só com o céu escuro (buraco_vis)",
                     "const fundo = vivo && !juizo && v.get(\"buraco_vis\").getAsNumber() > 0;",
                     "for (const f of cache.filtros) f.enabled = juizo || fundo;",
+                    "cache.filtros[2].enabled = juizo; // t315: a camada base só é deformada no Juízo",
                     "if (!juizo && !fundo) return;",
                     "const n = k => v.get(k).getAsNumber();",
                     "const tela = runtimeScene.getGame().getRenderer().getPIXIRenderer().screen;",
