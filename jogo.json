@@ -75640,7 +75640,7 @@
           "name": "juizo_buraco_viagem",
           "persistentUuid": "d858bcd1-5033-59ab-a4f3-81d4c9cf69ff",
           "type": "number",
-          "value": 1
+          "value": 2.4
         },
         {
           "name": "juizo_buraco_tam_ini",
@@ -76007,6 +76007,18 @@
           "persistentUuid": "7a00cbc0-e9bb-5da7-b891-3b38c64d5a82",
           "type": "number",
           "value": 0.125
+        },
+        {
+          "name": "juizo_buraco_origem",
+          "persistentUuid": "5c816380-d589-52ca-8da7-377adc1d6ac2",
+          "type": "number",
+          "value": 0.08
+        },
+        {
+          "name": "juizo_buraco_curva",
+          "persistentUuid": "63794fcc-92ef-5767-ada1-20daacf575d1",
+          "type": "number",
+          "value": 1.8
         }
       ],
       "effects": [
@@ -171991,7 +172003,7 @@
                             "deus",
                             "juizo_negro_e",
                             "=",
-                            "deus.juizo_negro_t * deus.juizo_negro_t * (3 - 2 * deus.juizo_negro_t)"
+                            "pow(deus.juizo_negro_t, deus.juizo_buraco_curva)"
                           ]
                         },
                         {
@@ -172002,7 +172014,7 @@
                             "deus",
                             "juizo_negro_ox",
                             "=",
-                            "sign(deus.juizo_negro_dx) * (CameraWidth(\"\", 0) / 2 + deus.juizo_buraco_entra_margem) + (deus.juizo_negro_dx - sign(deus.juizo_negro_dx) * (CameraWidth(\"\", 0) / 2 + deus.juizo_buraco_entra_margem)) * deus.juizo_negro_e"
+                            "deus.juizo_negro_dx * (deus.juizo_buraco_origem + (1 - deus.juizo_buraco_origem) * deus.juizo_negro_e)"
                           ]
                         },
                         {
@@ -172013,7 +172025,7 @@
                             "deus",
                             "juizo_negro_oy",
                             "=",
-                            "deus.juizo_negro_dy"
+                            "deus.juizo_negro_dy * (deus.juizo_buraco_origem + (1 - deus.juizo_buraco_origem) * deus.juizo_negro_e)"
                           ]
                         },
                         {
@@ -172024,7 +172036,7 @@
                             "deus",
                             "juizo_branco_e",
                             "=",
-                            "deus.juizo_branco_t * deus.juizo_branco_t * (3 - 2 * deus.juizo_branco_t)"
+                            "pow(deus.juizo_branco_t, deus.juizo_buraco_curva)"
                           ]
                         },
                         {
@@ -172035,7 +172047,7 @@
                             "deus",
                             "juizo_branco_ox",
                             "=",
-                            "sign(deus.juizo_branco_dx) * (CameraWidth(\"\", 0) / 2 + deus.juizo_buraco_entra_margem) + (deus.juizo_branco_dx - sign(deus.juizo_branco_dx) * (CameraWidth(\"\", 0) / 2 + deus.juizo_buraco_entra_margem)) * deus.juizo_branco_e"
+                            "deus.juizo_branco_dx * (deus.juizo_buraco_origem + (1 - deus.juizo_buraco_origem) * deus.juizo_branco_e)"
                           ]
                         },
                         {
@@ -172046,7 +172058,7 @@
                             "deus",
                             "juizo_branco_oy",
                             "=",
-                            "deus.juizo_branco_dy"
+                            "deus.juizo_branco_dy * (deus.juizo_buraco_origem + (1 - deus.juizo_buraco_origem) * deus.juizo_branco_e)"
                           ]
                         }
                       ]

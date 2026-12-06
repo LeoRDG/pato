@@ -34,7 +34,7 @@ class BuracosPuxados(unittest.TestCase):
         self.assertLess(self.j['events'].index(puxa), self.j['events'].index(desenho))
 
     def test_entram_de_fora_com_as_estrelas(self):
-        """desde a t259: os dois saem de fora da tela, do lado deles, e só andam depois que a sucção começa."""
+        """t285: os dois vêm de longe (perto do centro, pequenos) para o lugar deles, acelerando, e só andam depois que a sucção começa."""
         (puxa,) = [e for e in self.j['events'] if '"deus", "juizo_negro_ox"' in tx(e)
                    and '"PrimitiveDrawing::Circle"' not in tx(e)]
         (anda, pos) = puxa['events']
@@ -42,7 +42,8 @@ class BuracosPuxados(unittest.TestCase):
         self.assertIn('"juizo_negro_t"', tx(anda['actions']))
         self.assertIn('"juizo_branco_t"', tx(anda['actions']))
         for q in ('negro', 'branco'):
-            self.assertIn(f'sign(deus.juizo_{q}_dx) * (CameraWidth(\\"\\", 0) / 2 + deus.juizo_buraco_entra_margem)', tx(pos['actions']))
+            self.assertIn(f'deus.juizo_{q}_dx * (deus.juizo_buraco_origem + (1 - deus.juizo_buraco_origem) * deus.juizo_{q}_e)', tx(pos['actions']))
+            self.assertIn(f'pow(deus.juizo_{q}_t, deus.juizo_buraco_curva)', tx(pos['actions']))
 
     def test_desenho_usa_posicao_puxada(self):
         t = tx(self.evs)
