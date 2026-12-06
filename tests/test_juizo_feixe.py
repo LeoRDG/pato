@@ -118,13 +118,15 @@ class JuizoFeixe(unittest.TestCase):
             self.assertIn(n, t)
         (fecha_branco,) = self.com('"deus", "juizo_branco_ativo", "False"', evs=[e for e in self.evs if 'deus.juizo_varrer' in tx(e.get('conditions', [])) and 'escudo_quebra' in tx(e.get('actions', []))])
         self.assertIn('deus.juizo_varrer', tx(fecha_branco['conditions']))  # o branco (saída) fica até o fim da varrida
-        (tele,) = self.com('"SetXY"}, "parameters": ["pato"')
+        # t305: ao chegar ao negro o pato é engolido (encolhe e gira) e sai no branco
+        (tele,) = [e for e in self.evs if 'juizo_buraco_raio' in tx(e.get('conditions', [])) and '"pato"' in tx(e.get('conditions', []))]
         c = tx(tele['conditions'])
         self.assertIn('"deus", "juizo_branco_ativo", "True"', c)
         self.assertIn('deus.juizo_buraco_raio', c)
-        (vai,) = [x['parameters'] for x in tele['actions'] if x['type']['value'] == 'SetXY']
-        self.assertIn('deus.juizo_branco_dx', vai[2], 'sai no buraco branco')
-        self.assertIn('deus.juizo_branco_dy', vai[4])
+        (fim,) = [e for e in self.evs if 'deus.juizo_branco_ox - pato.Width() / 2' in tx(e.get('actions', [])) and 'eng_t' in tx(e.get('conditions', []))]
+        (vai,) = [x['parameters'] for x in fim['actions'] if x['type']['value'] == 'SetXY' and 'branco_ox' in tx(x)]
+        self.assertIn('deus.juizo_branco_ox', vai[2], 'sai no buraco branco')
+        self.assertIn('deus.juizo_branco_oy', vai[4])
         # t279: o sentido é sorteado e o negro fica onde a varrida termina, o branco onde começa
         (comeco,) = self.com('"deus", "juizo_sentido", "="')
         t = tx(comeco['actions'])
