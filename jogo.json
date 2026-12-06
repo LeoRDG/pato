@@ -16613,20 +16613,20 @@
                   "customCollisionMask": [
                     [
                       {
-                        "x": 5,
-                        "y": 5
+                        "x": 94,
+                        "y": 94
                       },
                       {
-                        "x": 22,
-                        "y": 5
+                        "x": 230,
+                        "y": 94
                       },
                       {
-                        "x": 22,
-                        "y": 22
+                        "x": 230,
+                        "y": 230
                       },
                       {
-                        "x": 5,
-                        "y": 22
+                        "x": 94,
+                        "y": 230
                       }
                     ]
                   ]
@@ -75975,6 +75975,12 @@
         {
           "name": "estrela_img_k",
           "persistentUuid": "af074d18-f686-58a7-b3fe-710843647ef3",
+          "type": "number",
+          "value": 0.125
+        },
+        {
+          "name": "projetil_img_k",
+          "persistentUuid": "7a00cbc0-e9bb-5da7-b891-3b38c64d5a82",
           "type": "number",
           "value": 0.125
         }
@@ -168201,7 +168207,7 @@
                                 "projetil_inimigo",
                                 "Scale",
                                 "=",
-                                "deus.aneis_escala"
+                                "deus.aneis_escala * deus.projetil_img_k"
                               ]
                             },
                             {
@@ -168327,7 +168333,7 @@
                                 "projetil_inimigo",
                                 "Scale",
                                 "=",
-                                "deus.aneis_escala"
+                                "deus.aneis_escala * deus.projetil_img_k"
                               ]
                             },
                             {
@@ -172114,7 +172120,7 @@
               "events": [
                 {
                   "type": "BuiltinCommonInstructions::JsCode",
-                  "inlineCode": "const im = runtimeScene.getGame().getImageManager();\nfor (const n of [\"estrela_p\", \"estrela_g\"]) {\n  const t = im.getPIXITexture(\"assets/paraiso/deus/\" + n + \".png\");\n  const b = t && t.baseTexture;\n  if (b && b.scaleMode !== PIXI.SCALE_MODES.LINEAR) b.scaleMode = PIXI.SCALE_MODES.LINEAR;\n}\n",
+                  "inlineCode": "const im = runtimeScene.getGame().getImageManager();\nfor (const f of [\"paraiso/deus/estrela_p\", \"paraiso/deus/estrela_g\", \"inimigos/projeteis/luz\"]) {\n  const t = im.getPIXITexture(\"assets/\" + f + \".png\");\n  const b = t && t.baseTexture;\n  if (b && b.scaleMode !== PIXI.SCALE_MODES.LINEAR) b.scaleMode = PIXI.SCALE_MODES.LINEAR;\n}\n",
                   "parameterObjects": "",
                   "useStrict": true,
                   "eventsSheetExpanded": false
@@ -173288,7 +173294,7 @@
                             "projetil_inimigo",
                             "Scale",
                             "=",
-                            "deus.aneis_escala"
+                            "deus.aneis_escala * deus.projetil_img_k"
                           ]
                         },
                         {
@@ -174228,7 +174234,7 @@
                             "projetil_inimigo",
                             "Scale",
                             "=",
-                            "deus.aneis_escala"
+                            "deus.aneis_escala * deus.projetil_img_k"
                           ]
                         },
                         {
@@ -174484,7 +174490,7 @@
                             "projetil_inimigo",
                             "Scale",
                             "=",
-                            "deus.aneis_escala"
+                            "deus.aneis_escala * deus.projetil_img_k"
                           ]
                         },
                         {
@@ -174740,7 +174746,7 @@
                             "projetil_inimigo",
                             "Scale",
                             "=",
-                            "deus.aneis_escala"
+                            "deus.aneis_escala * deus.projetil_img_k"
                           ]
                         },
                         {

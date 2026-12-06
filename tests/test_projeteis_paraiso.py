@@ -16,7 +16,7 @@ def img(n):
 class ProjeteisParaiso(unittest.TestCase):
     def test_mesmo_tamanho(self):
         self.assertEqual(img('flecha').shape[:2], (15, 48))
-        self.assertEqual(img('luz').shape[:2], (27, 27))
+        self.assertEqual(img('luz').shape[:2], (324, 324), 'luz: 8x o tamanho na tela (t282)')
 
     def test_flecha_contrasta_com_o_ceu(self):
         a = img('flecha')
@@ -26,17 +26,18 @@ class ProjeteisParaiso(unittest.TestCase):
 
     def test_luz_redonda(self):
         a = img('luz')[..., 3]
-        y, x = np.mgrid[0:27, 0:27] - 13
+        y, x = np.mgrid[0:324, 0:324] - 161.5
         r = np.hypot(x, y)
         # mesma opacidade na diagonal e no eixo, à mesma distância (cruz teria muito mais no eixo)
         ang = np.degrees(np.arctan2(y, x)) % 90
-        for d in (6, 9, 11):
-            anel = np.abs(r - d) < 0.75
+        for d in (30, 70, 120):
+            anel = np.abs(r - d) < 3
             eixo = a[anel & ((ang < 15) | (ang > 75))].mean()
             diag = a[anel & (np.abs(ang - 45) < 15)].mean()
             self.assertLess(abs(eixo - diag), 40, d)
         self.assertGreater(len(np.unique(a)), 15, 'brilho em degradê')
-        self.assertEqual(a[r > 13.5].max(), 0)
+        self.assertEqual(a[r > 162].max(), 0)
+        self.assertEqual(a[r < 30].min(), 255, 'miolo branco cheio')
 
 
 if __name__ == '__main__':

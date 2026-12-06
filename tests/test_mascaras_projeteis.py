@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.join(RAIZ, 'tools'))
 import gd_mig as m
 import t275_mascaras_projeteis as t
 
-ESPERADO = {'osso': (0, 3, 36, 15), 'bile': (6, 3, 27, 24), 'flecha': (1, 1, 48, 13), 'luz': (5, 5, 22, 22),
+ESPERADO = {'osso': (0, 3, 36, 15), 'bile': (6, 3, 27, 24), 'flecha': (1, 1, 48, 13), 'luz': (94, 94, 230, 230),
             'fogo': (0, 3, 57, 36)}
 
 

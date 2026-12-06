@@ -56,7 +56,7 @@ class VisualDeus(unittest.TestCase):
                     if '"Create"}, "parameters": ["", "projetil_inimigo"' in tx(e.get('actions', []))]
             self.assertTrue(cria, g)
             for e in cria:
-                self.assertIn('"ScalableCapability::ScalableBehavior::SetValue"}, "parameters": ["projetil_inimigo", "Scale", "=", "deus.aneis_escala"]',
+                self.assertIn('"ScalableCapability::ScalableBehavior::SetValue"}, "parameters": ["projetil_inimigo", "Scale", "=", "deus.aneis_escala * deus.projetil_img_k"]',
                               tx(e['actions']))
         self.assertIn('aneis_escala', self.v('deus'))
 
