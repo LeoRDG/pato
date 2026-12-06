@@ -170326,7 +170326,7 @@
                         "value": "BuiltinCommonInstructions::CompareNumbers"
                       },
                       "parameters": [
-                        "sqrt(pow(pato.CenterX() - (CameraCenterX(\"\", 0) + deus.juizo_branco_dx), 2) + pow(pato.CenterY() - (CameraCenterY(\"\", 0) + deus.juizo_branco_dy), 2))",
+                        "sqrt(pow(pato.CenterX() - (CameraCenterX(\"\", 0) + deus.juizo_negro_dx), 2) + pow(pato.CenterY() - (CameraCenterY(\"\", 0) + deus.juizo_negro_dy), 2))",
                         "<",
                         "deus.juizo_buraco_raio"
                       ]
@@ -170337,7 +170337,7 @@
                       },
                       "parameters": [
                         "deus",
-                        "juizo_branco_t",
+                        "juizo_negro_t",
                         ">=",
                         "1"
                       ]
@@ -170351,9 +170351,9 @@
                       "parameters": [
                         "pato",
                         "=",
-                        "CameraCenterX(\"\", 0) + deus.juizo_negro_dx - pato.Width() / 2",
+                        "CameraCenterX(\"\", 0) + deus.juizo_branco_dx - pato.Width() / 2",
                         "=",
-                        "CameraCenterY(\"\", 0) + deus.juizo_negro_dy - pato.Height() / 2"
+                        "CameraCenterY(\"\", 0) + deus.juizo_branco_dy - pato.Height() / 2"
                       ]
                     },
                     {

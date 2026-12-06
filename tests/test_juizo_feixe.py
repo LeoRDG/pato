@@ -123,8 +123,8 @@ class JuizoFeixe(unittest.TestCase):
         self.assertIn('"deus", "juizo_branco_ativo", "True"', c)
         self.assertIn('deus.juizo_buraco_raio', c)
         (vai,) = [x['parameters'] for x in tele['actions'] if x['type']['value'] == 'SetXY']
-        self.assertIn('deus.juizo_negro_dx', vai[2], 'vai para o buraco negro')
-        self.assertIn('deus.juizo_negro_dy', vai[4])
+        self.assertIn('deus.juizo_branco_dx', vai[2], 'sai no buraco branco')
+        self.assertIn('deus.juizo_branco_dy', vai[4])
         self.assertGreater(self.v['juizo_negro_dx'], 0, 'negro à direita')
         self.assertLess(self.v['juizo_branco_dx'], 0, 'branco à esquerda')
         self.assertEqual(self.o['juizo_buracos']['type'], 'PrimitiveDrawing::Drawer')

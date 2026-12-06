@@ -48,7 +48,10 @@ class BuracoBrancoBrilho(unittest.TestCase):
 
     def test_so_teleporta_depois_de_chegar(self):
         (tele,) = [e for e in m.todos(self.j['events']) if '"SetXY"}, "parameters": ["pato"' in tx(e.get('actions', []))]
-        self.assertIn('"deus", "juizo_branco_t", ">=", "1"', tx(tele['conditions']))
+        # o pato entra no buraco negro (que precisa ter chegado) e sai no branco
+        self.assertIn('"deus", "juizo_negro_t", ">=", "1"', tx(tele['conditions']))
+        self.assertIn('deus.juizo_negro_dx', tx(tele['conditions']))
+        self.assertIn('deus.juizo_branco_dx - pato.Width() / 2', tx(tele['actions']))
 
     def test_luz_acende_o_branco(self):
         """a camada Luz deixava o branco lilás; uma luz no centro do buraco o acende (t258)."""
