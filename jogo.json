@@ -75646,7 +75646,7 @@
           "name": "juizo_buraco_tam_ini",
           "persistentUuid": "1fb4c56c-cac5-5107-a89b-b38c205ef65f",
           "type": "number",
-          "value": 0.15
+          "value": 0.35
         },
         {
           "name": "juizo_buraco_viagem_vis",
@@ -172332,7 +172332,7 @@
                             "deus",
                             "juizo_negro_ox",
                             "=",
-                            "deus.juizo_negro_dx * (deus.juizo_buraco_origem + (1 - deus.juizo_buraco_origem) * deus.juizo_negro_e)"
+                            "deus.buraco_negro_x + (deus.juizo_negro_dx - deus.buraco_negro_x) * deus.juizo_negro_e"
                           ]
                         },
                         {
@@ -172343,7 +172343,7 @@
                             "deus",
                             "juizo_negro_oy",
                             "=",
-                            "deus.juizo_negro_dy * (deus.juizo_buraco_origem + (1 - deus.juizo_buraco_origem) * deus.juizo_negro_e)"
+                            "deus.buraco_negro_y + (deus.juizo_negro_dy - deus.buraco_negro_y) * deus.juizo_negro_e"
                           ]
                         },
                         {
@@ -172365,7 +172365,7 @@
                             "deus",
                             "juizo_branco_ox",
                             "=",
-                            "deus.juizo_branco_dx * (deus.juizo_buraco_origem + (1 - deus.juizo_buraco_origem) * deus.juizo_branco_e)"
+                            "deus.buraco_branco_x + (deus.juizo_branco_dx - deus.buraco_branco_x) * deus.juizo_branco_e"
                           ]
                         },
                         {
@@ -172376,7 +172376,7 @@
                             "deus",
                             "juizo_branco_oy",
                             "=",
-                            "deus.juizo_branco_dy * (deus.juizo_buraco_origem + (1 - deus.juizo_buraco_origem) * deus.juizo_branco_e)"
+                            "deus.buraco_branco_y + (deus.juizo_branco_dy - deus.buraco_branco_y) * deus.juizo_branco_e"
                           ]
                         }
                       ]
