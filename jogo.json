@@ -76271,6 +76271,18 @@
           "persistentUuid": "2fc1b94c-9db5-59cd-be22-21942e512f3d",
           "type": "number",
           "value": 0.5
+        },
+        {
+          "name": "buraco_prof",
+          "persistentUuid": "e505f6ad-2243-50d3-94f2-eacbfaf07420",
+          "type": "number",
+          "value": 0.5
+        },
+        {
+          "name": "buraco_prof_larg",
+          "persistentUuid": "e8fd4b07-cc28-5489-8282-6d5f61603ada",
+          "type": "number",
+          "value": 0.2
         }
       ],
       "effects": [
@@ -173697,6 +173709,28 @@
                             ">",
                             "deus.estrela_margem"
                           ]
+                        },
+                        {
+                          "type": {
+                            "value": "NumberObjectVariable"
+                          },
+                          "parameters": [
+                            "estrela",
+                            "prof",
+                            ">",
+                            "deus.buraco_prof - deus.buraco_prof_larg"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "NumberObjectVariable"
+                          },
+                          "parameters": [
+                            "estrela",
+                            "prof",
+                            "<",
+                            "deus.buraco_prof + deus.buraco_prof_larg"
+                          ]
                         }
                       ],
                       "actions": [
@@ -173800,6 +173834,28 @@
                             "gr",
                             "<",
                             "deus.buraco_alcance"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "NumberObjectVariable"
+                          },
+                          "parameters": [
+                            "estrela",
+                            "prof",
+                            ">",
+                            "deus.buraco_prof - deus.buraco_prof_larg"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "NumberObjectVariable"
+                          },
+                          "parameters": [
+                            "estrela",
+                            "prof",
+                            "<",
+                            "deus.buraco_prof + deus.buraco_prof_larg"
                           ]
                         }
                       ],
@@ -174541,6 +174597,28 @@
                             "op",
                             ">=",
                             "1"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "NumberObjectVariable"
+                          },
+                          "parameters": [
+                            "estrela",
+                            "prof",
+                            ">",
+                            "deus.buraco_prof - deus.buraco_prof_larg"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "NumberObjectVariable"
+                          },
+                          "parameters": [
+                            "estrela",
+                            "prof",
+                            "<",
+                            "deus.buraco_prof + deus.buraco_prof_larg"
                           ]
                         }
                       ],
