@@ -27,7 +27,7 @@ class EstrelasParallax(unittest.TestCase):
         self.assertLess(self.v['estrela_escala_longe'], self.v['estrela_escala_perto'])
 
     def test_criacao_sorteia_profundidade(self):
-        (cria,) = [e for e in self.evs if '"Create"}, "parameters": ["", "estrela"' in tx(e.get('actions', []))]
+        (cria, poeira) = [e for e in self.evs if '"Create"}, "parameters": ["", "estrela"' in tx(e.get('actions', []))]  # t304: a segunda é a poeira
         a = tx(cria['actions'])
         self.assertIn('"estrela", "prof", "=", "pow(RandomFloat(1), deus.estrela_prof_curva)"', a)
         self.assertIn('deus.estrela_brilho_longe', a)
