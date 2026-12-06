@@ -75941,6 +75941,36 @@
           "persistentUuid": "279173e5-e9b0-5cde-8db8-5a2807453578",
           "type": "number",
           "value": 6
+        },
+        {
+          "name": "estrela_tam_min",
+          "persistentUuid": "39319143-23db-515f-b7c9-a661816b1a89",
+          "type": "number",
+          "value": 0.5
+        },
+        {
+          "name": "estrela_tam_max",
+          "persistentUuid": "c613a0e6-14e3-515f-910c-fe410c26234d",
+          "type": "number",
+          "value": 2.2
+        },
+        {
+          "name": "estrela_tam_curva",
+          "persistentUuid": "6c8b73ff-f882-597f-9b2a-5c4e1f73e315",
+          "type": "number",
+          "value": 2.5
+        },
+        {
+          "name": "estrela_pisca_k_min",
+          "persistentUuid": "35602fb8-f78e-54d6-adbd-145ac0219ecd",
+          "type": "number",
+          "value": 0.5
+        },
+        {
+          "name": "estrela_pisca_k_max",
+          "persistentUuid": "fab225a4-8eca-5b58-a580-1181c7ef235d",
+          "type": "number",
+          "value": 2
         }
       ],
       "effects": [
@@ -77445,6 +77475,24 @@
         {
           "name": "prof",
           "persistentUuid": "90238bd8-1136-521c-85dd-2fd5518e3472",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "tam",
+          "persistentUuid": "215a024a-5087-57fe-a5c4-09bad98c206c",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "pisca_k",
+          "persistentUuid": "501399f6-19ad-5159-99b9-ad87e8ac4792",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "tipo",
+          "persistentUuid": "2c2c6930-dbc1-57b0-b98b-b31aff877f7d",
           "type": "number",
           "value": 0
         }
@@ -92831,6 +92879,53 @@
           "persistentUuid": "5b7e4c72-576b-5a97-ab64-694b11f385c6",
           "type": "number",
           "value": 11
+        }
+      ]
+    },
+    {
+      "name": "estrela_paleta",
+      "persistentUuid": "bb38ac6a-a3f9-53c5-88f5-cec6c942f97b",
+      "type": "array",
+      "children": [
+        {
+          "type": "string",
+          "value": "255;255;255"
+        },
+        {
+          "type": "string",
+          "value": "255;255;255"
+        },
+        {
+          "type": "string",
+          "value": "255;255;255"
+        },
+        {
+          "type": "string",
+          "value": "190;215;255"
+        },
+        {
+          "type": "string",
+          "value": "140;180;255"
+        },
+        {
+          "type": "string",
+          "value": "150;240;255"
+        },
+        {
+          "type": "string",
+          "value": "255;240;170"
+        },
+        {
+          "type": "string",
+          "value": "255;190;130"
+        },
+        {
+          "type": "string",
+          "value": "255;150;170"
+        },
+        {
+          "type": "string",
+          "value": "200;160;255"
         }
       ]
     }
@@ -172155,11 +172250,44 @@
                         },
                         {
                           "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "estrela",
+                            "tipo",
+                            "=",
+                            "RandomInRange(0, GlobalVariableChildCount(estrela_paleta) - 1)"
+                          ]
+                        },
+                        {
+                          "type": {
                             "value": "ChangeColor"
                           },
                           "parameters": [
                             "estrela",
-                            "ToString(RandomInRange(deus.estrela_cor_min, deus.estrela_cor_max)) + \";\" + ToString(RandomInRange(deus.estrela_cor_min, deus.estrela_cor_max)) + \";\" + ToString(deus.estrela_cor_max)"
+                            "estrela_paleta[estrela.tipo]"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "estrela",
+                            "tam",
+                            "=",
+                            "deus.estrela_tam_min + (deus.estrela_tam_max - deus.estrela_tam_min) * pow(RandomFloat(1), deus.estrela_tam_curva)"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "estrela",
+                            "pisca_k",
+                            "=",
+                            "RandomFloatInRange(deus.estrela_pisca_k_min, deus.estrela_pisca_k_max)"
                           ]
                         },
                         {
@@ -172192,7 +172320,7 @@
                             "estrela",
                             "Scale",
                             "=",
-                            "deus.estrela_escala_longe + (deus.estrela_escala_perto - deus.estrela_escala_longe) * estrela.prof"
+                            "(deus.estrela_escala_longe + (deus.estrela_escala_perto - deus.estrela_escala_longe) * estrela.prof) * estrela.tam"
                           ]
                         }
                       ],
@@ -172684,9 +172812,9 @@
                             "value": "BuiltinCommonInstructions::CompareNumbers"
                           },
                           "parameters": [
-                            "ToDeg(atan2(estrela.y_ - (deus.cy - CameraCenterY(\"\", 0)), estrela.x_ - (deus.cx - CameraCenterX(\"\", 0))))",
+                            "deus.juizo_sentido * (deus.juizo_ang - ToDeg(atan2(estrela.y_ - (deus.cy - CameraCenterY(\"\", 0)), estrela.x_ - (deus.cx - CameraCenterX(\"\", 0)))))",
                             ">",
-                            "deus.juizo_ang"
+                            "0"
                           ]
                         }
                       ],
@@ -172853,7 +172981,7 @@
                         "estrela",
                         "Opacity",
                         "=",
-                        "estrela.brilho * estrela.op * (1 - deus.estrela_pisca * (1 + sin(TimeFromStart() * deus.estrela_pisca_vel + estrela.fase)) / 2) * deus.estrela_ceu_k"
+                        "estrela.brilho * estrela.op * (1 - deus.estrela_pisca * (1 + sin(TimeFromStart() * deus.estrela_pisca_vel * estrela.pisca_k + estrela.fase)) / 2) * deus.estrela_ceu_k"
                       ]
                     }
                   ]
