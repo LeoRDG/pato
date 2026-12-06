@@ -34,11 +34,13 @@ jobs:
       - name: Exportar o jogo
         run: node ci/exporta.mjs jogo.json _site/play
       - name: Página inicial em / (o jogo fica em /play)
-        run: cp ci/index.html _site/index.html
+        run: cp ci/index.html ci/estilo.css ci/NameSmile.otf _site/
       - name: Cabeçalhos de cache
         run: cp ci/_headers _site/_headers
       - name: Apresentação em /slides
         run: cp -r ci/slides _site/slides
+      - name: Créditos em /credits
+        run: cp -r ci/credits _site/credits
       - name: Publicar
         run: ci/node_modules/.bin/wrangler deploy --config ci/wrangler.jsonc
         env:

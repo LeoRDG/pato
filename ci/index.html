@@ -4,35 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Divina Tragédia de Pato Alighieri</title>
-<style>
-  :root { --fundo: #0b0710; --texto: #f2e9d8; --destaque: #e8b53a; --suave: #8d8296; }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
-  body {
-    background: radial-gradient(ellipse at 50% 30%, #2a1230 0%, var(--fundo) 70%);
-    color: var(--texto); font-family: Georgia, "Times New Roman", serif;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1.5rem;
-  }
-  h1 { font-size: clamp(1.8rem, 6vw, 4rem); font-weight: normal; letter-spacing: .04em; margin: 0 0 .4rem; }
-  p.sub { color: var(--suave); margin: 0 0 2.5rem; font-style: italic; }
-  a.jogar {
-    display: inline-block; padding: .9rem 3.5rem; font-size: 1.6rem; letter-spacing: .15em; text-transform: uppercase;
-    color: var(--fundo); background: var(--destaque); text-decoration: none; border-radius: 4px;
-    transition: transform .15s, box-shadow .15s;
-  }
-  a.jogar:hover, a.jogar:focus-visible { transform: scale(1.06); box-shadow: 0 0 28px var(--destaque); outline: none; }
-  nav { margin-top: 2.5rem; display: flex; gap: 1.5rem; }
-  nav a { color: var(--suave); text-decoration: none; }
-  nav a:hover { color: var(--texto); }
-</style>
+<script>document.documentElement.lang = /^pt/i.test(navigator.language || '') ? 'pt-BR' : 'en';</script>
+<link rel="stylesheet" href="/estilo.css">
 </head>
-<body>
-  <h1>A Divina Tragédia de Pato Alighieri</h1>
-  <p class="sub">Desça ao inferno. Leve o pato.</p>
-  <a class="jogar" href="/play/">Jogar</a>
-  <nav>
-    <a href="/slides/">Apresentação</a>
-    <!-- Créditos: em breve -->
-  </nav>
+<body class="home">
+<main>
+  <p class="creme"><span class="pt">A divina tragedia de</span><span class="en">The divine tragedy of</span></p>
+  <h1>Pato Alighieri</h1>
+  <a class="botao" href="/play/"><span class="pt">Jogar</span><span class="en">Play</span></a>
+  <nav><a href="/credits/"><span class="pt">Creditos</span><span class="en">Credits</span></a></nav>
+</main>
 </body>
 </html>
