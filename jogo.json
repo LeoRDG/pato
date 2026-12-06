@@ -18004,6 +18004,24 @@
           "persistentUuid": "1b805809-087c-5458-bf77-4973dfc3b716",
           "type": "number",
           "value": 0
+        },
+        {
+          "name": "resgate_dy",
+          "persistentUuid": "112d7439-76dd-548e-9fec-8e78bffc6944",
+          "type": "number",
+          "value": 700
+        },
+        {
+          "name": "resgate_k",
+          "persistentUuid": "92ed855e-62e3-5044-9ffe-35e64d88d806",
+          "type": "number",
+          "value": 4
+        },
+        {
+          "name": "resgatando",
+          "persistentUuid": "330f47e6-c2b7-5c89-bf27-b33a023fe508",
+          "type": "boolean",
+          "value": false
         }
       ],
       "effects": [
@@ -85906,6 +85924,23 @@
           "name": "ui_moeda"
         }
       ]
+    },
+    {
+      "name": "Ponte",
+      "objects": [
+        {
+          "name": "tiles_inferno_ponte"
+        },
+        {
+          "name": "tiles_inferno_escuro_ponte"
+        },
+        {
+          "name": "tiles_ceu_ponte"
+        },
+        {
+          "name": "tiles_purgatorio_ponte"
+        }
+      ]
     }
   ],
   "variables": [
@@ -133302,6 +133337,211 @@
               "type": "BuiltinCommonInstructions::Group",
               "events": [
                 {
+                  "type": "BuiltinCommonInstructions::ForEach",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BooleanObjectVariable"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "resgatando",
+                        "False",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "BooleanObjectVariable"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "alvo_ponte",
+                        "False",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "CollisionNP"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "lava",
+                        "",
+                        "",
+                        ""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetBooleanObjectVariable"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "resgatando",
+                        "True",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetBooleanObjectVariable"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "parada",
+                        "True",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ResetObjectTimer"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "\"vida\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "OpacityCapability::OpacityBehavior::SetValue"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "Opacity",
+                        "=",
+                        "255"
+                      ]
+                    }
+                  ],
+                  "object": "moeda"
+                },
+                {
+                  "type": "BuiltinCommonInstructions::ForEach",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BooleanObjectVariable"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "resgatando",
+                        "False",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "BooleanObjectVariable"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "alvo_ponte",
+                        "False",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::CompareNumbers"
+                      },
+                      "parameters": [
+                        "moeda.Y()",
+                        ">",
+                        "pato.Y() + moeda.resgate_dy"
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetBooleanObjectVariable"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "resgatando",
+                        "True",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetBooleanObjectVariable"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "parada",
+                        "True",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ResetObjectTimer"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "\"vida\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "OpacityCapability::OpacityBehavior::SetValue"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "Opacity",
+                        "=",
+                        "255"
+                      ]
+                    }
+                  ],
+                  "object": "moeda"
+                },
+                {
+                  "type": "BuiltinCommonInstructions::ForEach",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BooleanObjectVariable"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "resgatando",
+                        "True",
+                        ""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetX"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "+",
+                        "(pato.CenterX() - moeda.CenterX()) * moeda.resgate_k * TimeDelta()"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetY"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "+",
+                        "(pato.CenterY() - moeda.CenterY()) * moeda.resgate_k * TimeDelta()"
+                      ]
+                    }
+                  ],
+                  "object": "moeda"
+                },
+                {
                   "type": "BuiltinCommonInstructions::Standard",
                   "conditions": [
                     {
@@ -133407,6 +133647,110 @@
                       "parameters": [
                         "moeda",
                         "Terreno",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "vy",
+                        "*",
+                        "-moeda.quique"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "vx",
+                        "*",
+                        "moeda.atrito_x"
+                      ]
+                    }
+                  ],
+                  "events": [
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "NumberObjectVariable"
+                          },
+                          "parameters": [
+                            "moeda",
+                            "vy",
+                            ">",
+                            "-moeda.parada_vy"
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetBooleanObjectVariable"
+                          },
+                          "parameters": [
+                            "moeda",
+                            "parada",
+                            "True",
+                            ""
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BooleanObjectVariable"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "parada",
+                        "False",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "NumberObjectVariable"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "vy",
+                        ">",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "CollisionNP"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "Ponte",
+                        "",
+                        "",
+                        ""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SeparateFromObjects"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "Ponte",
                         ""
                       ]
                     },
