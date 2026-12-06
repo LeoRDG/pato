@@ -28,7 +28,7 @@ class LenteGravitacional(unittest.TestCase):
         # negro converge (r - Re²/r), branco diverge (r + Rb²/r), amostra presa na borda
         self.assertIn('s - d * (re * re * negroK / r2) + db * (rb * rb * brancoK / rb2)', self.code)
         self.assertIn('clamp(uv, vec2(0.0), lim - inputSize.zw)', self.code)
-        self.assertIn('f.enabled = ativo', self.code)
+        self.assertIn('f.enabled = juizo || fundo', self.code)
 
     def test_lente_antiga_desligada(self):
         t = json.dumps(self.j, ensure_ascii=False)
