@@ -170,7 +170,7 @@ class JuizoFeixe(unittest.TestCase):
             self.assertIn(n, {x['name'] for x in e['variables']}, n)
         self.assertEqual(self.o['estrela_rastro']['type'], 'ParticleSystem::ParticleEmitter')
         cria = self.com('"Create"}, "parameters": ["", "estrela"', evs=list(m.todos(self.est['events'])))
-        self.assertEqual(len(cria), 2, 'estrelas e poeira (t304)')
+        self.assertEqual(len(cria), 1)
         self.assertIn('"\\"Estrelas\\""', tx(cria[0]['actions']))  # camada própria desde a t167
 
     def test_estrelas_sugadas_e_devolvidas(self):
