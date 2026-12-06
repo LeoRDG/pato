@@ -76019,6 +76019,102 @@
           "persistentUuid": "63794fcc-92ef-5767-ada1-20daacf575d1",
           "type": "number",
           "value": 1.8
+        },
+        {
+          "name": "juizo_part_qtd",
+          "persistentUuid": "0b59b029-2256-554d-803e-5e0f77d0e5e9",
+          "type": "number",
+          "value": 60
+        },
+        {
+          "name": "juizo_part_vel",
+          "persistentUuid": "1448fd3e-c617-54ca-a378-50b09b321379",
+          "type": "number",
+          "value": 0.7
+        },
+        {
+          "name": "juizo_part_raio_k",
+          "persistentUuid": "4c944928-95af-5783-a9f4-e37fb90c54b3",
+          "type": "number",
+          "value": 3.2
+        },
+        {
+          "name": "juizo_part_tam",
+          "persistentUuid": "c1ed76ed-b4d6-5fd7-816a-319b287de0c4",
+          "type": "number",
+          "value": 5
+        },
+        {
+          "name": "juizo_part_giro",
+          "persistentUuid": "8c01f5a0-c058-58cd-8163-ede22dec7906",
+          "type": "number",
+          "value": 140
+        },
+        {
+          "name": "juizo_part_op",
+          "persistentUuid": "6d0e8ddb-8d23-506d-9ab6-0ac6b6195b2d",
+          "type": "number",
+          "value": 230
+        },
+        {
+          "name": "juizo_part_cor_negro",
+          "persistentUuid": "c494047b-2483-5774-8437-ead9389a10dc",
+          "type": "string",
+          "value": "255;205;140"
+        },
+        {
+          "name": "juizo_part_cor_branco",
+          "persistentUuid": "96d6ce37-746b-5c97-92bb-7f6255808d14",
+          "type": "string",
+          "value": "205;230;255"
+        },
+        {
+          "name": "juizo_pi",
+          "persistentUuid": "fb20010f-842e-59c1-9f66-d96944e87f23",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "juizo_pu",
+          "persistentUuid": "b9116575-d79e-5ee4-99ed-eb9057157172",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "juizo_part_giro_branco",
+          "persistentUuid": "7c728b18-1f2b-5976-a771-4a4ac4ab4a0f",
+          "type": "number",
+          "value": 28
+        },
+        {
+          "name": "juizo_part_angulo",
+          "persistentUuid": "c246ee09-21c2-5d98-8bbe-1f99d504320a",
+          "type": "number",
+          "value": 137.5
+        },
+        {
+          "name": "juizo_part_curva_negro",
+          "persistentUuid": "60c80710-7bb8-5a24-9b50-a8fb55bffea1",
+          "type": "number",
+          "value": 1.6
+        },
+        {
+          "name": "juizo_part_curva_branco",
+          "persistentUuid": "2f092c55-7e68-55be-a95a-fe7cf8c4db72",
+          "type": "number",
+          "value": 1.8
+        },
+        {
+          "name": "juizo_part_encolhe_negro",
+          "persistentUuid": "d25d6149-6d3a-5771-8d81-9b5b03a64836",
+          "type": "number",
+          "value": 0.6
+        },
+        {
+          "name": "juizo_part_encolhe_branco",
+          "persistentUuid": "17278bd5-c903-5a4a-8295-b827b772b30b",
+          "type": "number",
+          "value": 0.7
         }
       ],
       "effects": [
@@ -85063,6 +85159,46 @@
         "color": "255;255;255",
         "texture": "",
         "debugMode": false
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "juizo_particulas",
+      "persistentUuid": "737a4f56-d458-5770-b05d-22eb4c89ce76",
+      "type": "PrimitiveDrawing::Drawer",
+      "variables": [],
+      "effects": [
+        {
+          "effectType": "AdvancedBloom",
+          "name": "Brilho",
+          "doubleParameters": {
+            "bloomScale": 1.6,
+            "blur": 10,
+            "brightness": 1.4,
+            "padding": 80,
+            "quality": 6,
+            "threshold": 0.2
+          },
+          "stringParameters": {},
+          "booleanParameters": {}
+        }
+      ],
+      "behaviors": [],
+      "fillOpacity": 0,
+      "outlineSize": 0,
+      "outlineOpacity": 0,
+      "absoluteCoordinates": true,
+      "clearBetweenFrames": true,
+      "antialiasing": "none",
+      "fillColor": {
+        "r": 255,
+        "g": 255,
+        "b": 255
+      },
+      "outlineColor": {
+        "r": 255,
+        "g": 240,
+        "b": 190
       }
     }
   ],
@@ -164954,6 +165090,15 @@
                         "value": "Delete"
                       },
                       "parameters": [
+                        "juizo_particulas",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Delete"
+                      },
+                      "parameters": [
                         "juizo_branco_luz",
                         ""
                       ]
@@ -170924,6 +171069,28 @@
                         "=",
                         "0"
                       ]
+                    },
+                    {
+                      "type": {
+                        "value": "Create"
+                      },
+                      "parameters": [
+                        "",
+                        "juizo_particulas",
+                        "0",
+                        "0",
+                        "\"\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ChangePlan"
+                      },
+                      "parameters": [
+                        "juizo_particulas",
+                        "=",
+                        "deus.feixe_z - 2"
+                      ]
                     }
                   ]
                 },
@@ -172553,6 +172720,217 @@
                   "conditions": [
                     {
                       "type": {
+                        "value": "BooleanObjectVariable"
+                      },
+                      "parameters": [
+                        "deus",
+                        "juizo_ativo",
+                        "True",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "BooleanObjectVariable"
+                      },
+                      "parameters": [
+                        "deus",
+                        "morto",
+                        "False",
+                        ""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "deus",
+                        "juizo_pi",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PrimitiveDrawing::OutlineOpacity"
+                      },
+                      "parameters": [
+                        "juizo_particulas",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PrimitiveDrawing::OutlineSize"
+                      },
+                      "parameters": [
+                        "juizo_particulas",
+                        "=",
+                        "0"
+                      ]
+                    }
+                  ],
+                  "events": [
+                    {
+                      "type": "BuiltinCommonInstructions::Repeat",
+                      "conditions": [],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "juizo_pu",
+                            "=",
+                            "mod(TimeFromStart() * deus.juizo_part_vel + deus.juizo_pi / deus.juizo_part_qtd, 1)"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "PrimitiveDrawing::FillColor"
+                          },
+                          "parameters": [
+                            "juizo_particulas",
+                            "deus.juizo_part_cor_negro"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "PrimitiveDrawing::FillOpacity"
+                          },
+                          "parameters": [
+                            "juizo_particulas",
+                            "=",
+                            "deus.juizo_part_op * min(1, deus.juizo_pu * 6) * min(1, (1 - deus.juizo_pu) * 6)"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "PrimitiveDrawing::Circle"
+                          },
+                          "parameters": [
+                            "juizo_particulas",
+                            "CameraCenterX(\"\", 0) + deus.juizo_negro_ox + cos(ToRad(deus.juizo_pi * deus.juizo_part_angulo + deus.juizo_part_giro * deus.juizo_pu)) * ((deus.juizo_buraco_raio * (deus.juizo_buraco_tam_ini + (1 - deus.juizo_buraco_tam_ini) * deus.juizo_negro_e)) * (1 + (deus.juizo_part_raio_k - 1) * pow(1 - deus.juizo_pu, deus.juizo_part_curva_negro)))",
+                            "CameraCenterY(\"\", 0) + deus.juizo_negro_oy + sin(ToRad(deus.juizo_pi * deus.juizo_part_angulo + deus.juizo_part_giro * deus.juizo_pu)) * ((deus.juizo_buraco_raio * (deus.juizo_buraco_tam_ini + (1 - deus.juizo_buraco_tam_ini) * deus.juizo_negro_e)) * (1 + (deus.juizo_part_raio_k - 1) * pow(1 - deus.juizo_pu, deus.juizo_part_curva_negro)))",
+                            "deus.juizo_part_tam * (1 - deus.juizo_part_encolhe_negro * deus.juizo_pu)"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "juizo_pi",
+                            "+",
+                            "1"
+                          ]
+                        }
+                      ],
+                      "repeatExpression": "deus.juizo_part_qtd"
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "BooleanObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "juizo_branco_ativo",
+                            "True",
+                            ""
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "deus",
+                            "juizo_pi",
+                            "=",
+                            "0"
+                          ]
+                        }
+                      ],
+                      "events": [
+                        {
+                          "type": "BuiltinCommonInstructions::Repeat",
+                          "conditions": [],
+                          "actions": [
+                            {
+                              "type": {
+                                "value": "SetNumberObjectVariable"
+                              },
+                              "parameters": [
+                                "deus",
+                                "juizo_pu",
+                                "=",
+                                "mod(TimeFromStart() * deus.juizo_part_vel + deus.juizo_pi / deus.juizo_part_qtd, 1)"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "PrimitiveDrawing::FillColor"
+                              },
+                              "parameters": [
+                                "juizo_particulas",
+                                "deus.juizo_part_cor_branco"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "PrimitiveDrawing::FillOpacity"
+                              },
+                              "parameters": [
+                                "juizo_particulas",
+                                "=",
+                                "deus.juizo_part_op * min(1, deus.juizo_pu * 6) * min(1, (1 - deus.juizo_pu) * 6)"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "PrimitiveDrawing::Circle"
+                              },
+                              "parameters": [
+                                "juizo_particulas",
+                                "CameraCenterX(\"\", 0) + deus.juizo_branco_ox + cos(ToRad(deus.juizo_pi * deus.juizo_part_angulo + deus.juizo_part_giro_branco * deus.juizo_pu)) * ((deus.juizo_buraco_raio * (deus.juizo_buraco_tam_ini + (1 - deus.juizo_buraco_tam_ini) * deus.juizo_branco_e)) * (1 + (deus.juizo_part_raio_k - 1) * (1 - pow(1 - deus.juizo_pu, deus.juizo_part_curva_branco))))",
+                                "CameraCenterY(\"\", 0) + deus.juizo_branco_oy + sin(ToRad(deus.juizo_pi * deus.juizo_part_angulo + deus.juizo_part_giro_branco * deus.juizo_pu)) * ((deus.juizo_buraco_raio * (deus.juizo_buraco_tam_ini + (1 - deus.juizo_buraco_tam_ini) * deus.juizo_branco_e)) * (1 + (deus.juizo_part_raio_k - 1) * (1 - pow(1 - deus.juizo_pu, deus.juizo_part_curva_branco))))",
+                                "deus.juizo_part_tam * (1 - deus.juizo_part_encolhe_branco * deus.juizo_pu)"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetNumberObjectVariable"
+                              },
+                              "parameters": [
+                                "deus",
+                                "juizo_pi",
+                                "+",
+                                "1"
+                              ]
+                            }
+                          ],
+                          "repeatExpression": "deus.juizo_part_qtd"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
                         "value": "SceneInstancesCount"
                       },
                       "parameters": [
@@ -172753,6 +173131,15 @@
                       },
                       "parameters": [
                         "juizo_buracos",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Delete"
+                      },
+                      "parameters": [
+                        "juizo_particulas",
                         ""
                       ]
                     },
@@ -176250,6 +176637,15 @@
                       },
                       "parameters": [
                         "juizo_buracos",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Delete"
+                      },
+                      "parameters": [
+                        "juizo_particulas",
                         ""
                       ]
                     },
