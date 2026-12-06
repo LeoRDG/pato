@@ -12771,54 +12771,6 @@
           "persistentUuid": "19b090e1-965b-5239-aa5e-ae31a3761fdc",
           "type": "number",
           "value": 0.3
-        },
-        {
-          "name": "eng",
-          "persistentUuid": "fb83af7a-95b3-5cd1-aa48-565727569dd5",
-          "type": "string",
-          "value": ""
-        },
-        {
-          "name": "eng_t",
-          "persistentUuid": "d500b8b4-bf83-5a44-9366-da73eb80a3fa",
-          "type": "number",
-          "value": 0
-        },
-        {
-          "name": "eng_x0",
-          "persistentUuid": "a25ca6fe-9536-52c4-9ac6-6329e17f3e10",
-          "type": "number",
-          "value": 0
-        },
-        {
-          "name": "eng_y0",
-          "persistentUuid": "a29f3739-7803-5715-a245-afef32c1a917",
-          "type": "number",
-          "value": 0
-        },
-        {
-          "name": "eng_dx",
-          "persistentUuid": "98603ab6-b740-5117-82a3-43559e22f6ee",
-          "type": "number",
-          "value": 0
-        },
-        {
-          "name": "eng_dy",
-          "persistentUuid": "1d78f4f8-bd6e-5419-be26-9c3a31011f3a",
-          "type": "number",
-          "value": 0
-        },
-        {
-          "name": "eng_r",
-          "persistentUuid": "35dacac6-9d6c-58af-b59e-957deb09061d",
-          "type": "number",
-          "value": 0
-        },
-        {
-          "name": "eng_esc",
-          "persistentUuid": "584d5a8e-c49a-506d-bde4-4847dd8f283e",
-          "type": "number",
-          "value": 1
         }
       ],
       "effects": [],
@@ -76331,24 +76283,6 @@
           "persistentUuid": "e8fd4b07-cc28-5489-8282-6d5f61603ada",
           "type": "number",
           "value": 0.2
-        },
-        {
-          "name": "juizo_eng_tempo",
-          "persistentUuid": "25075f12-5734-5773-96e7-8c01a3fe7c4b",
-          "type": "number",
-          "value": 0.5
-        },
-        {
-          "name": "juizo_eng_giro",
-          "persistentUuid": "6b949952-c4b1-5225-bf7f-4e5468a90bbb",
-          "type": "number",
-          "value": 720
-        },
-        {
-          "name": "juizo_eng_min",
-          "persistentUuid": "97bd3421-8f9c-5718-b8d2-fb8bcc172e65",
-          "type": "number",
-          "value": 0.05
         }
       ],
       "effects": [
@@ -171704,490 +171638,97 @@
                         ">=",
                         "1"
                       ]
-                    },
+                    }
+                  ],
+                  "actions": [
                     {
                       "type": {
-                        "value": "StringObjectVariable"
+                        "value": "SetXY"
                       },
                       "parameters": [
                         "pato",
-                        "eng",
                         "=",
+                        "CameraCenterX(\"\", 0) + deus.juizo_branco_dx - pato.Width() / 2",
+                        "=",
+                        "CameraCenterY(\"\", 0) + deus.juizo_branco_dy - pato.Height() / 2"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "pato",
+                        "voo_vx",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "pato",
+                        "voo_vy",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Create"
+                      },
+                      "parameters": [
+                        "",
+                        "escudo_quebra",
+                        "CameraCenterX(\"\", 0) + deus.juizo_branco_dx",
+                        "CameraCenterY(\"\", 0) + deus.juizo_branco_dy",
                         "\"\""
                       ]
-                    }
-                  ],
-                  "actions": [
+                    },
                     {
                       "type": {
-                        "value": "SetStringObjectVariable"
+                        "value": "ChangePlan"
                       },
                       "parameters": [
-                        "pato",
-                        "eng",
+                        "escudo_quebra",
                         "=",
-                        "\"dentro\""
+                        "deus.particula_z"
                       ]
                     },
                     {
                       "type": {
-                        "value": "SetNumberObjectVariable"
+                        "value": "Create"
                       },
                       "parameters": [
-                        "pato",
-                        "eng_t",
-                        "=",
-                        "0"
+                        "",
+                        "escudo_quebra",
+                        "CameraCenterX(\"\", 0) + deus.juizo_negro_dx",
+                        "CameraCenterY(\"\", 0) + deus.juizo_negro_dy",
+                        "\"\""
                       ]
                     },
                     {
                       "type": {
-                        "value": "SetNumberObjectVariable"
+                        "value": "ChangePlan"
                       },
                       "parameters": [
-                        "pato",
-                        "eng_esc",
+                        "escudo_quebra",
                         "=",
-                        "pato.ScaleX()"
+                        "deus.particula_z"
                       ]
                     },
                     {
                       "type": {
-                        "value": "SetNumberObjectVariable"
+                        "value": "PlaySound"
                       },
                       "parameters": [
-                        "pato",
-                        "eng_x0",
-                        "=",
-                        "pato.CenterX()"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "eng_y0",
-                        "=",
-                        "pato.CenterY()"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "voo_vx",
-                        "=",
-                        "0"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "voo_vy",
-                        "=",
-                        "0"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "invencivel",
-                        "=",
-                        "1"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "StringObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "eng",
-                        "=",
-                        "\"dentro\""
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "eng_t",
-                        "=",
-                        "min(1, pato.eng_t + TimeDelta() / deus.juizo_eng_tempo)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "voo_vx",
-                        "=",
-                        "0"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "voo_vy",
-                        "=",
-                        "0"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetXY"
-                      },
-                      "parameters": [
-                        "pato",
-                        "=",
-                        "pato.eng_x0 + (CameraCenterX(\"\", 0) + deus.juizo_negro_ox - pato.eng_x0) * pato.eng_t - pato.Width() / 2",
-                        "=",
-                        "pato.eng_y0 + (CameraCenterY(\"\", 0) + deus.juizo_negro_oy - pato.eng_y0) * pato.eng_t - pato.Height() / 2"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "ScalableCapability::ScalableBehavior::SetValue"
-                      },
-                      "parameters": [
-                        "pato",
-                        "Scale",
-                        "=",
-                        "pato.eng_esc * (1 - (1 - deus.juizo_eng_min) * pato.eng_t)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetAngle"
-                      },
-                      "parameters": [
-                        "pato",
-                        "=",
-                        "pato.eng_t * deus.juizo_eng_giro"
-                      ]
-                    }
-                  ],
-                  "events": [
-                    {
-                      "type": "BuiltinCommonInstructions::Standard",
-                      "conditions": [
-                        {
-                          "type": {
-                            "value": "NumberObjectVariable"
-                          },
-                          "parameters": [
-                            "pato",
-                            "eng_t",
-                            ">=",
-                            "1"
-                          ]
-                        }
-                      ],
-                      "actions": [
-                        {
-                          "type": {
-                            "value": "SetNumberObjectVariable"
-                          },
-                          "parameters": [
-                            "pato",
-                            "voo_vx",
-                            "=",
-                            "0"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "SetNumberObjectVariable"
-                          },
-                          "parameters": [
-                            "pato",
-                            "voo_vy",
-                            "=",
-                            "0"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "Create"
-                          },
-                          "parameters": [
-                            "",
-                            "escudo_quebra",
-                            "CameraCenterX(\"\", 0) + deus.juizo_branco_dx",
-                            "CameraCenterY(\"\", 0) + deus.juizo_branco_dy",
-                            "\"\""
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "ChangePlan"
-                          },
-                          "parameters": [
-                            "escudo_quebra",
-                            "=",
-                            "deus.particula_z"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "Create"
-                          },
-                          "parameters": [
-                            "",
-                            "escudo_quebra",
-                            "CameraCenterX(\"\", 0) + deus.juizo_negro_dx",
-                            "CameraCenterY(\"\", 0) + deus.juizo_negro_dy",
-                            "\"\""
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "ChangePlan"
-                          },
-                          "parameters": [
-                            "escudo_quebra",
-                            "=",
-                            "deus.particula_z"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "PlaySound"
-                          },
-                          "parameters": [
-                            "",
-                            "som_deus_tele.wav",
-                            "",
-                            "deus.som_volume",
-                            "RandomFloatInRange(1 - deus.som_variacao, 1 + deus.som_variacao)"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "SetStringObjectVariable"
-                          },
-                          "parameters": [
-                            "pato",
-                            "eng",
-                            "=",
-                            "\"fora\""
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "SetNumberObjectVariable"
-                          },
-                          "parameters": [
-                            "pato",
-                            "eng_t",
-                            "=",
-                            "0"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "SetXY"
-                          },
-                          "parameters": [
-                            "pato",
-                            "=",
-                            "CameraCenterX(\"\", 0) + deus.juizo_branco_ox - pato.Width() / 2",
-                            "=",
-                            "CameraCenterY(\"\", 0) + deus.juizo_branco_oy - pato.Height() / 2"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "ScalableCapability::ScalableBehavior::SetValue"
-                          },
-                          "parameters": [
-                            "pato",
-                            "Scale",
-                            "=",
-                            "pato.eng_esc * deus.juizo_eng_min"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "SetAngle"
-                          },
-                          "parameters": [
-                            "pato",
-                            "=",
-                            "deus.juizo_eng_giro"
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "StringObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "eng",
-                        "=",
-                        "\"fora\""
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "eng_t",
-                        "=",
-                        "min(1, pato.eng_t + TimeDelta() / deus.juizo_eng_tempo)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "voo_vx",
-                        "=",
-                        "0"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "voo_vy",
-                        "=",
-                        "0"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetXY"
-                      },
-                      "parameters": [
-                        "pato",
-                        "=",
-                        "CameraCenterX(\"\", 0) + deus.juizo_branco_ox - pato.Width() / 2",
-                        "=",
-                        "CameraCenterY(\"\", 0) + deus.juizo_branco_oy - pato.Height() / 2"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "ScalableCapability::ScalableBehavior::SetValue"
-                      },
-                      "parameters": [
-                        "pato",
-                        "Scale",
-                        "=",
-                        "pato.eng_esc * (deus.juizo_eng_min + (1 - deus.juizo_eng_min) * pato.eng_t)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetAngle"
-                      },
-                      "parameters": [
-                        "pato",
-                        "=",
-                        "(1 - pato.eng_t) * deus.juizo_eng_giro"
-                      ]
-                    }
-                  ],
-                  "events": [
-                    {
-                      "type": "BuiltinCommonInstructions::Standard",
-                      "conditions": [
-                        {
-                          "type": {
-                            "value": "NumberObjectVariable"
-                          },
-                          "parameters": [
-                            "pato",
-                            "eng_t",
-                            ">=",
-                            "1"
-                          ]
-                        }
-                      ],
-                      "actions": [
-                        {
-                          "type": {
-                            "value": "SetStringObjectVariable"
-                          },
-                          "parameters": [
-                            "pato",
-                            "eng",
-                            "=",
-                            "\"\""
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "SetNumberObjectVariable"
-                          },
-                          "parameters": [
-                            "pato",
-                            "invencivel",
-                            "=",
-                            "0"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "ScalableCapability::ScalableBehavior::SetValue"
-                          },
-                          "parameters": [
-                            "pato",
-                            "Scale",
-                            "=",
-                            "pato.eng_esc"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "SetAngle"
-                          },
-                          "parameters": [
-                            "pato",
-                            "=",
-                            "0"
-                          ]
-                        }
+                        "",
+                        "som_deus_tele.wav",
+                        "",
+                        "deus.som_volume",
+                        "RandomFloatInRange(1 - deus.som_variacao, 1 + deus.som_variacao)"
                       ]
                     }
                   ]

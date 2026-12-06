@@ -47,13 +47,11 @@ class BuracoBrancoBrilho(unittest.TestCase):
         self.assertNotIn('deus.juizo_branco_dx - juizo_branco_luz', t)
 
     def test_so_teleporta_depois_de_chegar(self):
-        # t305: o pato começa a ser engolido no negro (que precisa ter chegado) e sai no branco ao fim da animação
-        (tele,) = [e for e in m.todos(self.j['events']) if 'juizo_buraco_raio' in tx(e.get('conditions', [])) and '"pato"' in tx(e.get('conditions', []))]
+        (tele,) = [e for e in m.todos(self.j['events']) if '"SetXY"}, "parameters": ["pato"' in tx(e.get('actions', []))]
+        # o pato entra no buraco negro (que precisa ter chegado) e sai no branco
         self.assertIn('"deus", "juizo_negro_t", ">=", "1"', tx(tele['conditions']))
         self.assertIn('deus.juizo_negro_dx', tx(tele['conditions']))
-        self.assertIn('dentro', tx(tele['actions']))
-        (fim,) = [e for e in m.todos(self.j['events']) if 'deus.juizo_branco_ox - pato.Width() / 2' in tx(e.get('actions', [])) and 'eng_t' in tx(e.get('conditions', []))]
-        self.assertIn('fora', tx(fim['actions']))
+        self.assertIn('deus.juizo_branco_dx - pato.Width() / 2', tx(tele['actions']))
 
     def test_luz_acende_o_branco(self):
         """a camada Luz deixava o branco lilás; uma luz no centro do buraco o acende (t258)."""
