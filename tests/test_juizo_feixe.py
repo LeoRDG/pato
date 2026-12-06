@@ -85,13 +85,12 @@ class JuizoFeixe(unittest.TestCase):
 
     # ---------- feixe ----------
     def test_feixe_varre_180_anti_horario(self):
-        (gira,) = self.com('"deus", "juizo_ang", "=", "-180')
-        self.assertIn('"deus", "juizo_ang", "=", "-180 * min(1, deus.ObjectTimerElapsedTime(\\"golpe\\") / deus.juizo_varrer)"',
-                      tx(gira['actions']))
+        (gira,) = self.com('"deus", "juizo_ang", "=", "-90 - (90 + deus.juizo_arco_extra) * deus.juizo_sentido +')
+        self.assertIn('deus.ObjectTimerElapsedTime(\\"golpe\\") / deus.juizo_varrer', tx(gira['actions']))
         self.assertIn('"deus", "etapa", "=", "\\"feixe\\""', tx(gira['conditions']))
-        linhas = self.com('"PrimitiveDrawing::LineV2"}, "parameters": ["juizo_feixe"')
-        self.assertTrue(linhas)
-        self.assertIn('deus.juizo_largura', tx(linhas))
+        cones = self.com('"PrimitiveDrawing::BeginFillPath"}, "parameters": ["juizo_feixe"')
+        self.assertTrue(cones, 'o feixe é um cone (polígono), não uma linha')
+        self.assertIn('deus.juizo_cone_graus', tx(cones))
         self.assertEqual(self.o['juizo_feixe']['type'], 'PrimitiveDrawing::Drawer')
         self.assertEqual({e['effectType'] for e in self.o['juizo_feixe']['effects']}, {'Glow', 'AdvancedBloom'})
 
@@ -99,7 +98,8 @@ class JuizoFeixe(unittest.TestCase):
         (pato,) = self.com('"pato", "vida", "=", "0"')
         c = tx(pato['conditions'])
         self.assertIn('"pato", "morto", "False"', c)
-        self.assertIn('deus.juizo_largura / 2 + deus.juizo_folga', c)
+        self.assertIn('deus.juizo_cone_graus', c)
+        self.assertIn('deus.juizo_folga', c)
         self.assertNotIn('invencivel', c, 'mata mesmo com invencibilidade')
         # t242: o feixe não mata mais os protetores (esperar o Juízo pulava essa parte da luta)
         self.assertFalse([e for e in self.evs if e.get('object') == 'canalizador'])
@@ -111,13 +111,13 @@ class JuizoFeixe(unittest.TestCase):
         (revela,) = self.com('"deus", "juizo_revelado", "True"')
         c = tx(revela['conditions'])
         # só depois que o feixe saiu inteiro de cima do negro (senão quem entra no branco logo no aviso morre)
-        self.assertIn('"deus.juizo_ang", "<", "deus.juizo_negro_ang - deus.juizo_negro_livre"', c)
+        self.assertIn('"deus.juizo_sentido * (deus.juizo_ang - deus.juizo_negro_ang)", ">", "deus.juizo_negro_livre"', c)
         (livre,) = self.com('"deus", "juizo_negro_livre", "="')
         t = tx(livre['actions'])
-        for n in ('deus.juizo_largura / 2', 'deus.juizo_folga', 'deus.juizo_buraco_raio'):
+        for n in ('deus.juizo_cone_base / 2', 'deus.juizo_folga', 'deus.juizo_buraco_raio'):
             self.assertIn(n, t)
-        (fecha_branco,) = self.com('"deus", "juizo_branco_ativo", "False"', evs=[e for e in self.evs if 'juizo_branco_ang' in tx(e.get('conditions', []))])
-        self.assertIn('"deus.juizo_ang", "<", "deus.juizo_branco_ang"', tx(fecha_branco['conditions']))
+        (fecha_branco,) = self.com('"deus", "juizo_branco_ativo", "False"', evs=[e for e in self.evs if 'deus.juizo_varrer' in tx(e.get('conditions', [])) and 'escudo_quebra' in tx(e.get('actions', []))])
+        self.assertIn('deus.juizo_varrer', tx(fecha_branco['conditions']))  # o branco (saída) fica até o fim da varrida
         (tele,) = self.com('"SetXY"}, "parameters": ["pato"')
         c = tx(tele['conditions'])
         self.assertIn('"deus", "juizo_branco_ativo", "True"', c)
@@ -125,8 +125,12 @@ class JuizoFeixe(unittest.TestCase):
         (vai,) = [x['parameters'] for x in tele['actions'] if x['type']['value'] == 'SetXY']
         self.assertIn('deus.juizo_branco_dx', vai[2], 'sai no buraco branco')
         self.assertIn('deus.juizo_branco_dy', vai[4])
-        self.assertGreater(self.v['juizo_negro_dx'], 0, 'negro à direita')
-        self.assertLess(self.v['juizo_branco_dx'], 0, 'branco à esquerda')
+        # t279: o sentido é sorteado e o negro fica onde a varrida termina, o branco onde começa
+        (comeco,) = self.com('"deus", "juizo_sentido", "="')
+        t = tx(comeco['actions'])
+        self.assertIn('1 - 2 * RandomInRange(0, 1)', t)
+        self.assertIn('abs(deus.juizo_negro_dx) * deus.juizo_sentido', t)
+        self.assertIn('-abs(deus.juizo_branco_dx) * deus.juizo_sentido', t)
         self.assertEqual(self.o['juizo_buracos']['type'], 'PrimitiveDrawing::Drawer')
         # o negro: disco preto sem halo (sem Glow), num desenho à parte
         self.assertEqual(self.o['juizo_negro']['type'], 'PrimitiveDrawing::Drawer')

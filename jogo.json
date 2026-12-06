@@ -75917,6 +75917,30 @@
           "persistentUuid": "944c80f2-798c-5834-b5e9-03f65332a902",
           "type": "number",
           "value": 0
+        },
+        {
+          "name": "juizo_sentido",
+          "persistentUuid": "b51498e1-cf33-571d-acd4-c69d54443f4a",
+          "type": "number",
+          "value": 1
+        },
+        {
+          "name": "juizo_arco_extra",
+          "persistentUuid": "b839cbe4-a8e4-5147-81f3-0fb51d3dd17f",
+          "type": "number",
+          "value": 30
+        },
+        {
+          "name": "juizo_cone_base",
+          "persistentUuid": "1b176000-892d-5817-ba32-9e59b07ab253",
+          "type": "number",
+          "value": 30
+        },
+        {
+          "name": "juizo_cone_graus",
+          "persistentUuid": "279173e5-e9b0-5cde-8db8-5a2807453578",
+          "type": "number",
+          "value": 6
         }
       ],
       "effects": [
@@ -169754,9 +169778,42 @@
                       },
                       "parameters": [
                         "deus",
+                        "juizo_sentido",
+                        "=",
+                        "1 - 2 * RandomInRange(0, 1)"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "deus",
+                        "juizo_negro_dx",
+                        "=",
+                        "abs(deus.juizo_negro_dx) * deus.juizo_sentido"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "deus",
+                        "juizo_branco_dx",
+                        "=",
+                        "-abs(deus.juizo_branco_dx) * deus.juizo_sentido"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "deus",
                         "juizo_ang",
                         "=",
-                        "0"
+                        "-90 - (90 + deus.juizo_arco_extra) * deus.juizo_sentido"
                       ]
                     },
                     {
@@ -170493,7 +170550,7 @@
                         "deus",
                         "juizo_ang",
                         "=",
-                        "-180 * min(1, deus.ObjectTimerElapsedTime(\"golpe\") / deus.juizo_varrer)"
+                        "-90 - (90 + deus.juizo_arco_extra) * deus.juizo_sentido + (180 + 2 * deus.juizo_arco_extra) * deus.juizo_sentido * min(1, deus.ObjectTimerElapsedTime(\"golpe\") / deus.juizo_varrer)"
                       ]
                     },
                     {
@@ -170526,12 +170583,22 @@
                         "deus",
                         "juizo_negro_livre",
                         "=",
-                        "ToDeg(atan2(deus.juizo_largura / 2 + deus.juizo_folga + deus.juizo_buraco_raio, max(1, sqrt(pow(CameraCenterX(\"\", 0) + deus.juizo_negro_dx - deus.cx, 2) + pow(CameraCenterY(\"\", 0) + deus.juizo_negro_dy - deus.cy, 2)))))"
+                        "ToDeg(atan2((deus.juizo_cone_base / 2 + (max(1, sqrt(pow(CameraCenterX(\"\", 0) + deus.juizo_negro_dx - deus.cx, 2) + pow(CameraCenterY(\"\", 0) + deus.juizo_negro_dy - deus.cy, 2)))) * tan(ToRad(deus.juizo_cone_graus))) + deus.juizo_folga + deus.juizo_buraco_raio, max(1, sqrt(pow(CameraCenterX(\"\", 0) + deus.juizo_negro_dx - deus.cx, 2) + pow(CameraCenterY(\"\", 0) + deus.juizo_negro_dy - deus.cy, 2)))))"
                       ]
                     },
                     {
                       "type": {
-                        "value": "PrimitiveDrawing::OutlineColor"
+                        "value": "PrimitiveDrawing::OutlineSize"
+                      },
+                      "parameters": [
+                        "juizo_feixe",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PrimitiveDrawing::FillColor"
                       },
                       "parameters": [
                         "juizo_feixe",
@@ -170540,7 +170607,7 @@
                     },
                     {
                       "type": {
-                        "value": "PrimitiveDrawing::OutlineOpacity"
+                        "value": "PrimitiveDrawing::FillOpacity"
                       },
                       "parameters": [
                         "juizo_feixe",
@@ -170550,20 +170617,63 @@
                     },
                     {
                       "type": {
-                        "value": "PrimitiveDrawing::LineV2"
+                        "value": "PrimitiveDrawing::BeginFillPath"
                       },
                       "parameters": [
                         "juizo_feixe",
-                        "deus.cx",
-                        "deus.cy",
-                        "deus.cx + cos(ToRad(deus.juizo_ang)) * deus.juizo_alcance",
-                        "deus.cy + sin(ToRad(deus.juizo_ang)) * deus.juizo_alcance",
-                        "deus.juizo_largura"
+                        "deus.cx + (-sin(ToRad(deus.juizo_ang))) * (deus.juizo_cone_base / 2 + (0) * tan(ToRad(deus.juizo_cone_graus))) * 1",
+                        "deus.cy + cos(ToRad(deus.juizo_ang)) * (deus.juizo_cone_base / 2 + (0) * tan(ToRad(deus.juizo_cone_graus))) * 1"
                       ]
                     },
                     {
                       "type": {
-                        "value": "PrimitiveDrawing::OutlineColor"
+                        "value": "PrimitiveDrawing::PathLineTo"
+                      },
+                      "parameters": [
+                        "juizo_feixe",
+                        "deus.cx + cos(ToRad(deus.juizo_ang)) * deus.juizo_alcance + (-sin(ToRad(deus.juizo_ang))) * (deus.juizo_cone_base / 2 + (deus.juizo_alcance) * tan(ToRad(deus.juizo_cone_graus))) * 1",
+                        "deus.cy + sin(ToRad(deus.juizo_ang)) * deus.juizo_alcance + cos(ToRad(deus.juizo_ang)) * (deus.juizo_cone_base / 2 + (deus.juizo_alcance) * tan(ToRad(deus.juizo_cone_graus))) * 1"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PrimitiveDrawing::PathLineTo"
+                      },
+                      "parameters": [
+                        "juizo_feixe",
+                        "deus.cx + cos(ToRad(deus.juizo_ang)) * deus.juizo_alcance - (-sin(ToRad(deus.juizo_ang))) * (deus.juizo_cone_base / 2 + (deus.juizo_alcance) * tan(ToRad(deus.juizo_cone_graus))) * 1",
+                        "deus.cy + sin(ToRad(deus.juizo_ang)) * deus.juizo_alcance - cos(ToRad(deus.juizo_ang)) * (deus.juizo_cone_base / 2 + (deus.juizo_alcance) * tan(ToRad(deus.juizo_cone_graus))) * 1"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PrimitiveDrawing::PathLineTo"
+                      },
+                      "parameters": [
+                        "juizo_feixe",
+                        "deus.cx - (-sin(ToRad(deus.juizo_ang))) * (deus.juizo_cone_base / 2 + (0) * tan(ToRad(deus.juizo_cone_graus))) * 1",
+                        "deus.cy - cos(ToRad(deus.juizo_ang)) * (deus.juizo_cone_base / 2 + (0) * tan(ToRad(deus.juizo_cone_graus))) * 1"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PrimitiveDrawing::closePath"
+                      },
+                      "parameters": [
+                        "juizo_feixe"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PrimitiveDrawing::EndFillPath"
+                      },
+                      "parameters": [
+                        "juizo_feixe"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PrimitiveDrawing::FillColor"
                       },
                       "parameters": [
                         "juizo_feixe",
@@ -170572,15 +170682,68 @@
                     },
                     {
                       "type": {
-                        "value": "PrimitiveDrawing::LineV2"
+                        "value": "PrimitiveDrawing::FillOpacity"
                       },
                       "parameters": [
                         "juizo_feixe",
-                        "deus.cx",
-                        "deus.cy",
-                        "deus.cx + cos(ToRad(deus.juizo_ang)) * deus.juizo_alcance",
-                        "deus.cy + sin(ToRad(deus.juizo_ang)) * deus.juizo_alcance",
-                        "deus.juizo_largura * deus.juizo_miolo"
+                        "=",
+                        "deus.juizo_feixe_op"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PrimitiveDrawing::BeginFillPath"
+                      },
+                      "parameters": [
+                        "juizo_feixe",
+                        "deus.cx + (-sin(ToRad(deus.juizo_ang))) * (deus.juizo_cone_base / 2 + (0) * tan(ToRad(deus.juizo_cone_graus))) * deus.juizo_miolo",
+                        "deus.cy + cos(ToRad(deus.juizo_ang)) * (deus.juizo_cone_base / 2 + (0) * tan(ToRad(deus.juizo_cone_graus))) * deus.juizo_miolo"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PrimitiveDrawing::PathLineTo"
+                      },
+                      "parameters": [
+                        "juizo_feixe",
+                        "deus.cx + cos(ToRad(deus.juizo_ang)) * deus.juizo_alcance + (-sin(ToRad(deus.juizo_ang))) * (deus.juizo_cone_base / 2 + (deus.juizo_alcance) * tan(ToRad(deus.juizo_cone_graus))) * deus.juizo_miolo",
+                        "deus.cy + sin(ToRad(deus.juizo_ang)) * deus.juizo_alcance + cos(ToRad(deus.juizo_ang)) * (deus.juizo_cone_base / 2 + (deus.juizo_alcance) * tan(ToRad(deus.juizo_cone_graus))) * deus.juizo_miolo"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PrimitiveDrawing::PathLineTo"
+                      },
+                      "parameters": [
+                        "juizo_feixe",
+                        "deus.cx + cos(ToRad(deus.juizo_ang)) * deus.juizo_alcance - (-sin(ToRad(deus.juizo_ang))) * (deus.juizo_cone_base / 2 + (deus.juizo_alcance) * tan(ToRad(deus.juizo_cone_graus))) * deus.juizo_miolo",
+                        "deus.cy + sin(ToRad(deus.juizo_ang)) * deus.juizo_alcance - cos(ToRad(deus.juizo_ang)) * (deus.juizo_cone_base / 2 + (deus.juizo_alcance) * tan(ToRad(deus.juizo_cone_graus))) * deus.juizo_miolo"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PrimitiveDrawing::PathLineTo"
+                      },
+                      "parameters": [
+                        "juizo_feixe",
+                        "deus.cx - (-sin(ToRad(deus.juizo_ang))) * (deus.juizo_cone_base / 2 + (0) * tan(ToRad(deus.juizo_cone_graus))) * deus.juizo_miolo",
+                        "deus.cy - cos(ToRad(deus.juizo_ang)) * (deus.juizo_cone_base / 2 + (0) * tan(ToRad(deus.juizo_cone_graus))) * deus.juizo_miolo"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PrimitiveDrawing::closePath"
+                      },
+                      "parameters": [
+                        "juizo_feixe"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PrimitiveDrawing::EndFillPath"
+                      },
+                      "parameters": [
+                        "juizo_feixe"
                       ]
                     }
                   ],
@@ -170616,7 +170779,7 @@
                           "parameters": [
                             "abs((pato.CenterY() - deus.cy) * cos(ToRad(deus.juizo_ang)) - (pato.CenterX() - deus.cx) * sin(ToRad(deus.juizo_ang)))",
                             "<",
-                            "deus.juizo_largura / 2 + deus.juizo_folga"
+                            "(deus.juizo_cone_base / 2 + (((pato.CenterX() - deus.cx) * cos(ToRad(deus.juizo_ang)) + (pato.CenterY() - deus.cy) * sin(ToRad(deus.juizo_ang)))) * tan(ToRad(deus.juizo_cone_graus))) + deus.juizo_folga"
                           ]
                         }
                       ],
@@ -170675,9 +170838,9 @@
                             "value": "BuiltinCommonInstructions::CompareNumbers"
                           },
                           "parameters": [
-                            "deus.juizo_ang",
-                            "<",
-                            "deus.juizo_negro_ang - deus.juizo_negro_livre"
+                            "deus.juizo_sentido * (deus.juizo_ang - deus.juizo_negro_ang)",
+                            ">",
+                            "deus.juizo_negro_livre"
                           ]
                         }
                       ],
@@ -170732,12 +170895,13 @@
                         },
                         {
                           "type": {
-                            "value": "BuiltinCommonInstructions::CompareNumbers"
+                            "value": "CompareObjectTimer"
                           },
                           "parameters": [
-                            "deus.juizo_ang",
-                            "<",
-                            "deus.juizo_branco_ang"
+                            "deus",
+                            "\"golpe\"",
+                            ">",
+                            "deus.juizo_varrer"
                           ]
                         }
                       ],
