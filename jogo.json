@@ -76333,18 +76333,6 @@
           "value": 0.2
         },
         {
-          "name": "juizo_pato_g",
-          "persistentUuid": "50955c46-fc78-5098-bfc3-aa48cb28b486",
-          "type": "number",
-          "value": 600000000
-        },
-        {
-          "name": "juizo_pato_soft",
-          "persistentUuid": "70c6a557-f64a-5142-a759-7411ac1fa770",
-          "type": "number",
-          "value": 60
-        },
-        {
           "name": "juizo_eng_tempo",
           "persistentUuid": "25075f12-5734-5773-96e7-8c01a3fe7c4b",
           "type": "number",
@@ -171667,112 +171655,6 @@
                         "",
                         "deus.som_forte_volume",
                         "RandomFloatInRange(1 - deus.som_variacao, 1 + deus.som_variacao)"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "BooleanObjectVariable"
-                      },
-                      "parameters": [
-                        "deus",
-                        "juizo_ativo",
-                        "True",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "BooleanObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "morto",
-                        "False",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "StringObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "eng",
-                        "=",
-                        "\"\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "NumberObjectVariable"
-                      },
-                      "parameters": [
-                        "deus",
-                        "juizo_negro_t",
-                        ">=",
-                        "1"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "eng_dx",
-                        "=",
-                        "CameraCenterX(\"\", 0) + deus.juizo_negro_ox - pato.CenterX()"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "eng_dy",
-                        "=",
-                        "CameraCenterY(\"\", 0) + deus.juizo_negro_oy - pato.CenterY()"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "eng_r",
-                        "=",
-                        "pow(pato.eng_dx, 2) + pow(pato.eng_dy, 2) + pow(deus.juizo_pato_soft, 2)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "voo_vx",
-                        "+",
-                        "deus.juizo_pato_g * deus.juizo_negro_e * pato.eng_dx / (pato.eng_r * sqrt(pato.eng_r)) * TimeDelta()"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "pato",
-                        "voo_vy",
-                        "+",
-                        "deus.juizo_pato_g * deus.juizo_negro_e * pato.eng_dy / (pato.eng_r * sqrt(pato.eng_r)) * TimeDelta()"
                       ]
                     }
                   ]
