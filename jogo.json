@@ -76120,25 +76120,25 @@
           "name": "buraco_negro_x",
           "persistentUuid": "42389db8-8c55-586a-ab1b-32cd01be9878",
           "type": "number",
-          "value": 560
+          "value": 800
         },
         {
           "name": "buraco_negro_y",
           "persistentUuid": "d92dccde-40d6-5731-8ac2-e3226c535319",
           "type": "number",
-          "value": 170
+          "value": 0
         },
         {
           "name": "buraco_branco_x",
           "persistentUuid": "916e8ac0-5058-58d3-8866-e214dc8652da",
           "type": "number",
-          "value": -700
+          "value": -800
         },
         {
           "name": "buraco_branco_y",
           "persistentUuid": "930c58d6-b64b-5628-815a-f306481fcdc4",
           "type": "number",
-          "value": -220
+          "value": 0
         },
         {
           "name": "buraco_branco_raio",
@@ -173207,6 +173207,8 @@
                     "const tamNegro = n(\"juizo_buraco_tam_ini\") + (1 - n(\"juizo_buraco_tam_ini\")) * n(\"juizo_negro_e\");",
                     "const brancoAtivo = fundo || v.get(\"juizo_branco_ativo\").getAsBoolean();",
                     "const tempo = runtimeScene.getTimeManager().getTimeFromStart() / 1000;",
+                    "// t312: os buracos de fundo vivem na camada Estrelas (zoom próprio), não na base",
+                    "const zf = runtimeScene.getLayer(\"Estrelas\").getCameraZoom();",
                     "for (const f of cache.filtros) {",
                     "  const u = f.uniforms;",
                     "  if (juizo) {",
@@ -173218,11 +173220,11 @@
                     "    u.brancoK = brancoAtivo ? n(\"juizo_branco_e\") : 0;",
                     "    u.brancoDisco = 0;",
                     "  } else {",
-                    "    u.negro = [tela.width / 2 + n(\"buraco_negro_x\") * z, tela.height / 2 + n(\"buraco_negro_y\") * z];",
-                    "    u.negroR = n(\"buraco_horizonte\") * z;",
+                    "    u.negro = [tela.width / 2 + n(\"buraco_negro_x\") * zf, tela.height / 2 + n(\"buraco_negro_y\") * zf];",
+                    "    u.negroR = n(\"buraco_horizonte\") * zf;",
                     "    u.negroK = n(\"buraco_vis\");",
-                    "    u.branco = [tela.width / 2 + n(\"buraco_branco_x\") * z, tela.height / 2 + n(\"buraco_branco_y\") * z];",
-                    "    u.brancoR = n(\"buraco_branco_raio\") * z;",
+                    "    u.branco = [tela.width / 2 + n(\"buraco_branco_x\") * zf, tela.height / 2 + n(\"buraco_branco_y\") * zf];",
+                    "    u.brancoR = n(\"buraco_branco_raio\") * zf;",
                     "    u.brancoK = n(\"buraco_vis\");",
                     "    u.brancoDisco = n(\"buraco_branco_disco\");",
                     "  }",
