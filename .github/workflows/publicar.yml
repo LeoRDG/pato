@@ -1,5 +1,5 @@
 # A cada push na main, exporta o jogo para HTML5 e publica na Cloudflare (worker "pato", ci/wrangler.jsonc),
-# em https://pato.leorods.org (página inicial; o jogo em /jogo), na mesma conta do placar. A apresentação (ci/slides) fica em https://pato.leorods.org/slides.
+# em https://pato.leorods.org (página inicial; o jogo em /play), na mesma conta do placar. A apresentação (ci/slides) fica em https://pato.leorods.org/slides.
 # Uma vez só, no GitHub: Settings > Secrets and variables > Actions, crie os segredos
 #   CLOUDFLARE_API_TOKEN  (token com a permissão "Workers Scripts: Edit" e, para o domínio, "Workers Routes: Edit"
 #                          e "DNS: Edit" na zona leorods.org; o modelo "Edit Cloudflare Workers" já tem tudo)
@@ -32,8 +32,8 @@ jobs:
       - name: Instalar o núcleo do GDevelop e o wrangler
         run: npm install --prefix ci --no-audit --no-fund
       - name: Exportar o jogo
-        run: node ci/exporta.mjs jogo.json _site/jogo
-      - name: Página inicial em / (o jogo fica em /jogo)
+        run: node ci/exporta.mjs jogo.json _site/play
+      - name: Página inicial em / (o jogo fica em /play)
         run: cp ci/index.html _site/index.html
       - name: Cabeçalhos de cache
         run: cp ci/_headers _site/_headers

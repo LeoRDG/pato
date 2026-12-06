@@ -75971,6 +75971,12 @@
           "persistentUuid": "fab225a4-8eca-5b58-a580-1181c7ef235d",
           "type": "number",
           "value": 2
+        },
+        {
+          "name": "estrela_img_k",
+          "persistentUuid": "af074d18-f686-58a7-b3fe-710843647ef3",
+          "type": "number",
+          "value": 0.125
         }
       ],
       "effects": [
@@ -172107,6 +172113,13 @@
               "type": "BuiltinCommonInstructions::Group",
               "events": [
                 {
+                  "type": "BuiltinCommonInstructions::JsCode",
+                  "inlineCode": "const im = runtimeScene.getGame().getImageManager();\nfor (const n of [\"estrela_p\", \"estrela_g\"]) {\n  const t = im.getPIXITexture(\"assets/paraiso/deus/\" + n + \".png\");\n  const b = t && t.baseTexture;\n  if (b && b.scaleMode !== PIXI.SCALE_MODES.LINEAR) b.scaleMode = PIXI.SCALE_MODES.LINEAR;\n}\n",
+                  "parameterObjects": "",
+                  "useStrict": true,
+                  "eventsSheetExpanded": false
+                },
+                {
                   "type": "BuiltinCommonInstructions::Standard",
                   "conditions": [
                     {
@@ -172320,7 +172333,7 @@
                             "estrela",
                             "Scale",
                             "=",
-                            "(deus.estrela_escala_longe + (deus.estrela_escala_perto - deus.estrela_escala_longe) * estrela.prof) * estrela.tam"
+                            "(deus.estrela_escala_longe + (deus.estrela_escala_perto - deus.estrela_escala_longe) * estrela.prof) * estrela.tam * deus.estrela_img_k"
                           ]
                         }
                       ],

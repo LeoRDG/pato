@@ -1,5 +1,5 @@
-"""Estrelas: quadrado de pixel cheio como as partículas da apresentação (antes: ponto redondo com brilho), numa camada
-só delas (Estrelas, acima do Fundo) com bloom e a lente do buraco negro (tools/arte_estrelas_quadradas.py,
+"""Estrelas: pontos redondos com brilho curto (t281; antes quadrados de pixel), numa camada
+só delas (Estrelas, acima do Fundo) com bloom e a lente do buraco negro (tools/arte_estrelas_redondas.py,
 tools/t167_estrelas_brilham.py)."""
 import json, os, sys, unittest
 import numpy as np
@@ -11,13 +11,15 @@ import gd_mig as m
 
 
 class EstrelasBrilham(unittest.TestCase):
-    def test_imagens_quadradas_como_na_apresentacao(self):
-        """desde tools/arte_estrelas_quadradas.py: quadrado de pixel cheio, borda dura, como as partículas dos slides."""
-        for n, lado in (('estrela_p', 4), ('estrela_g', 6)):
+    def test_imagens_redondas(self):
+        """desde tools/arte_estrelas_redondas.py: ponto redondo branco com brilho curto (nada de quadrado de pixel)."""
+        for n, lado in (('estrela_p', 72), ('estrela_g', 120)):
             a = np.array(Image.open(os.path.join(RAIZ, f'assets/paraiso/deus/{n}.png')).convert('RGBA'))
             self.assertEqual(a.shape[:2], (lado, lado), n)
-            self.assertTrue((a[:, :, 3] == 255).all(), n + ': cheio, sem degradê')
             self.assertTrue((a[:, :, :3] == 255).all(), n + ': branco (a cor vem do jogo)')
+            self.assertEqual(a[0, 0, 3], 0, n + ': cantos transparentes, não é um quadrado cheio')
+            self.assertEqual(a[lado // 2, lado // 2, 3], 255, n + ': miolo cheio')
+            self.assertTrue((a[:, :, 3] < 255).any() and (a[:, :, 3] > 0).sum() > (a[:, :, 3] == 255).sum(), n + ': brilho em volta')
 
     def test_camada_das_estrelas(self):
         d = json.load(open(os.path.join(RAIZ, 'jogo.json'), encoding='utf-8'))
