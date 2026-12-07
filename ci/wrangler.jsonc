@@ -1,9 +1,9 @@
 // O jogo exportado (pasta _site, feita por ci/exporta.mjs) publicado como Worker só de arquivos estáticos na Cloudflare,
 // na mesma conta do placar (worker pato-placar em placar.leorods.org). Pedidos a arquivos estáticos não contam no limite
 // de requisições do plano grátis.
-// A apresentação (ci/slides) vai junto, em /slides.
+// A página inicial (ci/index.html) fica em /, o jogo em /play, a apresentação (ci/slides) em /slides e os créditos (ci/credits) em /credits.
 // Publicar à mão, da raiz do repositório:
-//   node ci/exporta.mjs jogo.json _site && cp ci/_headers _site/_headers && cp -r ci/slides _site/slides
+//   node ci/exporta.mjs jogo.json _site/play && cp ci/index.html ci/estilo.css ci/NameSmile.otf _site/ && cp ci/_headers _site/_headers && cp -r ci/slides _site/slides && cp -r ci/credits _site/credits
 //   npx wrangler deploy --config ci/wrangler.jsonc
 {
   "$schema": "node_modules/wrangler/config-schema.json",

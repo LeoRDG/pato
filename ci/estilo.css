@@ -1,0 +1,30 @@
+/* Tema das páginas do site (início e créditos): o mesmo da apresentação (ci/slides): fonte NameSmile, fundo escuro com brilho
+   de inferno, títulos dourados em caixa alta. Idioma: o script no <head> de cada página põe lang="pt-BR" ou "en" conforme o navegador. */
+@font-face { font-family: 'NameSmile'; src: url('/NameSmile.otf') format('opentype'); }
+:root { --fundo: #0c0c0c; --texto: #f4ead2; --ouro: #e8ba54; --creme: #ffecaa; --rotulo: #aaaaaa; }
+html[lang="en"] .pt, html:not([lang="en"]) .en { display: none; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; color: var(--texto); font-family: 'NameSmile', sans-serif; letter-spacing: .04em;
+  background: radial-gradient(circle at 50% 80%, #5a1606 0%, #1a0703 55%, var(--fundo) 100%) fixed;
+  display: flex; justify-content: center; padding: 2rem 1.25rem 4rem;
+}
+body.home { align-items: center; text-align: center; }
+main { width: 100%; max-width: 46rem; }
+h1, h2 { color: var(--ouro); text-transform: uppercase; letter-spacing: .06em; text-shadow: 0 4px 0 rgba(0,0,0,.55); font-weight: normal; }
+h1 { font-size: clamp(2.4rem, 9vw, 4.5rem); margin: .1em 0 .6em; }
+h2 { font-size: 1.5rem; margin: 2.2rem 0 .6rem; }
+.creme { color: var(--creme); text-transform: uppercase; font-size: 1.3rem; margin: 0; }
+a { color: var(--ouro); }
+.botao {
+  display: inline-block; padding: .8rem 3.2rem; font-size: 1.7rem; text-transform: uppercase; text-decoration: none;
+  color: var(--fundo); background: var(--ouro); border: 4px solid #000; border-radius: 6px;
+  box-shadow: 0 0 0 2px rgba(232,186,84,.35), 0 18px 40px rgba(0,0,0,.6); transition: transform .15s;
+}
+.botao:hover, .botao:focus-visible { transform: scale(1.06); background: var(--creme); outline: none; }
+nav { margin-top: 2.2rem; text-transform: uppercase; }
+nav a, .voltar { text-decoration: none; color: var(--rotulo); text-transform: uppercase; }
+nav a:hover, .voltar:hover { color: var(--ouro); }
+ul { list-style: none; padding: 0; margin: 0; }
+li { padding: .55rem 1rem; margin-bottom: .4rem; background: rgba(255,255,255,.05); border-radius: 4px; word-break: break-word; }
+.por { color: var(--rotulo); font-size: .8em; text-transform: uppercase; margin-left: .4em; }
