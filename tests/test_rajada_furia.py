@@ -47,7 +47,8 @@ class RajadaFuria(unittest.TestCase):
         self.assertLess(self.v['rajada_quadro'], len(anim['sprites']) - 1)
         texto = json.dumps(self.grupo)
         self.assertEqual(texto.count('"AnimatableCapability::AnimatableBehavior::PauseAnimation"'), 1)
-        self.assertIn('"ChangeSprite"}, "parameters": ["demonio_chefe", "=", "demonio_chefe.rajada_quadro"]', texto)
+        self.assertIn('"ChangeSprite"}, "parameters": ["demonio_chefe", "=", "demonio_chefe.rajada_quadro_a + mod(floor(', texto)   # t319: alterna dois quadros
+        self.assertLess(self.v['rajada_quadro_a'], self.v['rajada_quadro'])
         self.assertEqual(texto.count('"AnimatableCapability::AnimatableBehavior::PlayAnimation"'), 2)   # fim da rajada e morte no meio
 
     def test_variaveis_existem(self):

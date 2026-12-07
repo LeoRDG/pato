@@ -61506,6 +61506,18 @@
           "persistentUuid": "c471a3c1-c5d8-467a-8f3e-72ca21adc184",
           "type": "number",
           "value": 0
+        },
+        {
+          "name": "rajada_quadro_a",
+          "persistentUuid": "9764177a-9be3-50d8-845a-6a45de897dd7",
+          "type": "number",
+          "value": 8
+        },
+        {
+          "name": "rajada_quadro_tempo",
+          "persistentUuid": "f74f9f88-ea7a-5c3e-8592-8ff2e1bd4758",
+          "type": "number",
+          "value": 0.08
         }
       ],
       "effects": [
@@ -150667,7 +150679,7 @@
                           "parameters": [
                             "demonio_chefe",
                             "=",
-                            "demonio_chefe.rajada_quadro"
+                            "demonio_chefe.rajada_quadro_a + mod(floor(demonio_chefe.ObjectTimerElapsedTime(\"rajada\") / demonio_chefe.rajada_quadro_tempo), 2) * (demonio_chefe.rajada_quadro - demonio_chefe.rajada_quadro_a)"
                           ]
                         }
                       ]
