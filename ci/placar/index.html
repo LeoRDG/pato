@@ -11,19 +11,31 @@
 <main>
   <a class="voltar" href="/">&larr; <span class="pt">Voltar</span><span class="en">Back</span></a>
   <h1><span class="pt">Placar</span><span class="en">Leaderboard</span></h1>
-  <div class="filtros">
-    <label><span class="pt">Fase</span><span class="en">Stage</span>
-      <select id="nivel">
-        <option value="">Todas</option>
-        <option value="Inferno">Inferno</option>
-        <option value="Purgatorio">Purgatório</option>
-        <option value="Paraiso">Paraíso</option>
-      </select></label>
+  <div class="fases" role="tablist">
+    <button type="button" role="tab" data-nivel="Inferno">Inferno</button>
+    <button type="button" role="tab" data-nivel="Purgatorio">Purgatório</button>
+    <button type="button" role="tab" data-nivel="Paraiso">Paraíso</button>
+  </div>
+  <div class="filtros ordem-celular">
+    <label><span class="pt">Ordenar por</span><span class="en">Sort by</span>
+      <span class="ordem">
+        <select id="ordem">
+          <option value="pontos">Pontos</option>
+          <option value="tempo">Tempo</option>
+          <option value="abates">Abates</option>
+          <option value="mortes">Mortes</option>
+          <option value="data">Data</option>
+        </select>
+        <button id="dir" type="button" aria-label="Inverter ordem"></button>
+      </span></label>
   </div>
   <div class="tabela"><table>
-    <thead><tr><th>#</th><th><span class="pt">Nome</span><span class="en">Name</span></th><th><span class="pt">Fase</span><span class="en">Stage</span></th>
-      <th class="ordena" data-col="pontos" tabindex="0"><span class="pt">Pontos</span><span class="en">Score</span><span class="seta"></span></th><th class="ordena" data-col="tempo" tabindex="0"><span class="pt">Tempo</span><span class="en">Time</span><span class="seta"></span></th>
-      <th class="ordena" data-col="abates" tabindex="0"><span class="pt">Abates</span><span class="en">Kills</span><span class="seta"></span></th><th class="ordena" data-col="mortes" tabindex="0"><span class="pt">Mortes</span><span class="en">Deaths</span><span class="seta"></span></th><th class="ordena" data-col="data" tabindex="0"><span class="pt">Data</span><span class="en">Date</span><span class="seta"></span></th></tr></thead>
+    <thead><tr><th>#</th><th><span class="pt">Nome</span><span class="en">Name</span></th>
+      <th class="ordena" data-col="pontos" tabindex="0"><span class="pt">Pontos</span><span class="en">Score</span><span class="seta"></span></th>
+      <th class="ordena" data-col="tempo" tabindex="0"><span class="pt">Tempo</span><span class="en">Time</span><span class="seta"></span></th>
+      <th class="ordena extra" data-col="abates" tabindex="0"><span class="pt">Abates</span><span class="en">Kills</span><span class="seta"></span></th>
+      <th class="ordena extra" data-col="mortes" tabindex="0"><span class="pt">Mortes</span><span class="en">Deaths</span><span class="seta"></span></th>
+      <th class="ordena extra" data-col="data" tabindex="0"><span class="pt">Data</span><span class="en">Date</span><span class="seta"></span></th></tr></thead>
     <tbody id="linhas"></tbody>
   </table></div>
   <p id="aviso" class="aviso"></p>
@@ -39,10 +51,14 @@ const en = document.documentElement.lang === 'en';
 const NIVEIS = { Inferno: 'Inferno', Purgatorio: en ? 'Purgatory' : 'Purgatório', Paraiso: en ? 'Paradise' : 'Paraíso' };
 const $ = (id) => document.getElementById(id);
 // os rótulos dos filtros ficam no idioma do navegador (o resto da página usa .pt/.en)
-if (en) for (const [v, t] of [['', 'All'], ['Purgatorio', 'Purgatory'], ['Paraiso', 'Paradise']]) $('nivel').querySelector(`option[value="${v}"]`).textContent = t;
+const TEXTOS = { pontos: 'Score', tempo: 'Time', abates: 'Kills', mortes: 'Deaths', data: 'Date' };
+if (en) {
+  for (const o of document.querySelectorAll('option')) if (o.value in TEXTOS) o.textContent = TEXTOS[o.value];
+  for (const b of document.querySelectorAll('.fases button')) b.textContent = NIVEIS[b.dataset.nivel];
+}
 const q = new URLSearchParams(location.search);
-$('nivel').value = NIVEIS[q.get('nivel')] ? q.get('nivel') : '';
-// clicar no cabeçalho ordena por aquela coluna; clicar de novo inverte (sem dir, vale o melhor primeiro)
+let nivel = NIVEIS[q.get('nivel')] ? q.get('nivel') : 'Inferno';   // uma fase por vez: as fases não se misturam
+// sem dir, vale o melhor primeiro de cada coluna; clicar de novo na coluna ativa inverte
 const PADRAO = { pontos: 'desc', tempo: 'asc', abates: 'desc', mortes: 'asc', data: 'desc' };
 let ordem = PADRAO[q.get('ordem')] ? q.get('ordem') : 'pontos';
 let dir = ['asc', 'desc'].includes(q.get('dir')) ? q.get('dir') : PADRAO[ordem];
@@ -51,22 +67,49 @@ let pagina = Math.max(1, parseInt(q.get('pagina'), 10) || 1);
 const tempo = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const dois = (n) => String(n).padStart(2, '0');
 const data = (ms) => { const d = new Date(ms); return `${dois(d.getFullYear() % 100)}-${dois(d.getMonth() + 1)}-${dois(d.getDate())}`; };   // aa-mm-dd
+const ROTULOS = en ? { abates: 'Kills', mortes: 'Deaths', dano: 'Damage taken', idas_hub: 'Hub trips', data: 'Date', pais: 'Country' }
+  : { abates: 'Abates', mortes: 'Mortes', dano: 'Dano sofrido', idas_hub: 'Idas ao hub', data: 'Data', pais: 'País' };
+
+function celula(valor) {
+  const td = document.createElement('td');
+  td.textContent = valor;   // textContent: o nome vem de jogadores
+  return td;
+}
+// cada corrida são duas linhas: a resumida (clicável) e a de detalhes, escondida até abrir
 function linha(r) {
   const tr = document.createElement('tr');
-  for (const v of [r.posicao, r.nome, NIVEIS[r.nivel] || r.nivel, r.pontos, tempo(r.tempo), r.abates, r.mortes, data(r.criado)]) {
-    const td = document.createElement('td');
-    td.textContent = v;   // textContent: o nome vem de jogadores
-    if (v === r.nome) td.dataset.fase = NIVEIS[r.nivel] || r.nivel;   // no celular a fase aparece sob o nome
-    tr.appendChild(td);
+  tr.className = 'resumo';
+  tr.tabIndex = 0;
+  tr.setAttribute('aria-expanded', 'false');
+  for (const v of [r.posicao, r.nome, r.pontos, tempo(r.tempo)]) tr.appendChild(celula(v));
+  for (const v of [r.abates, r.mortes, data(r.criado)]) { const c = celula(v); c.className = 'extra'; tr.appendChild(c); }
+  const det = document.createElement('tr');
+  det.className = 'detalhe';
+  det.hidden = true;
+  const td = document.createElement('td');
+  td.colSpan = 7;
+  const dl = document.createElement('dl');
+  for (const [k, v] of [['abates', r.abates], ['mortes', r.mortes], ['dano', r.dano], ['idas_hub', r.idas_hub], ['data', data(r.criado)], ['pais', r.pais]]) {
+    if (v === '' || v == null) continue;
+    const div = document.createElement('div');
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = ROTULOS[k]; dd.textContent = v;
+    div.append(dt, dd); dl.appendChild(div);
   }
-  return tr;
+  td.appendChild(dl); det.appendChild(td);
+  const alterna = () => { det.hidden = !det.hidden; tr.setAttribute('aria-expanded', String(!det.hidden)); tr.classList.toggle('aberta', !det.hidden); };
+  tr.onclick = alterna;
+  tr.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alterna(); } };
+  return [tr, det];
 }
 
 async function carrega() {
-  const nivel = $('nivel').value;
-  const p = new URLSearchParams({ todas: 1, ordem, dir, pagina });
-  if (nivel) p.set('nivel', nivel);
-  history.replaceState(null, '', '?' + new URLSearchParams({ ...(nivel && { nivel }), ordem, dir, pagina }));
+  const p = new URLSearchParams({ todas: 1, nivel, ordem, dir, pagina });
+  history.replaceState(null, '', '?' + new URLSearchParams({ nivel, ordem, dir, pagina }));
+  document.body.dataset.fase = nivel;   // o tema da página muda com a fase
+  for (const b of document.querySelectorAll('.fases button')) b.setAttribute('aria-selected', String(b.dataset.nivel === nivel));
+  $('ordem').value = ordem;
+  $('dir').textContent = dir === 'asc' ? '▲' : '▼';
   for (const th of document.querySelectorAll('th.ordena')) {
     th.querySelector('.seta').textContent = th.dataset.col === ordem ? (dir === 'asc' ? ' ▲' : ' ▼') : '';
     th.setAttribute('aria-sort', th.dataset.col === ordem ? (dir === 'asc' ? 'ascending' : 'descending') : 'none');
@@ -78,7 +121,7 @@ async function carrega() {
     const j = await r.json();
     const paginas = Math.max(1, Math.ceil(j.total / j.por_pagina));
     if (pagina > paginas) { pagina = paginas; return carrega(); }
-    $('linhas').replaceChildren(...j.linhas.map(linha));
+    $('linhas').replaceChildren(...j.linhas.flatMap(linha));
     $('aviso').textContent = j.total ? '' : (en ? 'No runs yet.' : 'Nenhuma corrida ainda.');
     $('pos').textContent = en ? `Page ${pagina} of ${paginas} · ${j.total} runs` : `Página ${pagina} de ${paginas} · ${j.total} corridas`;
     $('ant').disabled = pagina <= 1;
@@ -87,11 +130,13 @@ async function carrega() {
     $('aviso').textContent = en ? 'Could not load the leaderboard.' : 'Não foi possível carregar o placar.';
   }
 }
-$('nivel').onchange = () => { pagina = 1; carrega(); };
 function ordena(col) {
   dir = col === ordem ? (dir === 'asc' ? 'desc' : 'asc') : PADRAO[col];
   ordem = col; pagina = 1; carrega();
 }
+for (const b of document.querySelectorAll('.fases button')) b.onclick = () => { nivel = b.dataset.nivel; pagina = 1; carrega(); };
+$('ordem').onchange = () => { ordem = $('ordem').value; dir = PADRAO[ordem]; pagina = 1; carrega(); };
+$('dir').onclick = () => { dir = dir === 'asc' ? 'desc' : 'asc'; pagina = 1; carrega(); };
 for (const th of document.querySelectorAll('th.ordena')) {
   th.onclick = () => ordena(th.dataset.col);
   th.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ordena(th.dataset.col); } };
