@@ -16330,6 +16330,12 @@
           "persistentUuid": "ec2c86cf-cf0d-5a50-92b0-9124b3cf9c96",
           "type": "number",
           "value": 0
+        },
+        {
+          "name": "ricochetes",
+          "persistentUuid": "84b198a3-631b-5ef8-a984-95f2bcb2a22d",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [],
@@ -73090,13 +73096,13 @@
           "name": "vida",
           "persistentUuid": "680ef233-4ae2-5909-b8dd-453ce261115f",
           "type": "number",
-          "value": 1250
+          "value": 1662
         },
         {
           "name": "max_vida",
           "persistentUuid": "a54a1cf6-b0f1-580a-a3e0-56d9fe5b6e20",
           "type": "number",
-          "value": 1250
+          "value": 1662
         },
         {
           "name": "vida_chefe_mult",
@@ -75604,7 +75610,7 @@
           "name": "investida_tiro_vel",
           "persistentUuid": "31dca7d3-f6ce-4457-9d0c-558add2f0819",
           "type": "number",
-          "value": 380
+          "value": 620
         },
         {
           "name": "investida_tiro_dano",
@@ -76319,6 +76325,12 @@
           "persistentUuid": "e8fd4b07-cc28-5489-8282-6d5f61603ada",
           "type": "number",
           "value": 0.2
+        },
+        {
+          "name": "investida_tiro_ricochetes",
+          "persistentUuid": "21185ee8-2371-5557-b228-18c416c82466",
+          "type": "number",
+          "value": 4
         }
       ],
       "effects": [
@@ -132258,6 +132270,17 @@
                   "conditions": [
                     {
                       "type": {
+                        "value": "NumberObjectVariable"
+                      },
+                      "parameters": [
+                        "projetil_inimigo",
+                        "ricochetes",
+                        "<=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
                         "value": "CollisionNP"
                       },
                       "parameters": [
@@ -170236,6 +170259,17 @@
                                 "=",
                                 "deus.investida_tiro_ttl"
                               ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetNumberObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "ricochetes",
+                                "=",
+                                "deus.investida_tiro_ricochetes"
+                              ]
                             }
                           ]
                         },
@@ -170361,6 +170395,17 @@
                                 "ttl",
                                 "=",
                                 "deus.investida_tiro_ttl"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetNumberObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "ricochetes",
+                                "=",
+                                "deus.investida_tiro_ricochetes"
                               ]
                             }
                           ]
@@ -182389,6 +182434,40 @@
             }
           ],
           "parameters": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "// t320: tiros de luz do Deus com ricochetes > 0 quicam no Terreno (bordas da tela) em vez de sumir",
+            "const ps = runtimeScene.getObjects(\"projetil_inimigo\");",
+            "const terr = runtimeScene.getObjects(\"Terreno\");",
+            "const bate = (p) => terr.some((t) => gdjs.RuntimeObject.collisionTest(p, t, false));",
+            "for (const p of ps) {",
+            "  const v = p.getVariables();",
+            "  const n = v.get(\"ricochetes\").getAsNumber();",
+            "  if (n <= 0) continue;",
+            "  if (p.__px === undefined) { p.__px = p.getX(); p.__py = p.getY(); }",
+            "  if (bate(p)) {",
+            "    const cx = p.getX(), cy = p.getY();",
+            "    p.setPosition(p.__px, cy);",
+            "    const ry = bate(p);",
+            "    p.setPosition(cx, p.__py);",
+            "    const rx = bate(p);",
+            "    const ambos = !rx && !ry;",
+            "    p.setPosition(p.__px, p.__py);",
+            "    const f = p.getAverageForce();",
+            "    const fx = f.getX() * (rx || ambos ? -1 : 1), fy = f.getY() * (ry || ambos ? -1 : 1);",
+            "    p.clearForces();",
+            "    p.addForce(fx, fy, 1);",
+            "    p.setAngle(Math.atan2(fy, fx) * 180 / Math.PI);",
+            "    v.get(\"ricochetes\").setNumber(n - 1);",
+            "  }",
+            "  p.__px = p.getX(); p.__py = p.getY();",
+            "}"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
         }
       ]
     },
