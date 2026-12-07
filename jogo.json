@@ -55997,6 +55997,18 @@
           "persistentUuid": "5c2d8d57-8623-486e-ada7-be417c2775b6",
           "type": "number",
           "value": 0
+        },
+        {
+          "name": "luz_escala",
+          "persistentUuid": "01a1aade-2f77-595e-84d1-27b82812b24b",
+          "type": "number",
+          "value": 0.14
+        },
+        {
+          "name": "luz_op",
+          "persistentUuid": "e52d1759-8d1b-577e-ab2d-8f0cbb1bf0f5",
+          "type": "number",
+          "value": 150
         }
       ],
       "effects": [
@@ -161505,6 +161517,28 @@
                         "serafim.CenterX()",
                         "serafim.CenterY()",
                         ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ScalableCapability::ScalableBehavior::SetValue"
+                      },
+                      "parameters": [
+                        "projetil_inimigo",
+                        "Scale",
+                        "=",
+                        "serafim.luz_escala"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "OpacityCapability::OpacityBehavior::SetValue"
+                      },
+                      "parameters": [
+                        "projetil_inimigo",
+                        "Opacity",
+                        "=",
+                        "serafim.luz_op"
                       ]
                     },
                     {
