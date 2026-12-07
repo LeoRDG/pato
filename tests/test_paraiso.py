@@ -81,7 +81,9 @@ class Paraiso(unittest.TestCase):
         p = b['PlatformerObject']
         pulo = p['jumpSpeed'] * p['jumpSustainTime'] + p['jumpSpeed'] ** 2 / (2 * p['gravity'])
         subida = int(pulo * (1 + b['AdvancedJump']['AirJumpCountMaximum']) * 0.9 // T)
-        dx_max = 7
+        dash = b['HorizontalDash']
+        dash_px = dash['DashInitialSpeed'] ** 2 / (2 * dash['DashDecceleration']) + dash['DashInitialSpeed'] * dash['DashSustainDurationMax']
+        dx_max = 7 + int(dash_px // T)                         # 7 blocos de pulo com pulo no ar, mais o dash
         lw, lh = math.ceil(self.pato['width'] / T), math.ceil(self.pato['height'] / T)
         S, P = self.solido, set(self.nuvem)
         for c in self.correntes:
@@ -136,6 +138,24 @@ class Paraiso(unittest.TestCase):
                     fila.append(n)
         self.assertTrue([v for v in vistos if na_saida(*v)],
                         'não chega na saída; mais à direita: %s' % (max(vistos),))
+
+    def test_ilhas_afastadas_exigem_dash(self):
+        """Os vãos entre ilhas (colunas sem bloco) têm mais de 7 blocos, o que o pulo com pulo no ar alcança: só com o dash
+        (tools/t318_ilhas_do_paraiso_afastadas.py). A ilha da luta fica onde estava."""
+        colunas = sorted({c for c, _ in set(self.solido) | set(self.nuvem)})
+        ilhas = []
+        for c in colunas:
+            if ilhas and c - ilhas[-1][1] <= 1:
+                ilhas[-1][1] = c
+            else:
+                ilhas.append([c, c])
+        self.assertEqual(len(ilhas), 14)
+        for a, b in zip(ilhas, ilhas[1:]):
+            self.assertGreater(b[0] - a[1] - 1, 7, (a, b))
+        dash = {x['name']: x for x in self.obj['pato']['behaviors']}['HorizontalDash']
+        dash_px = dash['DashInitialSpeed'] ** 2 / (2 * dash['DashDecceleration']) + dash['DashInitialSpeed'] * dash['DashSustainDurationMax']
+        for a, b in zip(ilhas, ilhas[1:]):
+            self.assertLessEqual((b[0] - a[1] - 1) * T, 7 * T + dash_px, (a, b))
 
     def test_correntes_so_seguram_acesas(self):
         """Sem as correntes não dá para atravessar o abismo do Sol nem subir ao Empíreo."""
