@@ -93637,12 +93637,6 @@
       ]
     },
     {
-      "name": "abate_voltam",
-      "persistentUuid": "e8dcbb74-d6ac-5e88-ae8f-f3f9eb830d80",
-      "type": "string",
-      "value": "demonio_chefe;cutulu;roda_anjo;deus"
-    },
-    {
       "name": "fps_contador",
       "persistentUuid": "eb7ac24f-a2a4-5675-a8f1-079ca557efcb",
       "type": "structure",
@@ -133822,7 +133816,7 @@
                     "try {",
                     "  // Abate uma vez (t266): no começo da cena cada inimigo posto na fase ganha um id fixo (o mesmo toda vez que a cena recomeça).",
                     "  // Se a fase continua uma corrida (voltou do hub ou morreu), o que já foi abatido nela não nasce de novo,",
-                    "  // menos os nomes de abate_voltam (separados por ;). A corrida da fase pode estar em corrida ou ainda pausada em",
+                    "  // (chefes também: só voltam quando a fase termina de fato). A corrida da fase pode estar em corrida ou ainda pausada em",
                     "  // corridas[fase], conforme a folha Jogador já rodou ou não neste quadro.",
                     "  const V = runtimeScene.getGame().getVariables();",
                     "  const cena = runtimeScene.getName();",
@@ -133831,12 +133825,11 @@
                     "  const run = ativa(C) && C.getChild(\"nivel\").getAsString() === cena ? C",
                     "    : T.hasChild(cena) && ativa(T.getChild(cena)) ? T.getChild(cena) : null;",
                     "  const A = run && run.hasChild(\"abatidos\") ? run.getChild(\"abatidos\") : null;",
-                    "  const voltam = V.get(\"abate_voltam\").getAsString().split(\";\").map((n) => n.trim()).filter(Boolean);",
                     "  const some = [];",
                     "  for (const o of objects) {",
                     "    const id = o.getName() + \"@\" + (o.persistentUuid || Math.round(o.getX()) + \",\" + Math.round(o.getY()));",
                     "    o.getVariables().get(\"abate_id\").setString(id);",
-                    "    if (A && A.hasChild(id) && !voltam.includes(o.getName())) some.push(o);",
+                    "    if (A && A.hasChild(id)) some.push(o);",
                     "  }",
                     "  for (const o of some) o.deleteFromScene(runtimeScene);",
                     "} catch (e) { /* placar falhou: o jogo continua */ }"

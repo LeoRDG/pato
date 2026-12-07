@@ -38,11 +38,10 @@ class AbateContaUmaVez(unittest.TestCase):
         self.assertIn('clearChildren', ''.join(e['events'][0]['inlineCode']))
         self.assertEqual(e['events'][0]['inlineCode'][0], 'try {')
 
-    def test_lista_de_quem_volta(self):
-        v = next(v for v in self.d['variables'] if v['name'] == 'abate_voltam')
-        self.assertEqual(v['type'], 'string')
-        for chefe in ('demonio_chefe', 'cutulu', 'deus'):
-            self.assertIn(chefe, v['value'].split(';'))
+    def test_ninguem_volta_antes_do_fim_da_fase(self):
+        """t320: a lista abate_voltam saiu; chefes também não nascem de novo enquanto a corrida continua."""
+        self.assertFalse(any(v['name'] == 'abate_voltam' for v in self.d['variables']))
+        self.assertNotIn('abate_voltam', json.dumps(self.d))
 
     def test_logica_do_js(self):
         """roda os scripts com objetos falsos: o que já foi abatido não volta e não pontua de novo."""
@@ -62,7 +61,6 @@ class Var { constructor(){ this.v = null; this.c = {}; }
   static de(o){ const x = new Var(); x.v = o.v; for (const k in o.c) x.c[k] = Var.de(o.c[k]); return x; } }
 class Vars { constructor(){ this.m = {}; } has(k){ return k in this.m; } get(k){ return this.m[k] || (this.m[k] = new Var()); } }
 const G = new Vars();
-G.get("abate_voltam").setString("cutulu; deus");
 let vivos;
 const runtimeScene = { getGame: () => ({ getVariables: () => G }), getName: () => "Inferno" };
 const novo = (nome, x, y, uuid) => { const vs = new Vars(); const o = { getName: () => nome, getX: () => x, getY: () => y,
@@ -85,9 +83,9 @@ const r1 = pontos([a[0], a[2], a[3]]);
 G.get("corridas").getChild("Inferno").c = Var.de(C.toJS()).c;
 C.getChild("ativa").setBoolean(false); C.getChild("nivel").setString("Hub");
 let b = cena(); comeco(b);
-const r2 = nomes();                                   // voador@100 e sapo somem; cutulu volta
+const r2 = nomes();                                   // voador@100, sapo e cutulu somem
 conta([b[3]]);
-const r3 = pontos([b[3]]);                            // o chefe que voltou não pontua de novo
+const r3 = pontos([b[3]]);                            // já abatido: não pontua
 // morreu na fase: a corrida da fase já está em corrida
 C.c = Var.de(G.get("corridas").getChild("Inferno").toJS()).c;
 let c = cena(); comeco(c);
@@ -102,7 +100,7 @@ console.log(JSON.stringify([r0, r1, r2, r3, r4, r5, nomes()]));
 '''
         out = subprocess.run(['node', '-e', prog], capture_output=True, text=True, check=True).stdout
         todos = 'voador100.4 voador300 sapo0 cutulu9'
-        self.assertEqual(json.loads(out), [todos, 3, 'voador300 cutulu9', 0, 'voador300 cutulu9', todos, todos])
+        self.assertEqual(json.loads(out), [todos, 3, 'voador300', 0, 'voador300', todos, todos])
 
 if __name__ == '__main__':
     unittest.main()
