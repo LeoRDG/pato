@@ -29,7 +29,11 @@ nav a:hover, .voltar:hover { color: var(--ouro); }
 ul { list-style: none; padding: 0; margin: 0; }
 li { padding: .55rem 1rem; margin-bottom: .4rem; background: rgba(255,255,255,.05); border-radius: 4px; word-break: break-word; }
 .por { color: var(--rotulo); font-size: .8em; text-transform: uppercase; margin-left: .4em; }
-/* placar: tabela de todas as corridas */
+/* placar: tabela de todas as corridas. A fonte decorativa cansa a vista em tabela: dados e cabeçalhos em fonte comum, de leitura fácil */
+.tabela table { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.tabela th { font-weight: 700; font-size: .85rem; letter-spacing: .04em; }
+.tabela td { font-size: 1.05rem; color: #fff; padding-top: .6rem; padding-bottom: .6rem; }
+.tabela tbody tr:nth-child(even) td { background: rgba(255,255,255,.09); }
 body.placar main { max-width: 60rem; }
 .filtros { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
 .filtros label { display: flex; flex-direction: column; gap: .3rem; color: var(--rotulo); text-transform: uppercase; font-size: .8rem; }
@@ -52,15 +56,16 @@ th.ordena:hover, th.ordena:focus-visible { color: var(--creme); outline: none; }
   body.placar h1 { font-size: 1.9rem; letter-spacing: .02em; }
   .filtros label, .filtros select { width: 100%; }
   table { table-layout: fixed; }
-  th, td { padding: .4rem .2rem; font-size: .75rem; letter-spacing: .01em; overflow: hidden; text-overflow: ellipsis; }
-  th { font-size: .52rem; letter-spacing: 0; text-overflow: clip; }
+  .tabela th, .tabela td { padding: .55rem .25rem; overflow: hidden; text-overflow: ellipsis; }
+  .tabela th { font-size: .62rem; letter-spacing: 0; text-overflow: clip; }
+  .tabela td { font-size: .92rem; }
   th:nth-child(3), td:nth-child(3) { display: none; }
-  th:nth-child(1) { width: 5%; } th:nth-child(2) { width: 20%; } th:nth-child(4) { width: 15%; } th:nth-child(5) { width: 12%; }
-  th:nth-child(6) { width: 10%; } th:nth-child(7) { width: 14%; } th:nth-child(8) { width: 24%; }
-  td:nth-child(8) { font-size: .64rem; letter-spacing: 0; text-overflow: clip; }
+  th:nth-child(1) { width: 6%; } th:nth-child(2) { width: 22%; } th:nth-child(4) { width: 13%; } th:nth-child(5) { width: 12%; }
+  th:nth-child(6) { width: 10%; } th:nth-child(7) { width: 12%; } th:nth-child(8) { width: 25%; }
+  .tabela td:nth-child(8) { font-size: .76rem; text-overflow: clip; }
   td:nth-child(2) { white-space: nowrap; }
-  td:nth-child(2)::after { content: attr(data-fase); display: block; color: var(--rotulo); font-size: .62rem; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; }
-  th.ordena { padding: .6rem .2rem; }
+  td:nth-child(2)::after { content: attr(data-fase); display: block; color: #bbb; font-size: .7rem; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; }
+  th.ordena { padding: .7rem .25rem; }
   .paginas { flex-wrap: wrap; justify-content: center; }
   .paginas span { order: -1; width: 100%; text-align: center; }
   .paginas button { flex: 1; padding: .6rem .5rem; }
