@@ -16330,6 +16330,12 @@
           "persistentUuid": "ec2c86cf-cf0d-5a50-92b0-9124b3cf9c96",
           "type": "number",
           "value": 0
+        },
+        {
+          "name": "ricochetes",
+          "persistentUuid": "84b198a3-631b-5ef8-a984-95f2bcb2a22d",
+          "type": "number",
+          "value": 0
         }
       ],
       "effects": [],
@@ -61506,6 +61512,18 @@
           "persistentUuid": "c471a3c1-c5d8-467a-8f3e-72ca21adc184",
           "type": "number",
           "value": 0
+        },
+        {
+          "name": "rajada_quadro_a",
+          "persistentUuid": "9764177a-9be3-50d8-845a-6a45de897dd7",
+          "type": "number",
+          "value": 8
+        },
+        {
+          "name": "rajada_quadro_tempo",
+          "persistentUuid": "f74f9f88-ea7a-5c3e-8592-8ff2e1bd4758",
+          "type": "number",
+          "value": 0.08
         }
       ],
       "effects": [
@@ -73078,13 +73096,13 @@
           "name": "vida",
           "persistentUuid": "680ef233-4ae2-5909-b8dd-453ce261115f",
           "type": "number",
-          "value": 1250
+          "value": 1662
         },
         {
           "name": "max_vida",
           "persistentUuid": "a54a1cf6-b0f1-580a-a3e0-56d9fe5b6e20",
           "type": "number",
-          "value": 1250
+          "value": 1662
         },
         {
           "name": "vida_chefe_mult",
@@ -74788,7 +74806,7 @@
           "name": "investida_trilha_cor",
           "persistentUuid": "54f7806a-f948-5501-b1ad-6eeb2da99292",
           "type": "string",
-          "value": "255;90;90"
+          "value": "255;210;90"
         },
         {
           "name": "investida_trilha_op",
@@ -75592,7 +75610,7 @@
           "name": "investida_tiro_vel",
           "persistentUuid": "31dca7d3-f6ce-4457-9d0c-558add2f0819",
           "type": "number",
-          "value": 380
+          "value": 620
         },
         {
           "name": "investida_tiro_dano",
@@ -76307,6 +76325,12 @@
           "persistentUuid": "e8fd4b07-cc28-5489-8282-6d5f61603ada",
           "type": "number",
           "value": 0.2
+        },
+        {
+          "name": "investida_tiro_ricochetes",
+          "persistentUuid": "21185ee8-2371-5557-b228-18c416c82466",
+          "type": "number",
+          "value": 4
         }
       ],
       "effects": [
@@ -93625,12 +93649,6 @@
       ]
     },
     {
-      "name": "abate_voltam",
-      "persistentUuid": "e8dcbb74-d6ac-5e88-ae8f-f3f9eb830d80",
-      "type": "string",
-      "value": "demonio_chefe;cutulu;roda_anjo;deus"
-    },
-    {
       "name": "fps_contador",
       "persistentUuid": "eb7ac24f-a2a4-5675-a8f1-079ca557efcb",
       "type": "structure",
@@ -109702,6 +109720,15 @@
                     "PlatformerObject",
                     "=",
                     "0"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "AdvancedJump::AdvancedJump::ResetAirJumpCounter"
+                  },
+                  "parameters": [
+                    "pato",
+                    "AdvancedJump"
                   ]
                 }
               ]
@@ -132252,6 +132279,17 @@
                   "conditions": [
                     {
                       "type": {
+                        "value": "NumberObjectVariable"
+                      },
+                      "parameters": [
+                        "projetil_inimigo",
+                        "ricochetes",
+                        "<=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
                         "value": "CollisionNP"
                       },
                       "parameters": [
@@ -133810,7 +133848,7 @@
                     "try {",
                     "  // Abate uma vez (t266): no começo da cena cada inimigo posto na fase ganha um id fixo (o mesmo toda vez que a cena recomeça).",
                     "  // Se a fase continua uma corrida (voltou do hub ou morreu), o que já foi abatido nela não nasce de novo,",
-                    "  // menos os nomes de abate_voltam (separados por ;). A corrida da fase pode estar em corrida ou ainda pausada em",
+                    "  // (chefes também: só voltam quando a fase termina de fato). A corrida da fase pode estar em corrida ou ainda pausada em",
                     "  // corridas[fase], conforme a folha Jogador já rodou ou não neste quadro.",
                     "  const V = runtimeScene.getGame().getVariables();",
                     "  const cena = runtimeScene.getName();",
@@ -133819,12 +133857,11 @@
                     "  const run = ativa(C) && C.getChild(\"nivel\").getAsString() === cena ? C",
                     "    : T.hasChild(cena) && ativa(T.getChild(cena)) ? T.getChild(cena) : null;",
                     "  const A = run && run.hasChild(\"abatidos\") ? run.getChild(\"abatidos\") : null;",
-                    "  const voltam = V.get(\"abate_voltam\").getAsString().split(\";\").map((n) => n.trim()).filter(Boolean);",
                     "  const some = [];",
                     "  for (const o of objects) {",
                     "    const id = o.getName() + \"@\" + (o.persistentUuid || Math.round(o.getX()) + \",\" + Math.round(o.getY()));",
                     "    o.getVariables().get(\"abate_id\").setString(id);",
-                    "    if (A && A.hasChild(id) && !voltam.includes(o.getName())) some.push(o);",
+                    "    if (A && A.hasChild(id)) some.push(o);",
                     "  }",
                     "  for (const o of some) o.deleteFromScene(runtimeScene);",
                     "} catch (e) { /* placar falhou: o jogo continua */ }"
@@ -150667,7 +150704,7 @@
                           "parameters": [
                             "demonio_chefe",
                             "=",
-                            "demonio_chefe.rajada_quadro"
+                            "demonio_chefe.rajada_quadro_a + mod(floor(demonio_chefe.ObjectTimerElapsedTime(\"rajada\") / demonio_chefe.rajada_quadro_tempo), 2) * (demonio_chefe.rajada_quadro - demonio_chefe.rajada_quadro_a)"
                           ]
                         }
                       ]
@@ -170231,6 +170268,17 @@
                                 "=",
                                 "deus.investida_tiro_ttl"
                               ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetNumberObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "ricochetes",
+                                "=",
+                                "deus.investida_tiro_ricochetes"
+                              ]
                             }
                           ]
                         },
@@ -170356,6 +170404,17 @@
                                 "ttl",
                                 "=",
                                 "deus.investida_tiro_ttl"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetNumberObjectVariable"
+                              },
+                              "parameters": [
+                                "projetil_inimigo",
+                                "ricochetes",
+                                "=",
+                                "deus.investida_tiro_ricochetes"
                               ]
                             }
                           ]
@@ -182384,6 +182443,40 @@
             }
           ],
           "parameters": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "// t320: tiros de luz do Deus com ricochetes > 0 quicam no Terreno (bordas da tela) em vez de sumir",
+            "const ps = runtimeScene.getObjects(\"projetil_inimigo\");",
+            "const terr = runtimeScene.getObjects(\"Terreno\");",
+            "const bate = (p) => terr.some((t) => gdjs.RuntimeObject.collisionTest(p, t, false));",
+            "for (const p of ps) {",
+            "  const v = p.getVariables();",
+            "  const n = v.get(\"ricochetes\").getAsNumber();",
+            "  if (n <= 0) continue;",
+            "  if (p.__px === undefined) { p.__px = p.getX(); p.__py = p.getY(); }",
+            "  if (bate(p)) {",
+            "    const cx = p.getX(), cy = p.getY();",
+            "    p.setPosition(p.__px, cy);",
+            "    const ry = bate(p);",
+            "    p.setPosition(cx, p.__py);",
+            "    const rx = bate(p);",
+            "    const ambos = !rx && !ry;",
+            "    p.setPosition(p.__px, p.__py);",
+            "    const f = p.getAverageForce();",
+            "    const fx = f.getX() * (rx || ambos ? -1 : 1), fy = f.getY() * (ry || ambos ? -1 : 1);",
+            "    p.clearForces();",
+            "    p.addForce(fx, fy, 1);",
+            "    p.setAngle(Math.atan2(fy, fx) * 180 / Math.PI);",
+            "    v.get(\"ricochetes\").setNumber(n - 1);",
+            "  }",
+            "  p.__px = p.getX(); p.__py = p.getY();",
+            "}"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
         }
       ]
     },
