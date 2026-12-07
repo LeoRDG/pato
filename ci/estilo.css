@@ -22,6 +22,7 @@ a { color: var(--ouro); }
   box-shadow: 0 0 0 2px rgba(232,186,84,.35), 0 18px 40px rgba(0,0,0,.6); transition: transform .15s;
 }
 .botao:hover, .botao:focus-visible { transform: scale(1.06); background: var(--creme); outline: none; }
+.endereco { margin: 1.2rem 0 0; font-size: clamp(1.5rem, 6vw, 2.4rem); color: var(--creme); user-select: all; }
 video.trailer { display: block; width: 100%; max-width: 46rem; aspect-ratio: 16 / 9; margin: 2rem auto 0; background: #000; border: 2px solid var(--ouro); border-radius: 6px; }
 nav { margin-top: 2.2rem; text-transform: uppercase; }
 nav a, .voltar { text-decoration: none; color: var(--rotulo); text-transform: uppercase; }
