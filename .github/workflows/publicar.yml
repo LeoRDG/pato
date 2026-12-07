@@ -39,6 +39,8 @@ jobs:
         run: cp ci/_headers _site/_headers
       - name: Apresentação em /slides
         run: cp -r ci/slides _site/slides
+      - name: Placar em /placar
+        run: cp -r ci/placar _site/placar
       - name: Créditos em /credits
         run: cp -r ci/credits _site/credits
       - name: Publicar

@@ -215,3 +215,29 @@ test('migração 0002 num banco antigo: apaga a coluna ip e mantém as corridas'
   assert.equal(r.oculto, 0);
   assert.equal(r.pais, '');
 });
+
+test('?todas=1 lista todas as corridas, 50 por página, sem as ocultas', async () => {
+  const e = env();
+  for (let i = 0; i < 53; i++) {
+    await e.DB.prepare('INSERT INTO corridas (token_id, nivel, nome, tempo, pontos, abates, pts_abates, dano, mortes, idas_hub, upgrades, criado, oculto) VALUES (?, ?, ?, 300, ?, 1, 1, 0, 0, 0, ?, ?, ?)')
+      .bind(`t${i}`, i % 2 ? 'Inferno' : 'Paraiso', `n${i}`, 1000 + i, '{}', 1000 + i, i === 0 ? 1 : 0).run();
+  }
+  const pega = async (q) => (await trata(new Request(`${BASE}?todas=1&${q}`), e)).json();
+  const p1 = await pega('pagina=1');
+  assert.equal(p1.por_pagina, 50);
+  assert.equal(p1.total, 52);                 // a oculta não conta
+  assert.equal(p1.linhas.length, 50);
+  assert.equal(p1.linhas[0].pontos, 1052);    // por pontos, do maior para o menor
+  assert.equal(p1.linhas[0].posicao, 1);
+  const p2 = await pega('pagina=2');
+  assert.equal(p2.linhas.length, 2);
+  assert.equal(p2.linhas[0].posicao, 51);
+  assert.equal((await pega('nivel=Inferno&pagina=1')).total, 26);
+  assert.equal((await pega('ordem=recentes&pagina=1')).linhas[0].criado, 1052);
+  assert.equal((await pega('ordem=pontos&dir=asc&pagina=1')).linhas[0].pontos, 1001);   // a de 1000 é a oculta
+  assert.equal((await pega('ordem=tempo&pagina=1')).linhas.length, 50);
+  assert.equal((await pega('ordem=abates; DROP TABLE corridas&pagina=1')).linhas[0].pontos, 1052);   // coluna fora da lista: ordem padrão
+  assert.equal((await pega('ordem=data&dir=asc&pagina=1')).linhas[0].criado, 1001);
+  assert.equal((await pega('pagina=-3')).pagina, 1);
+  assert.equal((await trata(new Request(`${BASE}?todas=1&nivel=Limbo`), e)).status, 400);
+});

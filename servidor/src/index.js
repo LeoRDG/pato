@@ -3,11 +3,14 @@
 //   POST <base>           {corrida_fim, nome, upgrades, token}  -> {ok, pontos, posicao_tempo, posicao_pontos}
 //   GET  <base>/pais                                           -> {pais} (país de quem pede; nada é guardado: o jogo escolhe o idioma)
 //   GET  <base>?nivel=Inferno&tipo=tempo|pontos&n=20           -> {nivel, tipo, linhas: [...]} (melhor de cada nome)
+//   GET  <base>?todas=1&nivel=(opcional)&ordem=pontos|tempo|abates|mortes|data&dir=asc|desc&pagina=1 -> {pagina, por_pagina, total, linhas: [...]} (todas as corridas, uma por linha, POR_PAGINA por página)
 // Cada linha traz pais: o código ISO de 2 letras do país de onde a corrida foi enviada (request.cf.country), '' se não souber.
 // Corridas ocultas (moderação ou nome banido: admin.mjs) não aparecem no placar nem contam nas posições.
 // Nenhum IP é guardado: os limites por IP ficam nos contadores de rate limiting da Cloudflare (bindings LIMITE_*).
 // <base> é a rota do worker (ex.: https://seu-dominio/api/placar).
 import { REGRAS, confere, criaToken, confereToken } from './regras.js';
+
+const POR_PAGINA = 50;   // corridas por página em ?todas=1
 
 function json(dados, status, cors) {
   return new Response(JSON.stringify(dados), {
@@ -78,6 +81,27 @@ export async function trata(req, env, agora = Date.now()) {
   if (req.method === 'GET' && url.pathname.endsWith('/pais')) {
     return new Response(JSON.stringify({ pais: paisDe(req) }), {
       status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, no-store', ...cors },
+    });
+  }
+
+  if (req.method === 'GET' && url.searchParams.has('todas')) {
+    const nivel = url.searchParams.get('nivel') || '';
+    if (nivel && !REGRAS.niveis[nivel]) return json({ erro: 'fase desconhecida' }, 400, cors);
+    // ordem = coluna (lista fixa, nunca vai direto para o SQL); dir = asc|desc, e sem dir vale o melhor primeiro
+    const COLUNAS = { pontos: ['pontos', 'DESC'], tempo: ['tempo', 'ASC'], abates: ['abates', 'DESC'], mortes: ['mortes', 'ASC'], data: ['criado', 'DESC'], recentes: ['criado', 'DESC'] };
+    const [coluna, dirPadrao] = COLUNAS[url.searchParams.get('ordem')] || COLUNAS.pontos;
+    const dir = { asc: 'ASC', desc: 'DESC' }[url.searchParams.get('dir')] || dirPadrao;
+    const ordem = coluna === 'criado' ? `criado ${dir}` : `${coluna} ${dir}, criado ASC`;
+    const pagina = Math.max(1, Math.floor(Number(url.searchParams.get('pagina'))) || 1);
+    const onde = nivel ? 'oculto = 0 AND nivel = ?' : 'oculto = 0';
+    const filtro = nivel ? [nivel] : [];
+    const { total } = await env.DB.prepare(`SELECT COUNT(*) AS total FROM corridas WHERE ${onde}`).bind(...filtro).first();
+    const { results } = await env.DB.prepare(
+      `SELECT nivel, nome, pais, tempo, pontos, abates, dano, mortes, idas_hub, criado FROM corridas WHERE ${onde} ORDER BY ${ordem} LIMIT ? OFFSET ?`,
+    ).bind(...filtro, POR_PAGINA, (pagina - 1) * POR_PAGINA).all();
+    const linhas = results.map((r, i) => ({ ...r, posicao: (pagina - 1) * POR_PAGINA + i + 1 }));
+    return new Response(JSON.stringify({ pagina, por_pagina: POR_PAGINA, total, linhas }), {
+      status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=30', ...cors },
     });
   }
 

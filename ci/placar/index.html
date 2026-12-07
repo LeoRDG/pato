@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placar / Leaderboard — Pato Alighieri</title>
+<script>document.documentElement.lang = /^pt/i.test(navigator.language || '') ? 'pt-BR' : 'en';</script>
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body class="placar">
+<main>
+  <a class="voltar" href="/">&larr; <span class="pt">Voltar</span><span class="en">Back</span></a>
+  <h1><span class="pt">Placar</span><span class="en">Leaderboard</span></h1>
+  <div class="filtros">
+    <label><span class="pt">Fase</span><span class="en">Stage</span>
+      <select id="nivel">
+        <option value="">Todas</option>
+        <option value="Inferno">Inferno</option>
+        <option value="Purgatorio">Purgatório</option>
+        <option value="Paraiso">Paraíso</option>
+      </select></label>
+  </div>
+  <div class="tabela"><table>
+    <thead><tr><th>#</th><th><span class="pt">Nome</span><span class="en">Name</span></th><th><span class="pt">Fase</span><span class="en">Stage</span></th>
+      <th class="ordena" data-col="pontos" tabindex="0"><span class="pt">Pontos</span><span class="en">Score</span><span class="seta"></span></th><th class="ordena" data-col="tempo" tabindex="0"><span class="pt">Tempo</span><span class="en">Time</span><span class="seta"></span></th>
+      <th class="ordena" data-col="abates" tabindex="0"><span class="pt">Abates</span><span class="en">Kills</span><span class="seta"></span></th><th class="ordena" data-col="mortes" tabindex="0"><span class="pt">Mortes</span><span class="en">Deaths</span><span class="seta"></span></th><th class="ordena" data-col="data" tabindex="0"><span class="pt">Data</span><span class="en">Date</span><span class="seta"></span></th></tr></thead>
+    <tbody id="linhas"></tbody>
+  </table></div>
+  <p id="aviso" class="aviso"></p>
+  <div class="paginas">
+    <button id="ant" type="button">&larr; <span class="pt">Anterior</span><span class="en">Previous</span></button>
+    <span id="pos"></span>
+    <button id="prox" type="button"><span class="pt">Próxima</span><span class="en">Next</span> &rarr;</button>
+  </div>
+</main>
+<script>
+const API = 'https://placar.leorods.org/api/placar';
+const en = document.documentElement.lang === 'en';
+const NIVEIS = { Inferno: 'Inferno', Purgatorio: en ? 'Purgatory' : 'Purgatório', Paraiso: en ? 'Paradise' : 'Paraíso' };
+const $ = (id) => document.getElementById(id);
+// os rótulos dos filtros ficam no idioma do navegador (o resto da página usa .pt/.en)
+if (en) for (const [v, t] of [['', 'All'], ['Purgatorio', 'Purgatory'], ['Paraiso', 'Paradise']]) $('nivel').querySelector(`option[value="${v}"]`).textContent = t;
+const q = new URLSearchParams(location.search);
+$('nivel').value = NIVEIS[q.get('nivel')] ? q.get('nivel') : '';
+// clicar no cabeçalho ordena por aquela coluna; clicar de novo inverte (sem dir, vale o melhor primeiro)
+const PADRAO = { pontos: 'desc', tempo: 'asc', abates: 'desc', mortes: 'asc', data: 'desc' };
+let ordem = PADRAO[q.get('ordem')] ? q.get('ordem') : 'pontos';
+let dir = ['asc', 'desc'].includes(q.get('dir')) ? q.get('dir') : PADRAO[ordem];
+let pagina = Math.max(1, parseInt(q.get('pagina'), 10) || 1);
+
+const tempo = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const celular = matchMedia('(max-width: 640px)');
+const data = (ms) => new Date(ms).toLocaleDateString(en ? 'en' : 'pt-BR', celular.matches ? { day: 'numeric', month: 'numeric' } : undefined);
+function linha(r) {
+  const tr = document.createElement('tr');
+  for (const v of [r.posicao, r.nome, NIVEIS[r.nivel] || r.nivel, r.pontos, tempo(r.tempo), r.abates, r.mortes, data(r.criado)]) {
+    const td = document.createElement('td');
+    td.textContent = v;   // textContent: o nome vem de jogadores
+    if (v === r.nome) td.dataset.fase = NIVEIS[r.nivel] || r.nivel;   // no celular a fase aparece sob o nome
+    tr.appendChild(td);
+  }
+  return tr;
+}
+
+async function carrega() {
+  const nivel = $('nivel').value;
+  const p = new URLSearchParams({ todas: 1, ordem, dir, pagina });
+  if (nivel) p.set('nivel', nivel);
+  history.replaceState(null, '', '?' + new URLSearchParams({ ...(nivel && { nivel }), ordem, dir, pagina }));
+  for (const th of document.querySelectorAll('th.ordena')) {
+    th.querySelector('.seta').textContent = th.dataset.col === ordem ? (dir === 'asc' ? ' ▲' : ' ▼') : '';
+    th.setAttribute('aria-sort', th.dataset.col === ordem ? (dir === 'asc' ? 'ascending' : 'descending') : 'none');
+  }
+  $('aviso').textContent = en ? 'Loading…' : 'Carregando…';
+  try {
+    const r = await fetch(`${API}?${p}`);
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    const paginas = Math.max(1, Math.ceil(j.total / j.por_pagina));
+    if (pagina > paginas) { pagina = paginas; return carrega(); }
+    $('linhas').replaceChildren(...j.linhas.map(linha));
+    $('aviso').textContent = j.total ? '' : (en ? 'No runs yet.' : 'Nenhuma corrida ainda.');
+    $('pos').textContent = en ? `Page ${pagina} of ${paginas} · ${j.total} runs` : `Página ${pagina} de ${paginas} · ${j.total} corridas`;
+    $('ant').disabled = pagina <= 1;
+    $('prox').disabled = pagina >= paginas;
+  } catch {
+    $('aviso').textContent = en ? 'Could not load the leaderboard.' : 'Não foi possível carregar o placar.';
+  }
+}
+$('nivel').onchange = () => { pagina = 1; carrega(); };
+function ordena(col) {
+  dir = col === ordem ? (dir === 'asc' ? 'desc' : 'asc') : PADRAO[col];
+  ordem = col; pagina = 1; carrega();
+}
+for (const th of document.querySelectorAll('th.ordena')) {
+  th.onclick = () => ordena(th.dataset.col);
+  th.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ordena(th.dataset.col); } };
+}
+$('ant').onclick = () => { pagina--; carrega(); scrollTo(0, 0); };
+$('prox').onclick = () => { pagina++; carrega(); scrollTo(0, 0); };
+carrega();
+</script>
+</body>
+</html>

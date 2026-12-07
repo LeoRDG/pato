@@ -29,3 +29,38 @@ nav a:hover, .voltar:hover { color: var(--ouro); }
 ul { list-style: none; padding: 0; margin: 0; }
 li { padding: .55rem 1rem; margin-bottom: .4rem; background: rgba(255,255,255,.05); border-radius: 4px; word-break: break-word; }
 .por { color: var(--rotulo); font-size: .8em; text-transform: uppercase; margin-left: .4em; }
+/* placar: tabela de todas as corridas */
+body.placar main { max-width: 60rem; }
+.filtros { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+.filtros label { display: flex; flex-direction: column; gap: .3rem; color: var(--rotulo); text-transform: uppercase; font-size: .8rem; }
+select, .paginas button { font: inherit; letter-spacing: inherit; color: var(--texto); background: rgba(255,255,255,.08); border: 2px solid var(--ouro); border-radius: 4px; padding: .4rem .7rem; }
+.paginas button { cursor: pointer; text-transform: uppercase; }
+.paginas button:disabled { opacity: .35; cursor: default; }
+.tabela { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .45rem .6rem; text-align: left; white-space: nowrap; }
+th { color: var(--ouro); text-transform: uppercase; font-weight: normal; border-bottom: 2px solid var(--ouro); }
+td { background: rgba(255,255,255,.05); border-bottom: 2px solid rgba(0,0,0,.4); }
+td:nth-child(2) { white-space: normal; word-break: break-word; }
+.paginas { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.2rem; color: var(--rotulo); }
+.aviso { color: var(--rotulo); text-align: center; min-height: 1.5em; }
+th.ordena { cursor: pointer; user-select: none; }
+th.ordena:hover, th.ordena:focus-visible { color: var(--creme); outline: none; }
+/* placar no celular: cabe sem rolar de lado; a fase vai para baixo do nome (a coluna Fase some) e a data sem o ano */
+@media (max-width: 640px) {
+  body.placar { padding: 1rem .5rem 3rem; }
+  body.placar h1 { font-size: 1.9rem; letter-spacing: .02em; }
+  .filtros label, .filtros select { width: 100%; }
+  table { table-layout: fixed; }
+  th, td { padding: .4rem .2rem; font-size: .75rem; letter-spacing: .01em; overflow: hidden; text-overflow: ellipsis; }
+  th { font-size: .52rem; letter-spacing: 0; text-overflow: clip; }
+  th:nth-child(3), td:nth-child(3) { display: none; }
+  th:nth-child(1) { width: 6%; } th:nth-child(2) { width: 26%; } th:nth-child(4) { width: 16%; } th:nth-child(5) { width: 12%; }
+  th:nth-child(6) { width: 11%; } th:nth-child(7) { width: 16%; } th:nth-child(8) { width: 13%; }
+  td:nth-child(2) { white-space: nowrap; }
+  td:nth-child(2)::after { content: attr(data-fase); display: block; color: var(--rotulo); font-size: .62rem; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; }
+  th.ordena { padding: .6rem .2rem; }
+  .paginas { flex-wrap: wrap; justify-content: center; }
+  .paginas span { order: -1; width: 100%; text-align: center; }
+  .paginas button { flex: 1; padding: .6rem .5rem; }
+}
