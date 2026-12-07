@@ -12771,6 +12771,12 @@
           "persistentUuid": "19b090e1-965b-5239-aa5e-ae31a3761fdc",
           "type": "number",
           "value": 0.3
+        },
+        {
+          "name": "plataforma_tolerancia",
+          "persistentUuid": "37cd1382-c750-502f-92c0-47ae6eebfa2c",
+          "type": "number",
+          "value": 24
         }
       ],
       "effects": [],
@@ -187705,6 +187711,32 @@
             }
           ],
           "parameters": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "// t317: plataformas movidas por evento (jumpthru): se o pato ficou com os pés dentro da laje, apoia no topo",
+            "const p = runtimeScene.getObjects(\"pato\")[0];",
+            "if (!p || p.getVariables().get(\"morto\").getAsBoolean()) return;",
+            "const comp = p.getBehavior(\"PlatformerObject\");",
+            "if (!comp || comp.isOnFloor() || comp.isJumping()) return;",
+            "const tol = p.getVariables().get(\"plataforma_tolerancia\").getAsNumber();",
+            "const a = p.getAABB();",
+            "for (const nome of [\"plataforma_movel\", \"plataforma_radial\"]) {",
+            "  for (const q of runtimeScene.getObjects(nome)) {",
+            "    if (q.isHidden()) continue;",
+            "    const b = q.getAABB();",
+            "    if (a.max[0] > b.min[0] && a.min[0] < b.max[0] && a.max[1] > b.min[1] && a.max[1] < b.min[1] + tol) {",
+            "      p.setY(p.getY() - (a.max[1] - b.min[1]));",
+            "      return;",
+            "    }",
+            "  }",
+            "}"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false,
+          "actions": []
         }
       ]
     },
@@ -189520,6 +189552,32 @@
             }
           ],
           "parameters": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "// t317: plataformas movidas por evento (jumpthru): se o pato ficou com os pés dentro da laje, apoia no topo",
+            "const p = runtimeScene.getObjects(\"pato\")[0];",
+            "if (!p || p.getVariables().get(\"morto\").getAsBoolean()) return;",
+            "const comp = p.getBehavior(\"PlatformerObject\");",
+            "if (!comp || comp.isOnFloor() || comp.isJumping()) return;",
+            "const tol = p.getVariables().get(\"plataforma_tolerancia\").getAsNumber();",
+            "const a = p.getAABB();",
+            "for (const nome of [\"plataforma_movel\", \"plataforma_radial\"]) {",
+            "  for (const q of runtimeScene.getObjects(nome)) {",
+            "    if (q.isHidden()) continue;",
+            "    const b = q.getAABB();",
+            "    if (a.max[0] > b.min[0] && a.min[0] < b.max[0] && a.max[1] > b.min[1] && a.max[1] < b.min[1] + tol) {",
+            "      p.setY(p.getY() - (a.max[1] - b.min[1]));",
+            "      return;",
+            "    }",
+            "  }",
+            "}"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false,
+          "actions": []
         }
       ]
     },
