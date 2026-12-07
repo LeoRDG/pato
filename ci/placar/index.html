@@ -49,8 +49,8 @@ let dir = ['asc', 'desc'].includes(q.get('dir')) ? q.get('dir') : PADRAO[ordem];
 let pagina = Math.max(1, parseInt(q.get('pagina'), 10) || 1);
 
 const tempo = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-const celular = matchMedia('(max-width: 640px)');
-const data = (ms) => new Date(ms).toLocaleDateString(en ? 'en' : 'pt-BR', celular.matches ? { day: 'numeric', month: 'numeric' } : undefined);
+const dois = (n) => String(n).padStart(2, '0');
+const data = (ms) => { const d = new Date(ms); return `${dois(d.getFullYear() % 100)}-${dois(d.getMonth() + 1)}-${dois(d.getDate())}`; };   // aa-mm-dd
 function linha(r) {
   const tr = document.createElement('tr');
   for (const v of [r.posicao, r.nome, NIVEIS[r.nivel] || r.nivel, r.pontos, tempo(r.tempo), r.abates, r.mortes, data(r.criado)]) {
