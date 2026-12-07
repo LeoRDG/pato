@@ -1,12 +1,12 @@
 /* Tema das páginas do site (início e créditos): o mesmo da apresentação (ci/slides): fonte NameSmile, fundo escuro com brilho
    de inferno, títulos dourados em caixa alta. Idioma: o script no <head> de cada página põe lang="pt-BR" ou "en" conforme o navegador. */
 @font-face { font-family: 'NameSmile'; src: url('/NameSmile.otf') format('opentype'); }
-:root { --fundo: #0c0c0c; --texto: #f4ead2; --ouro: #e8ba54; --creme: #ffecaa; --rotulo: #aaaaaa; }
+:root { --brilho: #5a1606; --meio: #1a0703; --linha: 255, 255, 255; --dado: #fff; --fundo: #0c0c0c; --texto: #f4ead2; --ouro: #e8ba54; --creme: #ffecaa; --rotulo: #aaaaaa; }
 html[lang="en"] .pt, html:not([lang="en"]) .en { display: none; }
 * { box-sizing: border-box; }
 body {
   margin: 0; min-height: 100vh; color: var(--texto); font-family: 'NameSmile', sans-serif; letter-spacing: .04em;
-  background: radial-gradient(circle at 50% 80%, #5a1606 0%, #1a0703 55%, var(--fundo) 100%) fixed;
+  background: radial-gradient(circle at 50% 80%, var(--brilho) 0%, var(--meio) 55%, var(--fundo) 100%) fixed;
   display: flex; justify-content: center; padding: 2rem 1.25rem 4rem;
 }
 body.home { align-items: center; text-align: center; }
@@ -29,3 +29,64 @@ nav a:hover, .voltar:hover { color: var(--ouro); }
 ul { list-style: none; padding: 0; margin: 0; }
 li { padding: .55rem 1rem; margin-bottom: .4rem; background: rgba(255,255,255,.05); border-radius: 4px; word-break: break-word; }
 .por { color: var(--rotulo); font-size: .8em; text-transform: uppercase; margin-left: .4em; }
+/* placar: uma fase por vez, com o tema da fase. No computador a linha mostra tudo; no celular só #, nome, pontos e tempo, e o
+   resto abre ao clicar na linha. A fonte decorativa cansa a vista em tabela: dados e cabeçalhos em fonte comum. */
+body.placar[data-fase="Purgatorio"] { --brilho: #55655a; --meio: #1e251f; --fundo: #0c0f0c; --ouro: #a9c79a; --creme: #e3ecd9; }   /* cinza de pedra com musgo, como o fundo da fase (128,138,128) */
+/* céu do Paraíso sem estourar o brilho: lilás-azulado de tom médio (as nuvens e o azul-pálido do jogo, apagados), com o dourado claro da rosa */
+body.placar[data-fase="Paraiso"] { --brilho: #8e8bb4; --meio: #4c5686; --fundo: #2b3260; --ouro: #f0d98a; --creme: #fff3c8; --rotulo: #c3c6e0; }
+body.placar main { max-width: 60rem; }
+.fases { display: flex; gap: .5rem; margin: 0 0 1rem; }
+.fases button { flex: 1; font: inherit; letter-spacing: inherit; text-transform: uppercase; cursor: pointer; padding: .7rem .5rem; color: var(--texto);
+  background: rgba(var(--linha), .08); border: 2px solid transparent; border-bottom-color: var(--ouro); border-radius: 4px 4px 0 0; }
+.fases button[aria-selected="true"] { color: var(--sobre-ouro, #0c0c0c); background: var(--ouro); }
+.filtros { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+.filtros label { display: flex; flex-direction: column; gap: .3rem; color: var(--rotulo); text-transform: uppercase; font-size: .8rem; }
+.ordem-celular { display: none; }
+.ordem { display: flex; gap: .4rem; }
+select, .paginas button, #dir { font: inherit; letter-spacing: inherit; color: var(--texto); background: rgba(var(--linha), .1); border: 2px solid var(--ouro); border-radius: 4px; padding: .4rem .7rem; }
+#dir { cursor: pointer; }
+.paginas button { cursor: pointer; text-transform: uppercase; }
+.paginas button:disabled { opacity: .35; cursor: default; }
+.tabela { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+.tabela table { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+th, td { padding: .45rem .6rem; text-align: left; white-space: nowrap; }
+.tabela th { color: var(--ouro); text-transform: uppercase; font-weight: 700; font-size: .85rem; letter-spacing: .04em; border-bottom: 2px solid var(--ouro); }
+th.ordena { cursor: pointer; user-select: none; }
+th.ordena:hover, th.ordena:focus-visible { color: var(--creme); outline: none; }
+.tabela td { font-size: 1.05rem; color: var(--dado, #fff); padding-top: .7rem; padding-bottom: .7rem; background: rgba(var(--linha), .06); border-bottom: 2px solid rgba(var(--linha), .18); }
+.tabela tr.resumo:nth-child(4n+1) td { background: rgba(var(--linha), .11); }
+td:nth-child(2) { white-space: normal; word-break: break-word; }
+.tabela tr.detalhe { display: none; }
+.paginas { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.2rem; color: var(--rotulo); }
+.aviso { color: var(--rotulo); text-align: center; min-height: 1.5em; }
+/* placar no celular: quatro colunas, sem rolar de lado; clicar na linha abre os detalhes */
+@media (max-width: 640px) {
+  body.placar { padding: 1rem .5rem 3rem; }
+  body.placar h1 { font-size: 1.9rem; letter-spacing: .02em; }
+  .fases button { padding: .7rem .2rem; font-size: .9rem; }
+  .ordem-celular { display: flex; }
+  .filtros label { flex: 1; min-width: 9rem; }
+  .filtros select { flex: 1; width: 100%; }
+  .extra { display: none; }
+  table { table-layout: fixed; }
+  .tabela th, .tabela td { padding: .65rem .3rem; overflow: hidden; text-overflow: ellipsis; }
+  .tabela th { font-size: .7rem; letter-spacing: 0; text-overflow: clip; }
+  .tabela td { font-size: .95rem; }
+  th:nth-child(1) { width: 14%; } th:nth-child(2) { width: 42%; } th:nth-child(3) { width: 22%; } th:nth-child(4) { width: 22%; }
+  td:nth-child(2) { white-space: nowrap; }
+  .tabela tr.resumo { cursor: pointer; }
+  .tabela tr.resumo:hover td, .tabela tr.resumo:focus-visible td, .tabela tr.aberta td { background: rgba(var(--linha), .16); outline: none; }
+  tr.resumo td:first-child::before { content: '▸'; display: inline-block; width: 1em; color: var(--ouro); }
+  tr.aberta td:first-child::before { content: '▾'; }
+  .tabela tr.detalhe { display: table-row; }
+  .tabela tr.detalhe[hidden] { display: none; }
+  .tabela tr.detalhe td { padding: .4rem .6rem .8rem 1.4rem; background: rgba(var(--linha), .22); white-space: normal; }
+  .tabela dl { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin: 0; }
+  .tabela dl div { display: flex; flex-direction: column; }
+  .tabela dt { color: var(--rotulo); font-size: .75rem; text-transform: uppercase; }
+  .tabela dd { margin: 0; font-size: 1.05rem; }
+  .paginas { flex-wrap: wrap; justify-content: center; }
+  .paginas span { order: -1; width: 100%; text-align: center; }
+  .paginas button { flex: 1; padding: .6rem .5rem; }
+}
