@@ -90346,6 +90346,12 @@
       "type": "structure",
       "children": [
         {
+          "name": "abre_sozinho",
+          "persistentUuid": "f7524bc3-fc42-4a54-917b-21e4ba8213c2",
+          "type": "boolean",
+          "value": true
+        },
+        {
           "name": "dica_x",
           "persistentUuid": "7d3d4742-7723-5e3c-a142-d6e27853cf18",
           "type": "number",
@@ -205182,6 +205188,9 @@
                 "  N.ultimaCena = runtimeScene;",
                 "  N.quadro = runtimeScene.getTimeManager().getTimeFromStart();",
                 "  N.t += runtimeScene.getTimeManager().getElapsedTime() / 1000;",
+                "  // abre sozinho, uma vez por sessão, se ainda não há nome; dá para trocar depois pela tecla (ou toque)",
+                "  // (no celular o teclado só abre com um toque no painel)",
+                "  if (!N.auto && !N.aberto && !V.get(\"jogador_nome\").getAsString() && V.get(\"nome_tela\").getChild(\"abre_sozinho\").getAsBoolean() && N.abre()) N.auto = true;",
                 "",
                 "  // desenho, na camada HUD (coordenadas da tela)",
                 "  const camada = runtimeScene.hasLayer(\"HUD\") ? \"HUD\" : \"\";",
