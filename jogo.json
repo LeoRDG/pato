@@ -18034,6 +18034,12 @@
           "persistentUuid": "330f47e6-c2b7-5c89-bf27-b33a023fe508",
           "type": "boolean",
           "value": false
+        },
+        {
+          "name": "dropada",
+          "persistentUuid": "813cb672-e9df-5080-8bbf-2eb99f59a32d",
+          "type": "boolean",
+          "value": false
         }
       ],
       "effects": [
@@ -133236,6 +133242,17 @@
                         },
                         {
                           "type": {
+                            "value": "SetBooleanObjectVariable"
+                          },
+                          "parameters": [
+                            "moeda",
+                            "dropada",
+                            "True",
+                            ""
+                          ]
+                        },
+                        {
+                          "type": {
                             "value": "ScalableCapability::ScalableBehavior::SetValue"
                           },
                           "parameters": [
@@ -134179,6 +134196,17 @@
                         "",
                         ""
                       ]
+                    },
+                    {
+                      "type": {
+                        "value": "BooleanObjectVariable"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "dropada",
+                        "True",
+                        ""
+                      ]
                     }
                   ],
                   "actions": [
@@ -134260,6 +134288,17 @@
                         "moeda.Y()",
                         ">",
                         "pato.Y() + moeda.resgate_dy"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "BooleanObjectVariable"
+                      },
+                      "parameters": [
+                        "moeda",
+                        "dropada",
+                        "True",
+                        ""
                       ]
                     }
                   ],
@@ -146207,6 +146246,17 @@
                     "moeda",
                     "diabinho.CenterX()",
                     "diabinho.CenterY()",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetBooleanObjectVariable"
+                  },
+                  "parameters": [
+                    "moeda",
+                    "dropada",
+                    "True",
                     ""
                   ]
                 },
